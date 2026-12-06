@@ -2,7 +2,9 @@
 
 The agent submits the source code of a function ``factor(df) -> pd.Series``.
 ``df`` is a long panel sorted by (date, ticker) with columns
-``date, ticker, open, high, low, close, adj_close, volume`` and a RangeIndex;
+``date, ticker, open, high, low, close, volume, dividend, split, adj_factor,
+adj_close`` and a RangeIndex (``adj_close`` is point-in-time forward adjusted,
+see ``download_data.py``);
 the function must return one float per row (NaN allowed).  The evaluator
 executes the code in a sandboxed subprocess (``worker.py``), computes the
 label (forward ``HORIZON``-day return on ``adj_close``) on its own side, and
@@ -92,8 +94,13 @@ class FinanceTask:
 
     # ---- public description -------------------------------------------------
     def info(self) -> dict:
+        meta_path = PRICES_PATH.parent / "meta.json"
+        meta = json.loads(meta_path.read_text()) if meta_path.exists() else {}
         return {
             "task": self.name,
+            "panel_version": meta.get("panel_version", 1),
+            "adjustment": meta.get("adjustment"),
+            "data_downloaded_at": meta.get("downloaded_at"),
             "universe_size": int(self.panel_all["ticker"].nunique()),
             "columns": list(self.panel_all.columns),
             "horizon_days": HORIZON,

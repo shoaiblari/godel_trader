@@ -97,6 +97,12 @@ def main():
     settings = {k: v for k, v in env.items() if k.startswith("GODEL_")}
     settings.update(run_id=run_id, started=dt.datetime.now().isoformat(timespec="seconds"),
                     provider="openrouter" if env.get("OPENROUTER_API_KEY") else "openai")
+    if needs_evaluator:
+        try:
+            with urllib.request.urlopen(args.evaluator_url + "/info", timeout=10) as r:
+                settings["evaluator_info"] = json.loads(r.read())
+        except Exception as e:  # keep going; the audit trail still records everything
+            settings["evaluator_info"] = {"error": str(e)}
     (run_dir / "run.json").write_text(json.dumps(settings, indent=1))
     print(f"run {run_id}\n  log: {run_dir / 'agent.log'}")
 

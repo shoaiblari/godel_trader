@@ -31,6 +31,12 @@ def factor(df):
     amihud = (ret / dollar.replace(0, np.nan)) * 1e9
     return amihud.groupby(df["ticker"]).transform(lambda s: s.rolling(20, min_periods=15).mean())
 ''',
+    "ratio_close_over_adj": '''
+def factor(df):
+    # On the version-1 (back-adjusted) panel this ranked stocks by their FUTURE splits and
+    # dividends and scored 0.037 rank IC; on the point-in-time panel it carries no future information.
+    return -(df["close"] / df["adj_close"])
+''',
     "placeholder_mom_20": '''
 def factor(df):
     g = df.groupby("ticker")["adj_close"]
