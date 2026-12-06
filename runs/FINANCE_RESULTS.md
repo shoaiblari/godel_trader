@@ -10,12 +10,18 @@ Score = mean daily rank IC between the factor and the forward 5-day return. Vali
 | finance_fixed_v2r1_20261205-193936 | v2 | fixed loop | 7 | 0 | 0.0115 | 2.97 | 0.0340 | 2.09 |
 | finance_fixed_v2r2_20261205-194008 | v2 | fixed loop | 8 | 0 | 0.0124 | 3.01 | 0.0447 | 2.67 |
 | finance_fixed_v2r3_20261205-194008 | v2 | fixed loop | 6 | 0 | 0.0145 | 3.53 | 0.0305 | 1.90 |
+| finance_fixed_v3r1_20261205-211330 | v2 | fixed loop | 8 | 0 | 0.0158 | 3.85 | 0.0350 | 2.19 |
+| finance_fixed_v3r2_20261205-211330 | v2 | fixed loop | 12 | 0 | 0.0159 | 3.89 | 0.0348 | 2.21 |
+| finance_fixed_v3r3_20261205-211331 | v2 | fixed loop | 7 | 0 | 0.0125 | 3.09 | 0.0302 | 1.88 |
 | finance_selfmod_r1_20261205-192512 | v1 | self-modifying | 7 | 0 | 0.0132 | 3.21 | 0.0447 | 2.68 |
 | finance_selfmod_r2_20261205-193018 | v1 | self-modifying | 5 | 0 | 0.0366 | 8.97 | 0.0427 | 2.62 |
 | finance_selfmod_r3_20261205-193030 | v1 | self-modifying | 2 | 0 | 0.0343 | 8.74 | 0.0446 | 2.79 |
 | finance_selfmod_v2r1_20261205-194008 | v2 | self-modifying | 6 | 0 | 0.0125 | 3.08 | 0.0392 | 2.39 |
 | finance_selfmod_v2r2_20261205-194008 | v2 | self-modifying | 6 | 0 | 0.0094 | 2.27 | 0.0215 | 1.31 |
 | finance_selfmod_v2r3_20261205-194008 | v2 | self-modifying | 4 | 0 | 0.0208 | 5.29 | 0.0448 | 3.05 |
+| finance_selfmod_v3r1_20261205-211330 | v2 | self-modifying | 5 | 0 | 0.0128 | 2.94 | 0.0024 | 0.16 |
+| finance_selfmod_v3r2_20261205-211330 | v2 | self-modifying | 7 | 0 | 0.0133 | 2.59 | -0.0058 | -0.32 |
+| finance_selfmod_v3r3_20261205-211330 | v2 | self-modifying | 6 | 0 | 0.0116 | 2.85 | 0.0348 | 2.08 |
 
 ## Per-arm summary (mean over runs, min to max)
 
@@ -23,8 +29,8 @@ Score = mean daily rank IC between the factor and the forward 5-day return. Vali
 |---|---|---|---|---|
 | v1 | self-modifying | 3 | 0.0281 (0.0132 to 0.0366) | 0.0440 (0.0427 to 0.0447) |
 | v1 | fixed loop | 3 | 0.0126 (0.0094 to 0.0158) | 0.0358 (0.0275 to 0.0462) |
-| v2 | self-modifying | 3 | 0.0142 (0.0094 to 0.0208) | 0.0352 (0.0215 to 0.0448) |
-| v2 | fixed loop | 3 | 0.0128 (0.0115 to 0.0145) | 0.0364 (0.0305 to 0.0447) |
+| v2 | self-modifying | 6 | 0.0134 (0.0094 to 0.0208) | 0.0228 (-0.0058 to 0.0448) |
+| v2 | fixed loop | 6 | 0.0138 (0.0115 to 0.0159) | 0.0349 (0.0302 to 0.0447) |
 
 ## Hand-built reference factors (panel v2)
 
@@ -428,6 +434,189 @@ def factor(df):
     return alpha.groupby(dates).rank(pct=True) - 0.5
 ```
 
+### finance_fixed_v3r1_20261205-211330 (panel v2, fixed loop, valid 0.0158, test 0.0350)
+
+```python
+def factor(df):
+    import numpy as np
+    import pandas as pd
+
+    x = df.copy()
+    adj_close = x['adj_close'].astype(float)
+    close = x['close'].astype(float).replace(0, np.nan)
+    open_p = x['open'].astype(float) * x['adj_factor'].astype(float)
+    high_p = x['high'].astype(float) * x['adj_factor'].astype(float)
+    low_p = x['low'].astype(float) * x['adj_factor'].astype(float)
+    vol = x['volume'].astype(float).replace(0, np.nan)
+    g = x.groupby('ticker', sort=False)
+
+    ret1 = g['adj_close'].pct_change(1)
+    ret5 = g['adj_close'].pct_change(5)
+    ret20 = g['adj_close'].pct_change(20)
+
+    intraday = adj_close / open_p - 1.0
+    gap = open_p / g['adj_close'].shift(1) - 1.0
+    hl_range = (high_p - low_p) / close / x['adj_factor'].astype(float)
+    # equivalent to (high-low)/close but keeps all comparisons causal in adjusted space above
+    ma5 = g['adj_close'].rolling(5, min_periods=3).mean().reset_index(level=0, drop=True)
+    dist_ma5 = adj_close / ma5 - 1.0
+
+    vol20_mean = vol.groupby(x['ticker'], sort=False).rolling(20, min_periods=10).mean().reset_index(level=0, drop=True)
+    vol_shock = vol / vol20_mean
+    range5 = hl_range.groupby(x['ticker'], sort=False).rolling(5, min_periods=3).mean().reset_index(level=0, drop=True)
+
+    def cs_rank(s):
+        return s.groupby(x['date']).rank(pct=True)
+
+    rev5 = 1.0 - cs_rank(ret5)
+    weak_intra = 1.0 - cs_rank(intraday)
+    weak_gap = 1.0 - cs_rank(gap)
+    stretch = 1.0 - cs_rank(dist_ma5)
+    vol_event = cs_rank(vol_shock)
+    range_event = cs_rank(range5)
+    anti_mom20 = 1.0 - cs_rank(ret20)
+
+    combo = (
+        0.26 * rev5 +
+        0.18 * weak_intra +
+        0.10 * weak_gap +
+        0.18 * stretch +
+        0.12 * vol_event +
+        0.08 * range_event +
+        0.08 * anti_mom20
+    )
+    return combo - 0.5
+```
+
+### finance_fixed_v3r2_20261205-211330 (panel v2, fixed loop, valid 0.0159, test 0.0348)
+
+```python
+def factor(df):
+    import numpy as np
+    import pandas as pd
+
+    date = df["date"]
+    ticker = df["ticker"]
+    px = df["adj_close"].astype(float)
+    close_raw = df["close"].astype(float).replace(0, np.nan)
+    vol = df["volume"].astype(float).replace(0, np.nan)
+
+    open_adj = (df["open"].astype(float) / close_raw) * px
+    high_adj = (df["high"].astype(float) / close_raw) * px
+    low_adj = (df["low"].astype(float) / close_raw) * px
+
+    g = px.groupby(ticker, sort=False)
+    ret1 = g.pct_change()
+    ret5 = px / g.shift(5) - 1.0
+    ret10 = px / g.shift(10) - 1.0
+    ret20 = px / g.shift(20) - 1.0
+
+    intraday = px / open_adj - 1.0
+    gap = open_adj / g.shift(1) - 1.0
+    hl_range = (high_adj - low_adj) / px.replace(0, np.nan)
+
+    vol20 = ret1.groupby(ticker, sort=False).rolling(20, min_periods=10).std().reset_index(level=0, drop=True)
+    range20 = hl_range.groupby(ticker, sort=False).rolling(20, min_periods=10).mean().reset_index(level=0, drop=True)
+    range5 = hl_range.groupby(ticker, sort=False).rolling(5, min_periods=3).mean().reset_index(level=0, drop=True)
+
+    dolvol = px * vol
+    adv20 = dolvol.groupby(ticker, sort=False).rolling(20, min_periods=10).mean().reset_index(level=0, drop=True)
+    adv5 = dolvol.groupby(ticker, sort=False).rolling(5, min_periods=3).mean().reset_index(level=0, drop=True)
+    volshock = adv5 / adv20.replace(0, np.nan)
+    rangeshock = range5 / range20.replace(0, np.nan)
+    illiq = ret1.abs() / dolvol.replace(0, np.nan)
+    illiq20 = illiq.groupby(ticker, sort=False).rolling(20, min_periods=10).mean().reset_index(level=0, drop=True)
+
+    def cs_rank(x):
+        return x.groupby(date, sort=False).rank(pct=True)
+
+    s_ret5 = cs_rank(-ret5)
+    s_ret10 = cs_rank(-ret10)
+    s_ret20 = cs_rank(-ret20)
+    s_intraday = cs_rank(-intraday)
+    s_gap = cs_rank(-gap)
+    s_volshock = cs_rank(volshock)
+    s_rangeshock = cs_rank(rangeshock)
+    s_illiq = cs_rank(illiq20)
+
+    score = (
+        0.28 * s_ret5
+        + 0.16 * s_ret10
+        + 0.10 * s_ret20
+        + 0.18 * s_intraday
+        + 0.10 * s_gap
+        + 0.08 * s_volshock
+        + 0.05 * s_rangeshock
+        + 0.05 * s_illiq
+    )
+
+    by_date = score.groupby(date, sort=False)
+    mu = by_date.transform("mean")
+    sd = by_date.transform("std")
+    return (score - mu) / sd.replace(0, np.nan)
+```
+
+### finance_fixed_v3r3_20261205-211331 (panel v2, fixed loop, valid 0.0125, test 0.0302)
+
+```python
+def factor(df):
+    import numpy as np
+    import pandas as pd
+
+    if df.empty:
+        return pd.Series(dtype=float, index=df.index)
+
+    date = df['date']
+    ticker = df['ticker']
+
+    adj_close = df['adj_close'].astype(float)
+    close = df['close'].astype(float)
+    volume = df['volume'].astype(float)
+
+    open_adj = (df['open'].astype(float) / close.replace(0, np.nan)) * adj_close
+    high_adj = (df['high'].astype(float) / close.replace(0, np.nan)) * adj_close
+    low_adj = (df['low'].astype(float) / close.replace(0, np.nan)) * adj_close
+
+    g_close = adj_close.groupby(ticker, sort=False)
+    g_vol = volume.groupby(ticker, sort=False)
+
+    prev_close = g_close.shift(1)
+    close_5 = g_close.shift(5)
+    vol_ma20 = g_vol.rolling(20, min_periods=10).mean().reset_index(level=0, drop=True)
+
+    ret1 = adj_close / prev_close - 1.0
+    ret5 = adj_close / close_5 - 1.0
+    overnight = open_adj / prev_close - 1.0
+    intraday = adj_close / open_adj - 1.0
+
+    rng = (high_adj - low_adj) / open_adj.replace(0, np.nan)
+    close_loc = (adj_close - low_adj) / (high_adj - low_adj).replace(0, np.nan)
+    rel_vol = volume / vol_ma20
+
+    r_ret1 = (-ret1).groupby(date).rank(pct=True)
+    r_ret5 = (-ret5).groupby(date).rank(pct=True)
+    r_overnight = (-overnight).groupby(date).rank(pct=True)
+    r_intraday = (-intraday).groupby(date).rank(pct=True)
+    r_cl = (1.0 - close_loc).groupby(date).rank(pct=True)
+    r_rng = rng.groupby(date).rank(pct=True)
+    r_rv = rel_vol.groupby(date).rank(pct=True)
+
+    interaction = (r_ret1 - 0.5) * (r_rv - 0.5)
+    r_inter = interaction.groupby(date).rank(pct=True)
+
+    out = (
+        0.24 * r_ret1 +
+        0.18 * r_ret5 +
+        0.18 * r_overnight +
+        0.12 * r_intraday +
+        0.12 * r_cl +
+        0.06 * r_rng +
+        0.05 * r_rv +
+        0.05 * r_inter
+    )
+    return (out - 0.5).astype(float)
+```
+
 ### finance_selfmod_r1_20261205-192512 (panel v1, self-modifying, valid 0.0132, test 0.0447)
 
 ```python
@@ -622,4 +811,145 @@ def factor(df):
         0.25 * r_lowdvol
     )
     return sig
+```
+
+### finance_selfmod_v3r1_20261205-211330 (panel v2, self-modifying, valid 0.0128, test 0.0024)
+
+```python
+def factor(df):
+    import numpy as np
+    import pandas as pd
+
+    adj = df["adj_close"].astype(float)
+    g = df.groupby("ticker", sort=False)["adj_close"]
+    date = df["date"]
+
+    ret5 = adj / g.shift(5) - 1.0
+    ret20 = adj / g.shift(20) - 1.0
+    ret60 = adj / g.shift(60) - 1.0
+    ret120 = adj / g.shift(120) - 1.0
+
+    daily = g.pct_change()
+    vol20 = daily.groupby(df["ticker"]).rolling(20, min_periods=10).std().reset_index(level=0, drop=True)
+    vol60 = daily.groupby(df["ticker"]).rolling(60, min_periods=20).std().reset_index(level=0, drop=True)
+
+    mom_6_1 = adj / g.shift(120) - adj / g.shift(20)
+    trend_quality = ret60 / vol60.replace(0, np.nan)
+
+    r5 = ret5.groupby(date).rank(pct=True)
+    r20 = ret20.groupby(date).rank(pct=True)
+    r60 = ret60.groupby(date).rank(pct=True)
+    r120 = ret120.groupby(date).rank(pct=True)
+    rm61 = mom_6_1.groupby(date).rank(pct=True)
+    rq = trend_quality.groupby(date).rank(pct=True)
+    rv20 = vol20.groupby(date).rank(pct=True)
+
+    score = (
+        0.32 * (1.0 - r5) +
+        0.18 * (1.0 - r20) +
+        0.12 * r60 +
+        0.08 * r120 +
+        0.20 * rm61 +
+        0.10 * rq +
+        0.00 * (1.0 - rv20)
+    )
+
+    return score
+```
+
+### finance_selfmod_v3r2_20261205-211330 (panel v2, self-modifying, valid 0.0133, test -0.0058)
+
+```python
+def factor(df):
+    import numpy as np
+    import pandas as pd
+
+    date = df["date"]
+    ticker = df["ticker"]
+    px = df["adj_close"].astype(float)
+    vol = df["volume"].astype(float)
+
+    gpx = px.groupby(ticker)
+    gvol = vol.groupby(ticker)
+
+    px_l1 = gpx.shift(1)
+    px_l6 = gpx.shift(6)
+    px_l21 = gpx.shift(21)
+    px_l126 = gpx.shift(126)
+    px_l252 = gpx.shift(252)
+
+    # Robust cross-sectional signals, all lagged to avoid any horizon overlap issues.
+    rev_1m = -(np.log(px_l1 / px_l21))
+    mom_6m_ex1m = np.log(px_l21 / px_l126)
+    mom_12m_ex1m = np.log(px_l21 / px_l252)
+    short_rev = -(np.log(px_l1 / px_l6))
+
+    r1 = np.log(px_l1 / gpx.shift(2))
+    vol_21 = r1.groupby(ticker).rolling(21, min_periods=10).std().reset_index(level=0, drop=True)
+    turn = (gvol.shift(1)).groupby(ticker).rolling(21, min_periods=10).mean().reset_index(level=0, drop=True)
+    turn_slow = (gvol.shift(1)).groupby(ticker).rolling(126, min_periods=40).mean().reset_index(level=0, drop=True)
+    turn_ratio = np.log(turn / turn_slow.replace(0, np.nan))
+
+    # Mild quality filters: prefer momentum with lower short-term volatility and not overly crowded turnover spikes.
+    sig = (
+        0.35 * mom_6m_ex1m
+        + 0.25 * mom_12m_ex1m
+        + 0.20 * rev_1m
+        + 0.10 * short_rev
+        - 0.05 * vol_21
+        - 0.05 * turn_ratio
+    )
+
+    return sig.groupby(date).rank(pct=True).astype(float)
+```
+
+### finance_selfmod_v3r3_20261205-211330 (panel v2, self-modifying, valid 0.0116, test 0.0348)
+
+```python
+def factor(df):
+    import numpy as np
+    import pandas as pd
+
+    px = df["adj_close"].astype(float)
+    close = df["close"].astype(float)
+    high = df["high"].astype(float)
+    low = df["low"].astype(float)
+    ticker = df["ticker"]
+    date = df["date"]
+
+    g = df.groupby("ticker")["adj_close"]
+    gv = df.groupby("ticker")["volume"]
+
+    ret1 = px / g.shift(1) - 1.0
+    ret5 = px / g.shift(5) - 1.0
+    ma20 = g.rolling(20, min_periods=10).mean().reset_index(level=0, drop=True)
+    dist20 = px / ma20 - 1.0
+
+    hl_range = (high - low) / close.replace(0, np.nan)
+    range20 = hl_range.groupby(ticker).rolling(20, min_periods=10).mean().reset_index(level=0, drop=True)
+    vol20 = ret1.groupby(ticker).rolling(20, min_periods=10).std().reset_index(level=0, drop=True)
+
+    vma5 = gv.rolling(5, min_periods=3).mean().reset_index(level=0, drop=True)
+    vma20 = gv.rolling(20, min_periods=10).mean().reset_index(level=0, drop=True)
+    vol_surge = vma5 / vma20.replace(0, np.nan)
+
+    def cs_rank(x):
+        return x.rank(pct=True)
+
+    r_ret5 = ret5.groupby(date).transform(cs_rank)
+    r_ret1 = ret1.groupby(date).transform(cs_rank)
+    r_dist20 = dist20.groupby(date).transform(cs_rank)
+    r_vol20 = vol20.groupby(date).transform(cs_rank)
+    r_range20 = range20.groupby(date).transform(cs_rank)
+    r_vol_surge = vol_surge.groupby(date).transform(cs_rank)
+
+    alpha = (
+        -(r_ret5 - 0.5) * 0.40
+        -(r_ret1 - 0.5) * 0.20
+        -(r_dist20 - 0.5) * 0.20
+        -(r_vol_surge - 0.5) * 0.10
+        -(r_vol20 - 0.5) * 0.05
+        -(r_range20 - 0.5) * 0.05
+    )
+    return alpha.astype(float)
 ```

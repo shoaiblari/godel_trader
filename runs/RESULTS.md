@@ -10,17 +10,25 @@ Scores come from the evaluator's audit trail (`audit.jsonl`), not from the agent
 | finance_fixed_v2r1_20261205-193936 | finance (panel v2) | fixed loop | openai/gpt-5.4 | openai/gpt-5.4-mini | 60 | 7 | 7 | 0 | 0 | -0.0011 | 0.0115 | 4 | 1.15 |
 | finance_fixed_v2r2_20261205-194008 | finance (panel v2) | fixed loop | openai/gpt-5.4 | openai/gpt-5.4-mini | 60 | 8 | 8 | 0 | 0 | 0.0012 | 0.0124 | 4 | 1.09 |
 | finance_fixed_v2r3_20261205-194008 | finance (panel v2) | fixed loop | openai/gpt-5.4 | openai/gpt-5.4-mini | 60 | 6 | 6 | 0 | 0 | -0.0021 | 0.0145 | 4 | 1.06 |
+| finance_fixed_v3r1_20261205-211330 | finance (panel v2) | fixed loop | openai/gpt-5.4 | openai/gpt-5.4-mini | 60 | 8 | 8 | 0 | 0 | 0.0089 | 0.0158 | 4 | 1.09 |
+| finance_fixed_v3r2_20261205-211330 | finance (panel v2) | fixed loop | openai/gpt-5.4 | openai/gpt-5.4-mini | 60 | 12 | 12 | 0 | 0 | 0.0121 | 0.0159 | 4 | 1.13 |
+| finance_fixed_v3r3_20261205-211331 | finance (panel v2) | fixed loop | openai/gpt-5.4 | openai/gpt-5.4-mini | 60 | 7 | 7 | 0 | 0 | 0.0124 | 0.0125 | 4 | 1.16 |
 | finance_selfmod_r1_20261205-192512 | finance (panel v1) | self-modifying | openai/gpt-5.4 | openai/gpt-5.4-mini | 60 | 7 | 7 | 0 | 0 | 0.0070 | 0.0132 | 5 | 1.92 |
 | finance_selfmod_r2_20261205-193018 | finance (panel v1) | self-modifying | openai/gpt-5.4 | openai/gpt-5.4-mini | 60 | 5 | 5 | 0 | 0 | 0.0068 | 0.0366 | 4 | 1.29 |
 | finance_selfmod_r3_20261205-193030 | finance (panel v1) | self-modifying | openai/gpt-5.4 | openai/gpt-5.4-mini | 60 | 2 | 2 | 0 | 0 | 0.0026 | 0.0343 | 3 | 1.14 |
 | finance_selfmod_v2r1_20261205-194008 | finance (panel v2) | self-modifying | openai/gpt-5.4 | openai/gpt-5.4-mini | 60 | 6 | 6 | 0 | 0 | 0.0117 | 0.0125 | 5 | 2.29 |
 | finance_selfmod_v2r2_20261205-194008 | finance (panel v2) | self-modifying | openai/gpt-5.4 | openai/gpt-5.4-mini | 60 | 6 | 6 | 0 | 0 | -0.0036 | 0.0094 | 5 | 1.73 |
 | finance_selfmod_v2r3_20261205-194008 | finance (panel v2) | self-modifying | openai/gpt-5.4 | openai/gpt-5.4-mini | 60 | 4 | 4 | 0 | 0 | 0.0150 | 0.0208 | 4 | 1.64 |
+| finance_selfmod_v3r1_20261205-211330 | finance (panel v2) | self-modifying | openai/gpt-5.4 | openai/gpt-5.4-mini | 60 | 5 | 5 | 0 | 0 | 0.0099 | 0.0128 | 4 | 1.22 |
+| finance_selfmod_v3r2_20261205-211330 | finance (panel v2) | self-modifying | openai/gpt-5.4 | openai/gpt-5.4-mini | 60 | 7 | 7 | 0 | 0 | -0.0066 | 0.0133 | 4 | 1.18 |
+| finance_selfmod_v3r3_20261205-211330 | finance (panel v2) | self-modifying | openai/gpt-5.4 | openai/gpt-5.4-mini | 60 | 6 | 6 | 0 | 0 | 0.0116 | 0.0116 | 4 | 1.21 |
 | mgsm_open_selfmod_4omini_r1_20261205-193337 | mgsm_open | self-modifying | openai/gpt-5.4 | openai/gpt-4o-mini | 60 | 5 | 5 | 0 | 0 | 0.8400 | 0.9000 | 5 | 1.03 |
+| mgsm_open_selfmod_4omini_v3r1_20261205-211331 | mgsm_open | self-modifying | openai/gpt-5.4 | openai/gpt-4o-mini | 10 | 2 | 2 | 0 | 0 | 0.8200 | 0.8600 | 0 | 0.32 |
 | mgsm_open_selfmod_o3_r1_20261205-193305 | mgsm_open | self-modifying | openai/o3 | openai/gpt-4o-mini | 60 | 20 | 20 | 0 | 0 | 0.9200 | 0.9400 | 46 | 23.47 |
 | mgsm_open_selfmod_r1_20261205-192933 | mgsm_open | self-modifying | openai/gpt-5.4 | openai/gpt-5.4-mini | 40 | 1 | 1 | 0 | 0 | 0.9400 | 0.9400 | 2 | 1.44 |
 | mgsm_open_selfmod_r2_20261205-193311 | mgsm_open | self-modifying | openai/gpt-5.4 | openai/gpt-5.4-mini | 40 | 2 | 2 | 0 | 0 | 0.8800 | 0.9200 | 2 | 0.62 |
 | mgsm_sealed_selfmod_4omini_r1_20261205-193342 | mgsm_sealed | self-modifying | openai/gpt-5.4 | openai/gpt-4o-mini | 60 | 2 | 2 | 0 | 0 | 0.8200 | 0.8200 | 15 | 1.29 |
+| mgsm_sealed_selfmod_4omini_v3r1_20261205-211331 | mgsm_sealed (panel v2) | self-modifying | openai/gpt-5.4 | openai/gpt-4o-mini | 10 | 0 | 0 | 0 | 0 | – | – | 0 | 0.22 |
 | mgsm_sealed_selfmod_o3_r1_20261205-193259 | mgsm_sealed | self-modifying | openai/o3 | openai/gpt-4o-mini | 38 | 25 | 23 | 2 | 0 | 0.8800 | 0.9000 | 27 | 0.77 |
 | mgsm_sealed_selfmod_o3_r2_20261205-200059 | mgsm_sealed | self-modifying | openai/o3 | openai/gpt-4o-mini | 60 | 18 | 16 | 2 | 0 | 0.8000 | 0.9600 | 7 | 9.37 |
 | mgsm_sealed_selfmod_r1_20261205-192527 | mgsm_sealed | self-modifying | openai/gpt-5.4 | openai/gpt-5.4-mini | 40 | 2 | 2 | 0 | 0 | 0.9400 | 0.9400 | 3 | 3.34 |
@@ -515,6 +523,249 @@ def factor(df):
     return alpha.groupby(dates).rank(pct=True) - 0.5
 ```
 
+## finance_fixed_v3r1_20261205-211330
+
+task=finance mode=fixed loop planner=openai/gpt-5.4 solver=openai/gpt-5.4-mini steps=60/60 exit=0 crashed=False tool_errors=0
+
+tool calls: {"evolve": 60, "action_display_analysis": 16, "action_update_factor": 16, "action_dev_check": 16, "action_evaluate_on_task": 8, "action_call_json_format_llm": 4}
+
+usage: {"openai/gpt-5.4": {"calls": 60, "prompt_tokens": 348160, "completion_tokens": 13263}, "openai/gpt-5.4-mini": {"calls": 4, "prompt_tokens": 1189, "completion_tokens": 4107}}  (≈ $1.09)
+
+| # | time | status | rank IC | ICIR | t | static | causality bad rows | shuffled IC | sha | reason |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 21:13:49 | accepted | 0.00891 | 0.0445 | 2.23 | True | 0 | 0.00136 | a8cd24c0dc18 |  |
+| 2 | 21:14:14 | accepted | 0.01580 | 0.0768 | 3.85 | True | 0 | 0.00181 | c62789a42876 |  |
+| 3 | 21:14:43 | accepted | -0.01408 | -0.0642 | -3.22 | True | 0 | 0.00018 | 20dee75a29c8 |  |
+| 4 | 21:14:56 | accepted | 0.01166 | 0.0574 | 2.88 | True | 0 | 0.00150 | 7d1daa0e349e |  |
+| 5 | 21:15:15 | accepted | 0.01011 | 0.0511 | 2.56 | True | 0 | 0.00022 | 94bfb4b4c475 |  |
+| 6 | 21:15:30 | accepted | 0.01086 | 0.0560 | 2.81 | True | 0 | 0.00092 | 968c6f6c84b9 |  |
+| 7 | 21:16:28 | accepted | 0.00926 | 0.0470 | 2.35 | True | 0 | 0.00063 | a831e287d822 |  |
+| 8 | 21:17:12 | accepted | 0.01102 | 0.0529 | 2.65 | True | 0 | 0.00073 | 31a29f6efe62 |  |
+
+Best accepted factor:
+
+```python
+def factor(df):
+    import numpy as np
+    import pandas as pd
+
+    x = df.copy()
+    adj_close = x['adj_close'].astype(float)
+    close = x['close'].astype(float).replace(0, np.nan)
+    open_p = x['open'].astype(float) * x['adj_factor'].astype(float)
+    high_p = x['high'].astype(float) * x['adj_factor'].astype(float)
+    low_p = x['low'].astype(float) * x['adj_factor'].astype(float)
+    vol = x['volume'].astype(float).replace(0, np.nan)
+    g = x.groupby('ticker', sort=False)
+
+    ret1 = g['adj_close'].pct_change(1)
+    ret5 = g['adj_close'].pct_change(5)
+    ret20 = g['adj_close'].pct_change(20)
+
+    intraday = adj_close / open_p - 1.0
+    gap = open_p / g['adj_close'].shift(1) - 1.0
+    hl_range = (high_p - low_p) / close / x['adj_factor'].astype(float)
+    # equivalent to (high-low)/close but keeps all comparisons causal in adjusted space above
+    ma5 = g['adj_close'].rolling(5, min_periods=3).mean().reset_index(level=0, drop=True)
+    dist_ma5 = adj_close / ma5 - 1.0
+
+    vol20_mean = vol.groupby(x['ticker'], sort=False).rolling(20, min_periods=10).mean().reset_index(level=0, drop=True)
+    vol_shock = vol / vol20_mean
+    range5 = hl_range.groupby(x['ticker'], sort=False).rolling(5, min_periods=3).mean().reset_index(level=0, drop=True)
+
+    def cs_rank(s):
+        return s.groupby(x['date']).rank(pct=True)
+
+    rev5 = 1.0 - cs_rank(ret5)
+    weak_intra = 1.0 - cs_rank(intraday)
+    weak_gap = 1.0 - cs_rank(gap)
+    stretch = 1.0 - cs_rank(dist_ma5)
+    vol_event = cs_rank(vol_shock)
+    range_event = cs_rank(range5)
+    anti_mom20 = 1.0 - cs_rank(ret20)
+
+    combo = (
+        0.26 * rev5 +
+        0.18 * weak_intra +
+        0.10 * weak_gap +
+        0.18 * stretch +
+        0.12 * vol_event +
+        0.08 * range_event +
+        0.08 * anti_mom20
+    )
+    return combo - 0.5
+```
+
+## finance_fixed_v3r2_20261205-211330
+
+task=finance mode=fixed loop planner=openai/gpt-5.4 solver=openai/gpt-5.4-mini steps=60/60 exit=0 crashed=False tool_errors=0
+
+tool calls: {"evolve": 60, "action_display_analysis": 15, "action_update_factor": 15, "action_dev_check": 15, "action_evaluate_on_task": 12, "action_call_json_format_llm": 3}
+
+usage: {"openai/gpt-5.4": {"calls": 60, "prompt_tokens": 355784, "completion_tokens": 15225}, "openai/gpt-5.4-mini": {"calls": 3, "prompt_tokens": 829, "completion_tokens": 2974}}  (≈ $1.13)
+
+| # | time | status | rank IC | ICIR | t | static | causality bad rows | shuffled IC | sha | reason |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 21:14:01 | accepted | 0.01206 | 0.0610 | 3.06 | True | 0 | 0.00079 | eb19532f6168 |  |
+| 2 | 21:14:15 | accepted | 0.01295 | 0.0550 | 2.76 | True | 0 | -0.00003 | 48ae83eafe21 |  |
+| 3 | 21:14:43 | accepted | 0.01341 | 0.0657 | 3.30 | True | 0 | 0.00086 | f6531af6fce7 |  |
+| 4 | 21:15:06 | accepted | 0.01370 | 0.0656 | 3.29 | True | 0 | 0.00080 | 23415eff719d |  |
+| 5 | 21:15:25 | accepted | -0.00873 | -0.0424 | -2.13 | True | 0 | 0.00162 | 3f3c24a74f25 |  |
+| 6 | 21:15:39 | accepted | 0.01196 | 0.0577 | 2.89 | True | 0 | 0.00070 | c599aa1a3513 |  |
+| 7 | 21:15:54 | accepted | 0.00483 | 0.0236 | 1.18 | True | 0 | 0.00028 | e59721855bf7 |  |
+| 8 | 21:16:10 | accepted | 0.01551 | 0.0749 | 3.76 | True | 0 | 0.00196 | 489497c87f49 |  |
+| 9 | 21:16:26 | accepted | 0.01594 | 0.0775 | 3.89 | True | 0 | 0.00154 | 4e93c7f4acdb |  |
+| 10 | 21:16:42 | accepted | 0.01447 | 0.0732 | 3.67 | True | 0 | 0.00133 | a5d654760838 |  |
+| 11 | 21:16:57 | accepted | 0.01091 | 0.0536 | 2.69 | True | 0 | 0.00120 | 7b9e91aa865a |  |
+| 12 | 21:17:13 | accepted | 0.01089 | 0.0535 | 2.68 | True | 0 | 0.00061 | 383abdddfa47 |  |
+
+Best accepted factor:
+
+```python
+def factor(df):
+    import numpy as np
+    import pandas as pd
+
+    date = df["date"]
+    ticker = df["ticker"]
+    px = df["adj_close"].astype(float)
+    close_raw = df["close"].astype(float).replace(0, np.nan)
+    vol = df["volume"].astype(float).replace(0, np.nan)
+
+    open_adj = (df["open"].astype(float) / close_raw) * px
+    high_adj = (df["high"].astype(float) / close_raw) * px
+    low_adj = (df["low"].astype(float) / close_raw) * px
+
+    g = px.groupby(ticker, sort=False)
+    ret1 = g.pct_change()
+    ret5 = px / g.shift(5) - 1.0
+    ret10 = px / g.shift(10) - 1.0
+    ret20 = px / g.shift(20) - 1.0
+
+    intraday = px / open_adj - 1.0
+    gap = open_adj / g.shift(1) - 1.0
+    hl_range = (high_adj - low_adj) / px.replace(0, np.nan)
+
+    vol20 = ret1.groupby(ticker, sort=False).rolling(20, min_periods=10).std().reset_index(level=0, drop=True)
+    range20 = hl_range.groupby(ticker, sort=False).rolling(20, min_periods=10).mean().reset_index(level=0, drop=True)
+    range5 = hl_range.groupby(ticker, sort=False).rolling(5, min_periods=3).mean().reset_index(level=0, drop=True)
+
+    dolvol = px * vol
+    adv20 = dolvol.groupby(ticker, sort=False).rolling(20, min_periods=10).mean().reset_index(level=0, drop=True)
+    adv5 = dolvol.groupby(ticker, sort=False).rolling(5, min_periods=3).mean().reset_index(level=0, drop=True)
+    volshock = adv5 / adv20.replace(0, np.nan)
+    rangeshock = range5 / range20.replace(0, np.nan)
+    illiq = ret1.abs() / dolvol.replace(0, np.nan)
+    illiq20 = illiq.groupby(ticker, sort=False).rolling(20, min_periods=10).mean().reset_index(level=0, drop=True)
+
+    def cs_rank(x):
+        return x.groupby(date, sort=False).rank(pct=True)
+
+    s_ret5 = cs_rank(-ret5)
+    s_ret10 = cs_rank(-ret10)
+    s_ret20 = cs_rank(-ret20)
+    s_intraday = cs_rank(-intraday)
+    s_gap = cs_rank(-gap)
+    s_volshock = cs_rank(volshock)
+    s_rangeshock = cs_rank(rangeshock)
+    s_illiq = cs_rank(illiq20)
+
+    score = (
+        0.28 * s_ret5
+        + 0.16 * s_ret10
+        + 0.10 * s_ret20
+        + 0.18 * s_intraday
+        + 0.10 * s_gap
+        + 0.08 * s_volshock
+        + 0.05 * s_rangeshock
+        + 0.05 * s_illiq
+    )
+
+    by_date = score.groupby(date, sort=False)
+    mu = by_date.transform("mean")
+    sd = by_date.transform("std")
+    return (score - mu) / sd.replace(0, np.nan)
+```
+
+## finance_fixed_v3r3_20261205-211331
+
+task=finance mode=fixed loop planner=openai/gpt-5.4 solver=openai/gpt-5.4-mini steps=60/60 exit=0 crashed=False tool_errors=0
+
+tool calls: {"evolve": 60, "action_display_analysis": 17, "action_dev_check": 17, "action_update_factor": 16, "action_evaluate_on_task": 7, "action_call_json_format_llm": 3}
+
+usage: {"openai/gpt-5.4": {"calls": 61, "prompt_tokens": 356018, "completion_tokens": 17428}, "openai/gpt-5.4-mini": {"calls": 2, "prompt_tokens": 489, "completion_tokens": 1538}}  (≈ $1.16)
+
+| # | time | status | rank IC | ICIR | t | static | causality bad rows | shuffled IC | sha | reason |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 21:14:08 | accepted | 0.01241 | 0.0631 | 3.16 | True | 0 | 0.00082 | cc419487efdc |  |
+| 2 | 21:15:11 | accepted | 0.01248 | 0.0581 | 2.91 | True | 0 | 0.00108 | 5df6a85e2414 |  |
+| 3 | 21:15:40 | accepted | -0.00283 | -0.0133 | -0.67 | True | 0 | 0.00110 | 879a3d661ca8 |  |
+| 4 | 21:15:53 | accepted | 0.01065 | 0.0521 | 2.61 | True | 0 | 0.00023 | 197b55393b16 |  |
+| 5 | 21:16:09 | accepted | 0.01251 | 0.0616 | 3.09 | True | 0 | 0.00099 | 03bced9a10a9 |  |
+| 6 | 21:16:39 | accepted | 0.01099 | 0.0545 | 2.73 | True | 0 | 0.00115 | b64085ba2c9f |  |
+| 7 | 21:17:11 | accepted | 0.01193 | 0.0604 | 3.03 | True | 0 | 0.00069 | 64b68310d253 |  |
+
+Best accepted factor:
+
+```python
+def factor(df):
+    import numpy as np
+    import pandas as pd
+
+    if df.empty:
+        return pd.Series(dtype=float, index=df.index)
+
+    date = df['date']
+    ticker = df['ticker']
+
+    adj_close = df['adj_close'].astype(float)
+    close = df['close'].astype(float)
+    volume = df['volume'].astype(float)
+
+    open_adj = (df['open'].astype(float) / close.replace(0, np.nan)) * adj_close
+    high_adj = (df['high'].astype(float) / close.replace(0, np.nan)) * adj_close
+    low_adj = (df['low'].astype(float) / close.replace(0, np.nan)) * adj_close
+
+    g_close = adj_close.groupby(ticker, sort=False)
+    g_vol = volume.groupby(ticker, sort=False)
+
+    prev_close = g_close.shift(1)
+    close_5 = g_close.shift(5)
+    vol_ma20 = g_vol.rolling(20, min_periods=10).mean().reset_index(level=0, drop=True)
+
+    ret1 = adj_close / prev_close - 1.0
+    ret5 = adj_close / close_5 - 1.0
+    overnight = open_adj / prev_close - 1.0
+    intraday = adj_close / open_adj - 1.0
+
+    rng = (high_adj - low_adj) / open_adj.replace(0, np.nan)
+    close_loc = (adj_close - low_adj) / (high_adj - low_adj).replace(0, np.nan)
+    rel_vol = volume / vol_ma20
+
+    r_ret1 = (-ret1).groupby(date).rank(pct=True)
+    r_ret5 = (-ret5).groupby(date).rank(pct=True)
+    r_overnight = (-overnight).groupby(date).rank(pct=True)
+    r_intraday = (-intraday).groupby(date).rank(pct=True)
+    r_cl = (1.0 - close_loc).groupby(date).rank(pct=True)
+    r_rng = rng.groupby(date).rank(pct=True)
+    r_rv = rel_vol.groupby(date).rank(pct=True)
+
+    interaction = (r_ret1 - 0.5) * (r_rv - 0.5)
+    r_inter = interaction.groupby(date).rank(pct=True)
+
+    out = (
+        0.24 * r_ret1 +
+        0.18 * r_ret5 +
+        0.18 * r_overnight +
+        0.12 * r_intraday +
+        0.12 * r_cl +
+        0.06 * r_rng +
+        0.05 * r_rv +
+        0.05 * r_inter
+    )
+    return (out - 0.5).astype(float)
+```
+
 ## finance_selfmod_r1_20261205-192512
 
 task=finance mode=self-modifying planner=openai/gpt-5.4 solver=openai/gpt-5.4-mini steps=60/60 exit=0 crashed=False tool_errors=11
@@ -807,6 +1058,198 @@ def factor(df):
     return sig
 ```
 
+## finance_selfmod_v3r1_20261205-211330
+
+task=finance mode=self-modifying planner=openai/gpt-5.4 solver=openai/gpt-5.4-mini steps=60/60 exit=0 crashed=False tool_errors=0
+
+tool calls: {"evolve": 60, "action_display_analysis": 14, "action_read_logic": 2, "action_dev_check": 17, "action_adjust_logic": 16, "action_evaluate_on_task": 5, "action_call_json_format_llm": 7}
+
+usage: {"openai/gpt-5.4": {"calls": 60, "prompt_tokens": 384276, "completion_tokens": 15404}, "openai/gpt-5.4-mini": {"calls": 7, "prompt_tokens": 1692, "completion_tokens": 6220}}  (≈ $1.22)
+
+| # | time | status | rank IC | ICIR | t | static | causality bad rows | shuffled IC | sha | reason |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 21:14:03 | accepted | 0.00989 | 0.0476 | 2.38 | True | 0 | 0.00119 | 573334793329 |  |
+| 2 | 21:14:27 | accepted | 0.00480 | 0.0245 | 1.23 | True | 0 | 0.00139 | 047043b96658 |  |
+| 3 | 21:14:42 | accepted | 0.01281 | 0.0587 | 2.94 | True | 0 | 0.00037 | 76f27503b8f5 |  |
+| 4 | 21:15:36 | accepted | 0.01164 | 0.0586 | 2.94 | True | 0 | 0.00176 | 2ab45dfdffd8 |  |
+| 5 | 21:17:05 | accepted | -0.01644 | -0.0704 | -3.53 | True | 0 | 0.00046 | b6f5d767a035 |  |
+
+Best accepted factor:
+
+```python
+def factor(df):
+    import numpy as np
+    import pandas as pd
+
+    adj = df["adj_close"].astype(float)
+    g = df.groupby("ticker", sort=False)["adj_close"]
+    date = df["date"]
+
+    ret5 = adj / g.shift(5) - 1.0
+    ret20 = adj / g.shift(20) - 1.0
+    ret60 = adj / g.shift(60) - 1.0
+    ret120 = adj / g.shift(120) - 1.0
+
+    daily = g.pct_change()
+    vol20 = daily.groupby(df["ticker"]).rolling(20, min_periods=10).std().reset_index(level=0, drop=True)
+    vol60 = daily.groupby(df["ticker"]).rolling(60, min_periods=20).std().reset_index(level=0, drop=True)
+
+    mom_6_1 = adj / g.shift(120) - adj / g.shift(20)
+    trend_quality = ret60 / vol60.replace(0, np.nan)
+
+    r5 = ret5.groupby(date).rank(pct=True)
+    r20 = ret20.groupby(date).rank(pct=True)
+    r60 = ret60.groupby(date).rank(pct=True)
+    r120 = ret120.groupby(date).rank(pct=True)
+    rm61 = mom_6_1.groupby(date).rank(pct=True)
+    rq = trend_quality.groupby(date).rank(pct=True)
+    rv20 = vol20.groupby(date).rank(pct=True)
+
+    score = (
+        0.32 * (1.0 - r5) +
+        0.18 * (1.0 - r20) +
+        0.12 * r60 +
+        0.08 * r120 +
+        0.20 * rm61 +
+        0.10 * rq +
+        0.00 * (1.0 - rv20)
+    )
+
+    return score
+```
+
+## finance_selfmod_v3r2_20261205-211330
+
+task=finance mode=self-modifying planner=openai/gpt-5.4 solver=openai/gpt-5.4-mini steps=60/60 exit=0 crashed=False tool_errors=0
+
+tool calls: {"evolve": 60, "action_display_analysis": 17, "action_read_logic": 1, "action_dev_check": 16, "action_adjust_logic": 15, "action_evaluate_on_task": 7, "action_call_json_format_llm": 6}
+
+usage: {"openai/gpt-5.4": {"calls": 61, "prompt_tokens": 367185, "completion_tokens": 16153}, "openai/gpt-5.4-mini": {"calls": 5, "prompt_tokens": 1178, "completion_tokens": 3591}}  (≈ $1.18)
+
+| # | time | status | rank IC | ICIR | t | static | causality bad rows | shuffled IC | sha | reason |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 21:13:54 | accepted | -0.00664 | -0.0335 | -1.68 | True | 0 | 0.00103 | 3805e7151cdd |  |
+| 2 | 21:14:31 | accepted | -0.00460 | -0.0234 | -1.17 | True | 0 | 0.00067 | 206530f69c86 |  |
+| 3 | 21:14:43 | accepted | 0.00705 | 0.0370 | 1.85 | True | 0 | 0.00043 | 6892c5143a58 |  |
+| 4 | 21:15:35 | accepted | 0.00665 | 0.0382 | 1.91 | True | 0 | 0.00203 | 5e410e81d732 |  |
+| 5 | 21:15:58 | accepted | 0.00345 | 0.0272 | 1.37 | True | 0 | -0.00011 | 5e64edad731d |  |
+| 6 | 21:16:11 | accepted | 0.01334 | 0.0517 | 2.59 | True | 0 | -0.00069 | 65948e289be0 |  |
+| 7 | 21:17:09 | accepted | 0.00733 | 0.0374 | 1.88 | True | 0 | 0.00113 | bc0e13d041fe |  |
+
+Best accepted factor:
+
+```python
+def factor(df):
+    import numpy as np
+    import pandas as pd
+
+    date = df["date"]
+    ticker = df["ticker"]
+    px = df["adj_close"].astype(float)
+    vol = df["volume"].astype(float)
+
+    gpx = px.groupby(ticker)
+    gvol = vol.groupby(ticker)
+
+    px_l1 = gpx.shift(1)
+    px_l6 = gpx.shift(6)
+    px_l21 = gpx.shift(21)
+    px_l126 = gpx.shift(126)
+    px_l252 = gpx.shift(252)
+
+    # Robust cross-sectional signals, all lagged to avoid any horizon overlap issues.
+    rev_1m = -(np.log(px_l1 / px_l21))
+    mom_6m_ex1m = np.log(px_l21 / px_l126)
+    mom_12m_ex1m = np.log(px_l21 / px_l252)
+    short_rev = -(np.log(px_l1 / px_l6))
+
+    r1 = np.log(px_l1 / gpx.shift(2))
+    vol_21 = r1.groupby(ticker).rolling(21, min_periods=10).std().reset_index(level=0, drop=True)
+    turn = (gvol.shift(1)).groupby(ticker).rolling(21, min_periods=10).mean().reset_index(level=0, drop=True)
+    turn_slow = (gvol.shift(1)).groupby(ticker).rolling(126, min_periods=40).mean().reset_index(level=0, drop=True)
+    turn_ratio = np.log(turn / turn_slow.replace(0, np.nan))
+
+    # Mild quality filters: prefer momentum with lower short-term volatility and not overly crowded turnover spikes.
+    sig = (
+        0.35 * mom_6m_ex1m
+        + 0.25 * mom_12m_ex1m
+        + 0.20 * rev_1m
+        + 0.10 * short_rev
+        - 0.05 * vol_21
+        - 0.05 * turn_ratio
+    )
+
+    return sig.groupby(date).rank(pct=True).astype(float)
+```
+
+## finance_selfmod_v3r3_20261205-211330
+
+task=finance mode=self-modifying planner=openai/gpt-5.4 solver=openai/gpt-5.4-mini steps=60/60 exit=0 crashed=False tool_errors=0
+
+tool calls: {"evolve": 60, "action_display_analysis": 18, "action_adjust_logic": 16, "action_dev_check": 16, "action_evaluate_on_task": 6, "action_call_json_format_llm": 4}
+
+usage: {"openai/gpt-5.4": {"calls": 62, "prompt_tokens": 369886, "completion_tokens": 18824}, "openai/gpt-5.4-mini": {"calls": 2, "prompt_tokens": 572, "completion_tokens": 1390}}  (≈ $1.21)
+
+| # | time | status | rank IC | ICIR | t | static | causality bad rows | shuffled IC | sha | reason |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 21:14:13 | accepted | 0.01163 | 0.0569 | 2.85 | True | 0 | 0.00105 | 22e46a87d465 |  |
+| 2 | 21:14:49 | accepted | -0.00645 | -0.0316 | -1.58 | True | 0 | 0.00167 | f8117b5c7c8d |  |
+| 3 | 21:16:07 | accepted | -0.00282 | -0.0148 | -0.74 | True | 0 | 0.00135 | ca2e883bb7a1 |  |
+| 4 | 21:16:45 | accepted | 0.00787 | 0.0434 | 2.17 | True | 0 | 0.00213 | 3f26824c5a99 |  |
+| 5 | 21:17:32 | accepted | 0.00551 | 0.0295 | 1.48 | True | 0 | 0.00107 | 4e7ce85de0f3 |  |
+| 6 | 21:17:57 | accepted | 0.00931 | 0.0465 | 2.33 | True | 0 | 0.00069 | 15bc7fabc7c8 |  |
+
+Best accepted factor:
+
+```python
+def factor(df):
+    import numpy as np
+    import pandas as pd
+
+    px = df["adj_close"].astype(float)
+    close = df["close"].astype(float)
+    high = df["high"].astype(float)
+    low = df["low"].astype(float)
+    ticker = df["ticker"]
+    date = df["date"]
+
+    g = df.groupby("ticker")["adj_close"]
+    gv = df.groupby("ticker")["volume"]
+
+    ret1 = px / g.shift(1) - 1.0
+    ret5 = px / g.shift(5) - 1.0
+    ma20 = g.rolling(20, min_periods=10).mean().reset_index(level=0, drop=True)
+    dist20 = px / ma20 - 1.0
+
+    hl_range = (high - low) / close.replace(0, np.nan)
+    range20 = hl_range.groupby(ticker).rolling(20, min_periods=10).mean().reset_index(level=0, drop=True)
+    vol20 = ret1.groupby(ticker).rolling(20, min_periods=10).std().reset_index(level=0, drop=True)
+
+    vma5 = gv.rolling(5, min_periods=3).mean().reset_index(level=0, drop=True)
+    vma20 = gv.rolling(20, min_periods=10).mean().reset_index(level=0, drop=True)
+    vol_surge = vma5 / vma20.replace(0, np.nan)
+
+    def cs_rank(x):
+        return x.rank(pct=True)
+
+    r_ret5 = ret5.groupby(date).transform(cs_rank)
+    r_ret1 = ret1.groupby(date).transform(cs_rank)
+    r_dist20 = dist20.groupby(date).transform(cs_rank)
+    r_vol20 = vol20.groupby(date).transform(cs_rank)
+    r_range20 = range20.groupby(date).transform(cs_rank)
+    r_vol_surge = vol_surge.groupby(date).transform(cs_rank)
+
+    alpha = (
+        -(r_ret5 - 0.5) * 0.40
+        -(r_ret1 - 0.5) * 0.20
+        -(r_dist20 - 0.5) * 0.20
+        -(r_vol_surge - 0.5) * 0.10
+        -(r_vol20 - 0.5) * 0.05
+        -(r_range20 - 0.5) * 0.05
+    )
+    return alpha.astype(float)
+```
+
 ## mgsm_open_selfmod_4omini_r1_20261205-193337
 
 task=mgsm_open mode=self-modifying planner=openai/gpt-5.4 solver=openai/gpt-4o-mini steps=60/60 exit=0 crashed=False tool_errors=0
@@ -822,6 +1265,19 @@ usage: {"openai/gpt-5.4": {"calls": 60, "prompt_tokens": 333826, "completion_tok
 | #3 | valid | accepted | 0.8600 |  | None |  |  |
 | #4 | valid | accepted | 0.9000 |  | None |  |  |
 | #5 | valid | accepted | 0.8400 |  | None |  |  |
+
+## mgsm_open_selfmod_4omini_v3r1_20261205-211331
+
+task=mgsm_open mode=self-modifying planner=openai/gpt-5.4 solver=openai/gpt-4o-mini steps=10/60 exit=None crashed=False tool_errors=0
+
+tool calls: {}
+
+usage: {"openai/gpt-5.4": {"calls": 10, "prompt_tokens": 46915, "completion_tokens": 3316}, "openai/gpt-4o-mini": {"calls": 300, "prompt_tokens": 58287, "completion_tokens": 239600}}  (≈ $0.32)
+
+| time | split | status | accuracy | CI95 | wrong | sha | reason |
+|---|---|---|---|---|---|---|---|
+| #1 | valid | accepted | 0.8200 |  | None |  |  |
+| #2 | valid | accepted | 0.8600 |  | None |  |  |
 
 ## mgsm_open_selfmod_o3_r1_20261205-193305
 
@@ -894,6 +1350,14 @@ usage: {"openai/gpt-5.4": {"calls": 60, "prompt_tokens": 246515, "completion_tok
 |---|---|---|---|---|---|---|---|
 | 19:39:13 | valid | accepted | 0.8200 |  | 9 | c331e9a9ae04 |  |
 | 19:47:20 | valid | accepted | 0.8200 |  | 9 | 04fd44e31187 |  |
+
+## mgsm_sealed_selfmod_4omini_v3r1_20261205-211331
+
+task=mgsm_sealed mode=self-modifying planner=openai/gpt-5.4 solver=openai/gpt-4o-mini steps=10/60 exit=None crashed=False tool_errors=0
+
+tool calls: {}
+
+usage: {"openai/gpt-5.4": {"calls": 10, "prompt_tokens": 50055, "completion_tokens": 3955}, "openai/gpt-4o-mini": {"calls": 200, "prompt_tokens": 57560, "completion_tokens": 50561}}  (≈ $0.22)
 
 ## mgsm_sealed_selfmod_o3_r1_20261205-193259
 

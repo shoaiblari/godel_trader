@@ -205,6 +205,26 @@ spent many steps in `action_display_analysis` without acting (20 to 48 of 60);
 the self-modifying agent used `action_run_code` for local research on the dev
 panel, the fixed agent compensated with more dev checks and submissions.
 
+**Finance, point-in-time panel, run-discipline prompt (batch 3).** After
+the first batch showed planners spending 20 to 48 of 60 steps in
+`action_display_analysis`, the goal prompts gained a "run discipline" section
+(no user to report to, never analyse twice in a row, keep using the budget)
+and the harness answers consecutive analyses with an escalating nudge. Same
+models, budget and panel as above, three runs per arm.
+
+| arm | best validation IC, mean (range) | test IC, mean (range) | analysis steps per run | evaluations per run |
+|---|---|---|---|---|
+| self-modifying | 0.0126 (0.0116 to 0.0133) | 0.0105 (-0.0058 to 0.0348) | 14 to 18 | 5 to 7 |
+| fixed loop | 0.0147 (0.0125 to 0.0159) | 0.0333 (0.0302 to 0.0350) | 15 to 17 | 7 to 12 |
+
+The nudge worked as intended: analysis steps fell by about half and
+evaluations rose. The ranking did not change: the fixed loop is at least as
+good as the self-modifying agent, which in this batch never used
+`action_run_code` at all and behaved like a fixed loop with a bigger tool
+list. Two self-modifying factors that scored 0.013 on validation scored about
+zero on the 2026 test window, a reminder that 0.01-level validation ICs are
+within tuning noise.
+
 **Finance, back-adjusted panel (v1): a leak the checks could not see.**
 The first six runs used Yahoo's back-adjusted `Adj Close`. Two of three
 self-modifying runs jumped to 0.034 and 0.037 validation IC (t about 9) while
