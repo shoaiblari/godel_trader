@@ -1,0 +1,56 @@
+{
+ "GODEL_TASK": "finance",
+ "GODEL_SELF_MODIFY": "0",
+ "GODEL_PLANNER_MODEL": "openai/gpt-5.4",
+ "GODEL_SOLVER_MODEL": "openai/gpt-5.4-mini",
+ "GODEL_MAX_STEPS": "60",
+ "GODEL_EVALUATOR_URL": "http://127.0.0.1:8766",
+ "GODEL_RUN_ID": "finance_fixed_v2r1_20261205-193936",
+ "run_id": "finance_fixed_v2r1_20261205-193936",
+ "started": "2026-12-05T19:39:36",
+ "provider": "openrouter",
+ "evaluator_info": {
+  "finance": {
+   "task": "finance",
+   "panel_version": 2,
+   "adjustment": "forward (point-in-time) adjustment from dividend and split events",
+   "data_downloaded_at": "2026-12-05T19:38:59",
+   "universe_size": 136,
+   "columns": [
+    "date",
+    "ticker",
+    "open",
+    "high",
+    "low",
+    "close",
+    "volume",
+    "dividend",
+    "split",
+    "adj_factor",
+    "adj_close"
+   ],
+   "horizon_days": 5,
+   "dev": {
+    "end": "2015-12-31",
+    "n_rows": 205360
+   },
+   "valid": {
+    "start": "2016-01-01",
+    "end": "2025-12-31"
+   },
+   "test": {
+    "start": "2026-03-01",
+    "end": "2026-12-04"
+   },
+   "score": "mean daily rank IC between factor and forward 5-day return",
+   "checks": [
+    "static scan",
+    "causality (truncation) test",
+    "label shuffle test"
+   ]
+  }
+ },
+ "finished": "2026-12-05T19:43:51",
+ "elapsed_s": 255,
+ "exit_code": 0
+}

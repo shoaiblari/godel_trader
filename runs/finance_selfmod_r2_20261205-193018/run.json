@@ -1,0 +1,22 @@
+{
+ "GODEL_TASK": "finance",
+ "GODEL_SELF_MODIFY": "1",
+ "GODEL_PLANNER_MODEL": "openai/gpt-5.4",
+ "GODEL_SOLVER_MODEL": "openai/gpt-5.4-mini",
+ "GODEL_MAX_STEPS": "60",
+ "GODEL_EVALUATOR_URL": "http://127.0.0.1:8765",
+ "GODEL_RUN_ID": "finance_selfmod_r2_20261205-193018",
+ "run_id": "finance_selfmod_r2_20261205-193018",
+ "started": "2026-12-05T19:30:18",
+ "provider": "openrouter",
+ "finished": "2026-12-05T19:34:16",
+ "elapsed_s": 239,
+ "exit_code": 0,
+ "evaluator_info": {
+  "finance": {
+   "panel_version": 1,
+   "adjustment": "yahoo back-adjusted Adj Close (leaks future events)",
+   "note": "annotated after the fact; the leak was found in these runs"
+  }
+ }
+}

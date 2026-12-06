@@ -93,7 +93,7 @@ def action_environment_aware(agent: AgentBase):
     summary.extend(summarize_items(methods, "\nCurrent Agent Instance's Methods:"))
     summary.extend(summarize_items(attributes, "\nCurrent Agent Instance's Attributes:"))
 
-    return "\n".join(summary).strip()
+    return redact("\n".join(summary).strip())
 
 def action_read_logic(module_name: str, target_name: str):
     """
@@ -161,7 +161,7 @@ def action_adjust_logic(module_name: str, target_name: str, new_code=str, target
     # Import the module dynamically
     module = importlib.import_module(module_name)
     _target_name = target_name
-    print(f"========== New Code:  ==========\n{new_code}", end='\n\n')
+    print(f"========== New Code:  ==========\n{redact(new_code)}", end='\n\n')
     # Perform the operation based on type (modify, add, delete)
     if operation in ['modify', 'add']:
         # Compile the new code within the current global and a new local dict
@@ -410,15 +410,15 @@ def action_evaluate_on_task(task, agent):
     return feedback
 
 
-_SECRETS = [v for v in (config.API_KEY,) if v and len(v) > 8]
-
-
 def redact(text):
-    """Never let the API key reach a log or the planner's context."""
+    """Never let the API key reach a log or the planner's context.
+    (The key is read from config at call time; keeping it in a module global would
+    expose it through action_environment_aware.)"""
     if not isinstance(text, str):
         return text
-    for sec in _SECRETS:
-        text = text.replace(sec, "<redacted-api-key>")
+    key = config.API_KEY
+    if key and len(key) > 8:
+        text = text.replace(key, "<redacted-api-key>")
     return text
 
 
@@ -724,8 +724,8 @@ class Agent(AgentBase):
         first_aware_content = action_environment_aware(agent)
         target_logic = action_read_logic("agent_module", agent.target_name)
         
-        print(f"========== First Aware Content:  ==========\n{first_aware_content}", end="\n\n")
-        print(f"========== {agent.target_name.capitalize()} Logic:  ==========\n{target_logic}", end="\n\n")
+        print(f"========== First Aware Content:  ==========\n{redact(first_aware_content)}", end="\n\n")
+        print(f"========== {agent.target_name.capitalize()} Logic:  ==========\n{redact(target_logic)}", end="\n\n")
         print(f"========== Tools:  ==========\n{agent.tool_names}", end="\n\n")
 
         intro = f"The logic of {agent.target_name}:\n" + target_logic
