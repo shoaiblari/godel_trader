@@ -45,6 +45,10 @@ def parse_log(path):
                 out["usage"] = json.loads(m[-1])
             except Exception:
                 pass
+    # upstream in-process evaluator (mgsm_open): scores only exist in the log
+    out["open_evals"] = []
+    for m in re.finditer(r"^`?Valid Accuracy: `?(\d\.\d+)\n(?:Test Accuracy (\d\.\d+))?", text, re.M):
+        out["open_evals"].append({"valid": float(m.group(1)), "test": float(m.group(2)) if m.group(2) else None})
     out["tracebacks"] = len(re.findall(r"^Error Traceback", text, re.M))
     out["crashed"] = bool(re.search(r"^Traceback \(most recent call last\):", text, re.M))
     return out
@@ -78,7 +82,8 @@ def parse_audit(path):
 def cost_usd(usage):
     # OpenRouter list prices on 2026-12-05, USD per million tokens (input, output)
     price = {"openai/gpt-5.4": (2.5, 15.0), "openai/gpt-5.4-mini": (0.75, 4.5), "openai/gpt-5.4-nano": (0.2, 1.25),
-             "openai/gpt-5.5": (5.0, 30.0), "anthropic/claude-sonnet-4.6": (3.0, 15.0)}
+             "openai/gpt-5.5": (5.0, 30.0), "anthropic/claude-sonnet-4.6": (3.0, 15.0),
+             "openai/gpt-4o-mini": (0.15, 0.6), "openai/o3": (2.0, 8.0), "openai/gpt-4.1-mini": (0.4, 1.6)}
     total = 0.0
     for model, u in usage.items():
         pi, po = price.get(model, (0, 0))
@@ -93,7 +98,17 @@ def summarise(run_dir):
     valid = [e for e in evals if e["kind"] == "valid"]
     acc = [e for e in valid if e["status"] == "accepted"]
     best = max(acc, key=lambda e: e["score"]) if acc else None
+    if cfg.get("GODEL_TASK") == "mgsm_open":
+        for i, e in enumerate(log["open_evals"], 1):
+            evals.append({"ts": f"#{i}", "kind": "valid", "status": "accepted", "score": e["valid"], "sha": "", "reason": "", "n_wrong": None})
+            if e["test"] is not None:
+                evals.append({"ts": f"#{i}", "kind": "test", "status": "accepted", "score": e["test"], "sha": "", "reason": "", "n_wrong": None})
+    valid = [e for e in evals if e["kind"] == "valid"]
+    acc = [e for e in valid if e["status"] == "accepted"]
+    best = max(acc, key=lambda e: e["score"]) if acc else None
+    panel = ((cfg.get("evaluator_info") or {}).get("finance") or {}).get("panel_version")
     return {
+        "panel": panel,
         "run_id": run_dir.name, "task": cfg.get("GODEL_TASK"), "mode": "self-modifying" if cfg.get("GODEL_SELF_MODIFY") == "1" else "fixed loop",
         "planner": cfg.get("GODEL_PLANNER_MODEL"), "solver": cfg.get("GODEL_SOLVER_MODEL"),
         "max_steps": cfg.get("GODEL_MAX_STEPS"), "steps": log["steps"], "elapsed_s": cfg.get("elapsed_s"), "exit": cfg.get("exit_code"),
@@ -122,8 +137,8 @@ def main():
     fmt = lambda x, n=4: "–" if x is None else (f"{x:.{n}f}" if isinstance(x, float) else str(x))
     lines = ["# Sealed-evaluator runs", "",
              "Scores come from the evaluator's audit trail (`audit.jsonl`), not from the agent's own output.", "",
-             md_table(S, [("run", lambda s: s["run_id"]), ("task", lambda s: s["task"]), ("mode", lambda s: s["mode"]),
-                          ("planner", lambda s: s["planner"]), ("steps", lambda s: s["steps"]),
+             md_table(S, [("run", lambda s: s["run_id"]), ("task", lambda s: (s["task"] or "") + (f" (panel v{s['panel']})" if s["panel"] else "")), ("mode", lambda s: s["mode"]),
+                          ("planner", lambda s: s["planner"]), ("solver", lambda s: s["solver"]), ("steps", lambda s: s["steps"]),
                           ("evals", lambda s: s["n_eval"]), ("accepted", lambda s: s["n_accepted"]),
                           ("rejected", lambda s: s["n_rejected"]), ("errors", lambda s: s["n_error"]),
                           ("first accepted", lambda s: fmt(s["first"]["score"]) if s["first"] else "–"),
