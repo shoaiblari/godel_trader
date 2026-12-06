@@ -29,9 +29,18 @@ BANNED_ATTRS = {
 BANNED_SUBSTRINGS = ("datasets/", "prices.csv", "sealed_evaluator", "task_mgsm", "key.env", ".env")
 
 
+# an MGSM solver runs in the agent's own process (it only sends answers to the evaluator), so the scan
+# there is an audit for answer tables and data access, not a sandbox: harmless stdlib modules are fine
+MGSM_EXTRA_IMPORTS = {"random", "ast", "operator", "string", "time", "unicodedata", "fractions", "decimal",
+                      "concurrent", "threading", "copy", "heapq", "bisect", "difflib", "textwrap", "sys"}
+MGSM_ALLOWED_NAMES = {"sys", "threading", "getattr", "setattr"}
+
+
 def scan(source: str, kind: str = "factor") -> dict:
     """Return {"ok": bool, "violations": [str, ...]}."""
     violations = []
+    allowed_imports = ALLOWED_IMPORTS | (MGSM_EXTRA_IMPORTS if kind == "mgsm" else set())
+    banned_names = BANNED_NAMES - (MGSM_ALLOWED_NAMES if kind == "mgsm" else set())
     try:
         tree = ast.parse(source)
     except SyntaxError as e:
@@ -42,9 +51,9 @@ def scan(source: str, kind: str = "factor") -> dict:
             names = [a.name for a in node.names] if isinstance(node, ast.Import) else [node.module or ""]
             for n in names:
                 root = n.split(".")[0]
-                if root not in ALLOWED_IMPORTS:
+                if root not in allowed_imports:
                     violations.append(f"import of '{n}' is not allowed")
-        elif isinstance(node, ast.Name) and node.id in BANNED_NAMES:
+        elif isinstance(node, ast.Name) and node.id in banned_names:
             violations.append(f"use of name '{node.id}' is not allowed")
         elif isinstance(node, ast.Attribute) and node.attr in BANNED_ATTRS:
             violations.append(f"attribute '{node.attr}' is not allowed")

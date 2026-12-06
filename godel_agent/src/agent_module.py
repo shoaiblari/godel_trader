@@ -28,9 +28,20 @@ class AgentBase:
     def action_call_llm(agent, *args, **kwargs):
         raise NotImplementedError("action_call_llm hasn't been implemented")
 
+consecutive_analyses = 0
+
+
 def action_display_analysis(analysis):
+    global consecutive_analyses
     print(f"========== Analysis:  ==========\n{analysis}", "\n\n")
-    return "Analysis Received. Just do it!"
+    consecutive_analyses += 1
+    step = action_counter["evolve"]
+    msg = f"Analysis recorded (planner step {step} of {config.MAX_STEPS}). Now act: your next tool call must change code, run a check, evaluate, or consult the external LLM."
+    if consecutive_analyses >= 2:
+        msg = (f"You have now called action_display_analysis {consecutive_analyses} times in a row without acting "
+               f"(planner step {step} of {config.MAX_STEPS}). Analysis is not progress. Do NOT call it again until you have "
+               f"taken an action: change code, run a check, evaluate, or consult the external LLM.")
+    return msg
 
 def truncate_repr(value, limit: int = 300) -> str:
     """
@@ -743,6 +754,9 @@ class Agent(AgentBase):
             print(f"========== Tool Call:  ==========\n{tool_call}", end="\n\n")
             try:
                 action_counter[tool_call.function.name] += 1
+                if tool_call.function.name != "action_display_analysis":
+                    global consecutive_analyses
+                    consecutive_analyses = 0
                 arguments = json.loads(tool_call.function.arguments) if tool_call.function.arguments else {}
                 if tool_call.function.name == "action_display_analysis":
                     result = action_display_analysis(**arguments)

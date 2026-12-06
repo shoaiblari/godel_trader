@@ -95,6 +95,11 @@ def main():
                GODEL_MAX_STEPS=str(args.max_steps), GODEL_EVALUATOR_URL=args.evaluator_url,
                GODEL_RUN_ID=run_id, PYTHONUNBUFFERED="1")
     settings = {k: v for k, v in env.items() if k.startswith("GODEL_")}
+    import hashlib
+    prompt_file = ROOT / "godel_agent" / "src" / {"finance": "goal_prompt_finance.md", "mgsm_sealed": "goal_prompt_mgsm_sealed.md",
+                                                  "mgsm_open": "goal_prompt.md"}[args.task]
+    settings["goal_prompt_sha"] = hashlib.sha256(prompt_file.read_bytes()).hexdigest()[:12]
+    settings["prompt_version"] = os.environ.get("GODEL_PROMPT_VERSION", "v2-run-discipline")
     settings.update(run_id=run_id, started=dt.datetime.now().isoformat(timespec="seconds"),
                     provider="openrouter" if env.get("OPENROUTER_API_KEY") else "openai")
     if needs_evaluator:
