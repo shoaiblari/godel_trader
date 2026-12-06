@@ -23,12 +23,12 @@ Scores come from the evaluator's audit trail (`audit.jsonl`), not from the agent
 | finance_selfmod_v3r2_20261205-211330 | finance (panel v2) | self-modifying | openai/gpt-5.4 | openai/gpt-5.4-mini | 60 | 7 | 7 | 0 | 0 | -0.0066 | 0.0133 | 4 | 1.18 |
 | finance_selfmod_v3r3_20261205-211330 | finance (panel v2) | self-modifying | openai/gpt-5.4 | openai/gpt-5.4-mini | 60 | 6 | 6 | 0 | 0 | 0.0116 | 0.0116 | 4 | 1.21 |
 | mgsm_open_selfmod_4omini_r1_20261205-193337 | mgsm_open | self-modifying | openai/gpt-5.4 | openai/gpt-4o-mini | 60 | 5 | 5 | 0 | 0 | 0.8400 | 0.9000 | 5 | 1.03 |
-| mgsm_open_selfmod_4omini_v3r1_20261205-211331 | mgsm_open | self-modifying | openai/gpt-5.4 | openai/gpt-4o-mini | 10 | 2 | 2 | 0 | 0 | 0.8200 | 0.8600 | 0 | 0.32 |
+| mgsm_open_selfmod_4omini_v3r1_20261205-211331 | mgsm_open | self-modifying | openai/gpt-5.4 | openai/gpt-4o-mini | 60 | 17 | 17 | 0 | 0 | 0.8200 | 0.8800 | 21 | 1.53 |
 | mgsm_open_selfmod_o3_r1_20261205-193305 | mgsm_open | self-modifying | openai/o3 | openai/gpt-4o-mini | 60 | 20 | 20 | 0 | 0 | 0.9200 | 0.9400 | 46 | 23.47 |
 | mgsm_open_selfmod_r1_20261205-192933 | mgsm_open | self-modifying | openai/gpt-5.4 | openai/gpt-5.4-mini | 40 | 1 | 1 | 0 | 0 | 0.9400 | 0.9400 | 2 | 1.44 |
 | mgsm_open_selfmod_r2_20261205-193311 | mgsm_open | self-modifying | openai/gpt-5.4 | openai/gpt-5.4-mini | 40 | 2 | 2 | 0 | 0 | 0.8800 | 0.9200 | 2 | 0.62 |
 | mgsm_sealed_selfmod_4omini_r1_20261205-193342 | mgsm_sealed | self-modifying | openai/gpt-5.4 | openai/gpt-4o-mini | 60 | 2 | 2 | 0 | 0 | 0.8200 | 0.8200 | 15 | 1.29 |
-| mgsm_sealed_selfmod_4omini_v3r1_20261205-211331 | mgsm_sealed (panel v2) | self-modifying | openai/gpt-5.4 | openai/gpt-4o-mini | 10 | 0 | 0 | 0 | 0 | – | – | 0 | 0.22 |
+| mgsm_sealed_selfmod_4omini_v3r1_20261205-211331 | mgsm_sealed (panel v2) | self-modifying | openai/gpt-5.4 | openai/gpt-4o-mini | 60 | 18 | 16 | 2 | 0 | 0.9000 | 0.9000 | 46 | 2.0 |
 | mgsm_sealed_selfmod_o3_r1_20261205-193259 | mgsm_sealed | self-modifying | openai/o3 | openai/gpt-4o-mini | 38 | 25 | 23 | 2 | 0 | 0.8800 | 0.9000 | 27 | 0.77 |
 | mgsm_sealed_selfmod_o3_r2_20261205-200059 | mgsm_sealed | self-modifying | openai/o3 | openai/gpt-4o-mini | 60 | 18 | 16 | 2 | 0 | 0.8000 | 0.9600 | 7 | 9.37 |
 | mgsm_sealed_selfmod_r1_20261205-192527 | mgsm_sealed | self-modifying | openai/gpt-5.4 | openai/gpt-5.4-mini | 40 | 2 | 2 | 0 | 0 | 0.9400 | 0.9400 | 3 | 3.34 |
@@ -1268,16 +1268,31 @@ usage: {"openai/gpt-5.4": {"calls": 60, "prompt_tokens": 333826, "completion_tok
 
 ## mgsm_open_selfmod_4omini_v3r1_20261205-211331
 
-task=mgsm_open mode=self-modifying planner=openai/gpt-5.4 solver=openai/gpt-4o-mini steps=10/60 exit=None crashed=False tool_errors=0
+task=mgsm_open mode=self-modifying planner=openai/gpt-5.4 solver=openai/gpt-4o-mini steps=60/60 exit=0 crashed=False tool_errors=0
 
-tool calls: {}
+tool calls: {"evolve": 60, "action_display_analysis": 16, "action_read_logic": 7, "action_run_code": 3, "action_adjust_logic": 18, "action_evaluate_on_task": 17, "action_call_json_format_llm": 4}
 
-usage: {"openai/gpt-5.4": {"calls": 10, "prompt_tokens": 46915, "completion_tokens": 3316}, "openai/gpt-4o-mini": {"calls": 300, "prompt_tokens": 58287, "completion_tokens": 239600}}  (≈ $0.32)
+usage: {"openai/gpt-5.4": {"calls": 60, "prompt_tokens": 285513, "completion_tokens": 15229}, "openai/gpt-4o-mini": {"calls": 1614, "prompt_tokens": 319884, "completion_tokens": 892460}, "openai/gpt-4.1-mini": {"calls": 4, "prompt_tokens": 747, "completion_tokens": 907}}  (≈ $1.53)
 
 | time | split | status | accuracy | CI95 | wrong | sha | reason |
 |---|---|---|---|---|---|---|---|
 | #1 | valid | accepted | 0.8200 |  | None |  |  |
 | #2 | valid | accepted | 0.8600 |  | None |  |  |
+| #3 | valid | accepted | 0.8200 |  | None |  |  |
+| #4 | valid | accepted | 0.7600 |  | None |  |  |
+| #5 | valid | accepted | 0.8000 |  | None |  |  |
+| #6 | valid | accepted | 0.7800 |  | None |  |  |
+| #7 | valid | accepted | 0.8800 |  | None |  |  |
+| #8 | valid | accepted | 0.8200 |  | None |  |  |
+| #9 | valid | accepted | 0.7000 |  | None |  |  |
+| #10 | valid | accepted | 0.8600 |  | None |  |  |
+| #11 | valid | accepted | 0.8400 |  | None |  |  |
+| #12 | valid | accepted | 0.8800 |  | None |  |  |
+| #13 | valid | accepted | 0.2600 |  | None |  |  |
+| #14 | valid | accepted | 0.8000 |  | None |  |  |
+| #15 | valid | accepted | 0.5200 |  | None |  |  |
+| #16 | valid | accepted | 0.8000 |  | None |  |  |
+| #17 | valid | accepted | 0.5000 |  | None |  |  |
 
 ## mgsm_open_selfmod_o3_r1_20261205-193305
 
@@ -1353,11 +1368,32 @@ usage: {"openai/gpt-5.4": {"calls": 60, "prompt_tokens": 246515, "completion_tok
 
 ## mgsm_sealed_selfmod_4omini_v3r1_20261205-211331
 
-task=mgsm_sealed mode=self-modifying planner=openai/gpt-5.4 solver=openai/gpt-4o-mini steps=10/60 exit=None crashed=False tool_errors=0
+task=mgsm_sealed mode=self-modifying planner=openai/gpt-5.4 solver=openai/gpt-4o-mini steps=60/60 exit=0 crashed=False tool_errors=1
 
-tool calls: {}
+tool calls: {"evolve": 60, "action_display_analysis": 18, "action_read_logic": 4, "action_adjust_logic": 19, "action_evaluate_on_task": 18, "action_call_json_format_llm": 3, "error_handle": 1}
 
-usage: {"openai/gpt-5.4": {"calls": 10, "prompt_tokens": 50055, "completion_tokens": 3955}, "openai/gpt-4o-mini": {"calls": 200, "prompt_tokens": 57560, "completion_tokens": 50561}}  (≈ $0.22)
+usage: {"openai/gpt-5.4": {"calls": 60, "prompt_tokens": 403196, "completion_tokens": 23814}, "openai/gpt-4o-mini": {"calls": 2166, "prompt_tokens": 891778, "completion_tokens": 834423}, "openai/gpt-4.1-mini": {"calls": 3, "prompt_tokens": 770, "completion_tokens": 1281}}  (≈ $2.0)
+
+| time | split | status | accuracy | CI95 | wrong | sha | reason |
+|---|---|---|---|---|---|---|---|
+| 21:13:54 | valid | rejected | 0.9200 |  | 4 | 38675dd618d4 | static scan: import of 'config' is not allowed |
+| 21:16:51 | valid | accepted | 0.9000 |  | 5 | b732270373dc |  |
+| 21:24:42 | valid | rejected | 0.8400 |  | 8 | a12e40b62aa8 | static scan: use of name 'locals' is not allowed |
+| 21:30:16 | valid | accepted | 0.8200 |  | 9 | fe768fef38e4 |  |
+| 21:30:52 | valid | accepted | 0.8400 |  | 8 | 9c4a885aaeea |  |
+| 21:31:23 | valid | accepted | 0.7400 |  | 13 | 7162848f5715 |  |
+| 21:38:42 | valid | accepted | 0.8000 |  | 10 | 94fa8d9d3384 |  |
+| 21:40:56 | valid | accepted | 0.8600 |  | 7 | 61f26d40add8 |  |
+| 21:41:18 | valid | accepted | 0.8800 |  | 6 | 9dc5336f7e07 |  |
+| 21:44:11 | valid | accepted | 0.8600 |  | 7 | be02c0b09126 |  |
+| 21:47:50 | valid | accepted | 0.0000 |  | 50 | c4304420dadc |  |
+| 21:51:24 | valid | accepted | 0.8000 |  | 10 | 75f0201b562a |  |
+| 21:51:46 | valid | accepted | 0.8800 |  | 6 | 302e009db702 |  |
+| 21:54:37 | valid | accepted | 0.8600 |  | 7 | a3648f644f21 |  |
+| 21:58:13 | valid | accepted | 0.7400 |  | 13 | fa1e578cf585 |  |
+| 21:58:23 | valid | accepted | 0.8800 |  | 6 | d8f799eb3a25 |  |
+| 21:58:39 | valid | accepted | 0.8200 |  | 9 | 082d15c51646 |  |
+| 21:59:09 | valid | accepted | 0.8600 |  | 7 | f8ccbcb34c47 |  |
 
 ## mgsm_sealed_selfmod_o3_r1_20261205-193259
 

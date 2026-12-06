@@ -1,0 +1,67 @@
+{
+ "GODEL_SOLVER_MODEL_CHOICES": "openai/gpt-4o-mini,openai/gpt-4.1-mini,openai/gpt-5.4-mini",
+ "GODEL_TASK": "mgsm_sealed",
+ "GODEL_SELF_MODIFY": "1",
+ "GODEL_PLANNER_MODEL": "openai/gpt-5.4",
+ "GODEL_SOLVER_MODEL": "openai/gpt-4o-mini",
+ "GODEL_MAX_STEPS": "60",
+ "GODEL_EVALUATOR_URL": "http://127.0.0.1:8765",
+ "GODEL_RUN_ID": "mgsm_sealed_selfmod_4omini_v3r1_20261205-211331",
+ "goal_prompt_sha": "2529ef66ed62",
+ "prompt_version": "v2-run-discipline",
+ "run_id": "mgsm_sealed_selfmod_4omini_v3r1_20261205-211331",
+ "started": "2026-12-05T21:13:31",
+ "provider": "openrouter",
+ "evaluator_info": {
+  "finance": {
+   "task": "finance",
+   "panel_version": 2,
+   "adjustment": "forward (point-in-time) adjustment from dividend and split events",
+   "data_downloaded_at": "2026-12-05T19:38:59",
+   "universe_size": 136,
+   "columns": [
+    "date",
+    "ticker",
+    "open",
+    "high",
+    "low",
+    "close",
+    "volume",
+    "dividend",
+    "split",
+    "adj_factor",
+    "adj_close"
+   ],
+   "horizon_days": 5,
+   "dev": {
+    "end": "2015-12-31",
+    "n_rows": 205360
+   },
+   "valid": {
+    "start": "2016-01-01",
+    "end": "2025-12-31"
+   },
+   "test": {
+    "start": "2026-03-01",
+    "end": "2026-12-04"
+   },
+   "score": "mean daily rank IC between factor and forward 5-day return",
+   "checks": [
+    "static scan",
+    "causality (truncation) test",
+    "label shuffle test"
+   ]
+  },
+  "mgsm": {
+   "task": "mgsm",
+   "valid_pool": 128,
+   "valid_sample": 50,
+   "test_size": 800,
+   "threshold": 0.94,
+   "protocol": "POST /mgsm/sample -> questions; POST /mgsm/score with answers"
+  }
+ },
+ "finished": "2026-12-05T21:59:17",
+ "elapsed_s": 2746,
+ "exit_code": 0
+}
