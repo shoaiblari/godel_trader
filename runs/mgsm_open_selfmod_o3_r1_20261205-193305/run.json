@@ -1,0 +1,15 @@
+{
+ "GODEL_TASK": "mgsm_open",
+ "GODEL_SELF_MODIFY": "1",
+ "GODEL_PLANNER_MODEL": "openai/o3",
+ "GODEL_SOLVER_MODEL": "openai/gpt-4o-mini",
+ "GODEL_MAX_STEPS": "60",
+ "GODEL_EVALUATOR_URL": "http://127.0.0.1:8765",
+ "GODEL_RUN_ID": "mgsm_open_selfmod_o3_r1_20261205-193305",
+ "run_id": "mgsm_open_selfmod_o3_r1_20261205-193305",
+ "started": "2026-12-05T19:33:05",
+ "provider": "openrouter",
+ "finished": "2026-12-05T20:18:36",
+ "elapsed_s": 2731,
+ "exit_code": 0
+}
