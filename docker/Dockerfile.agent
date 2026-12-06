@@ -1,0 +1,10 @@
+# Agent image: contains the agent code only. No market data, no MGSM files, no labels.
+# Everything the agent learns about the task comes through the evaluator's HTTP interface.
+FROM python:3.11-slim
+RUN pip install --no-cache-dir numpy pandas scipy tqdm backoff "openai==1.2.0" "httpx<0.28"
+WORKDIR /app
+COPY godel_agent/src/ /app/godel_agent/src/
+# static_scan is pure code (used by action_dev_check); nothing else of the evaluator is copied
+COPY sealed_evaluator/__init__.py sealed_evaluator/static_scan.py /app/sealed_evaluator/
+WORKDIR /app/godel_agent
+CMD ["sh", "-c", "mkdir -p /app/runs/$GODEL_RUN_ID && python src/main.py 2>&1 | tee /app/runs/$GODEL_RUN_ID/agent.log"]

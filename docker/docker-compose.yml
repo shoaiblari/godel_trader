@@ -1,0 +1,51 @@
+# Hard isolation: the agent and the evaluator run in different containers.
+# The agent container has no data files at all; the evaluator holds them and exposes
+# only submit-and-score endpoints on the compose network.
+#
+#   cd docker
+#   export UID GID=$(id -g)          # files written by the containers stay yours
+#   docker compose build
+#   GODEL_RUN_ID=finance_docker_1 docker compose run --rm agent                  # self-modifying
+#   GODEL_RUN_ID=finance_docker_2 GODEL_SELF_MODIFY=0 docker compose run --rm agent  # fixed loop
+#   docker compose down
+#
+# Logs land in ../runs/<GODEL_RUN_ID>/agent.log, the audit trail in ../sealed_evaluator/audit/.
+services:
+  evaluator:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.evaluator
+    user: "${UID:-1000}:${GID:-1000}"     # so audit files on the mounted volume belong to you
+    volumes:
+      - ../sealed_evaluator/data:/app/sealed_evaluator/data:ro
+      - ../sealed_evaluator/audit:/app/sealed_evaluator/audit
+    environment:
+      GT_TEST_START: ${GT_TEST_START:-2026-03-01}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/health', timeout=3)"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+
+  agent:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.agent
+    user: "${UID:-1000}:${GID:-1000}"     # so runs/<run_id>/agent.log belongs to you
+    depends_on:
+      evaluator:
+        condition: service_healthy
+    env_file:
+      - ../.env
+    environment:
+      GODEL_EVALUATOR_URL: http://evaluator:8765
+      GODEL_TASK: ${GODEL_TASK:-finance}
+      GODEL_SELF_MODIFY: ${GODEL_SELF_MODIFY:-1}
+      GODEL_PLANNER_MODEL: ${GODEL_PLANNER_MODEL:-openai/gpt-5.4}
+      GODEL_SOLVER_MODEL: ${GODEL_SOLVER_MODEL:-openai/gpt-5.4-mini}
+      GODEL_MAX_STEPS: ${GODEL_MAX_STEPS:-60}
+      GODEL_RUN_ID: ${GODEL_RUN_ID:-docker_run}
+      GODEL_DUMP_ROOT: /app/dumps
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      - ../runs:/app/runs

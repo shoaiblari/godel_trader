@@ -49,6 +49,19 @@ def health():
     return json.loads(_get("/health", timeout=10))
 
 
+def wait_until_ready(seconds=90):
+    """Block until the evaluator answers /health (containers may start in any order)."""
+    import time
+    deadline = time.time() + seconds
+    while True:
+        try:
+            return health()
+        except RuntimeError:
+            if time.time() > deadline:
+                raise
+            time.sleep(2)
+
+
 def _am():
     return sys.modules["agent_module"]
 
@@ -109,6 +122,7 @@ class SealedFinanceTask:
         self.n_rejected = 0
         self.n_errors = 0
         self.history = []          # (evaluation number, status, score, sha)
+        wait_until_ready()
         self.info = json.loads(_get("/info")).get("finance", {})
 
     def fetch_dev_panel(self) -> pd.DataFrame:
@@ -176,6 +190,7 @@ class SealedMGSMTask:
         self.n_evaluations = 0
         self.n_rejected = 0
         self.history = []
+        wait_until_ready()
         self.info = json.loads(_get("/info")).get("mgsm", {})
 
     @staticmethod

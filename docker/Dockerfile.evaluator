@@ -1,0 +1,8 @@
+# Sealed evaluator image: holds the data and labels. The agent never runs here.
+FROM python:3.11-slim
+RUN pip install --no-cache-dir numpy pandas scipy
+WORKDIR /app
+COPY sealed_evaluator/ /app/sealed_evaluator/
+COPY godel_agent/datasets/mgsm/ /app/godel_agent/datasets/mgsm/
+EXPOSE 8765
+CMD ["python", "-m", "sealed_evaluator.server", "--host", "0.0.0.0", "--port", "8765", "--task", "both"]

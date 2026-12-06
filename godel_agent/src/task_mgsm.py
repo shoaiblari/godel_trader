@@ -14,7 +14,9 @@ Example = namedtuple('Example', ['question', 'choice1', 'choice2', 'choice3', 'c
 threshold = 0.94
 last_test_acc = 0.
 
-client = OpenAI(api_key=open("src/key.env", "r").read().strip())
+import config
+# kept for parity with upstream; the solver below is not used by the agent (agent_module.solver is)
+client = OpenAI(api_key=config.API_KEY, base_url=config.BASE_URL) if config.BASE_URL else OpenAI(api_key=config.API_KEY)
 LANG_TO_INSTRUCTIONS = {
     "en": """Solve this math problem.
 
@@ -58,7 +60,7 @@ ALL_LANGUAGES = ["bn", "de", "en", "es", "fr", "ja", "ru", "sw", "te", "th", "zh
 def solver(agent, task: str):
     messages = [{"role": "user", "content": f"# Your Task:\n{task}"}]
     response = agent.action_call_json_format_llm(
-        model="gpt-4.1-mini", 
+        model=config.SOLVER_MODEL, 
         messages=messages, 
         temperature=0.8, 
         num_of_response=1,
