@@ -5,4 +5,4 @@ Course: CS 329Z: Engineering AI Agents
         Stanford / Fall 2026
         https://cs329z.stanford.edu/
 
-RDAgent's Documenation https://rdagent.readthedocs.io/en/latest/index.html
+RDAgent's Documentation https://rdagent.readthedocs.io/en/latest/index.html

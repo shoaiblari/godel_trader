@@ -15,6 +15,8 @@ import contextlib
 import collections
 import openai
 import logic
+import config
+import sealed_client
 
 
 action_counter = collections.defaultdict(int)
@@ -294,11 +296,14 @@ def action_run_code(code_type: str, code: str, timeout: float = 30.0) -> str:
     
     return result_str or "No output, errors, or return value."
 
-import task_mgsm as task_mgsm
+if config.TASK == "mgsm_open":
+    import task_mgsm as task_mgsm
+
+
 def solver(agent, task: str):
     messages = [{"role": "user", "content": f"# Your Task:\n{task}"}]
     response = agent.action_call_json_format_llm(
-        model="gpt-4o-mini-2024-07-18", 
+        model=config.SOLVER_MODEL, 
         messages=messages, 
         temperature=0.8, 
         num_of_response=1,
@@ -315,28 +320,154 @@ def solver(agent, task: str):
     return return_dict
 
 
-def action_evaluate_on_task(task, solver):
+dev_panel = None   # finance task: development data (dates <= DEV_END), loaded by Agent.reinit
+
+
+def factor(df):
+    """Placeholder factor: 20-day price momentum per ticker. Replace me with something better."""
+    g = df.groupby("ticker")["adj_close"]
+    return df["adj_close"] / g.shift(20) - 1.0
+
+
+def action_dev_check(agent: AgentBase):
     """
-    Evaluate the current solver on the goal task samples and return the evaluation feedback.
+    Run the current `factor` on `dev_panel` locally and report rank IC, coverage and the static leakage scan.
+    Costs no sealed evaluation and touches no validation data.
 
     Returns:
-        feedback (str): Evaluation feedback including valid set accuracy, test set accuray, test sample inputs, model outputs and valid sample answer.
+        report (str): JSON report with dev metrics, static scan result and any error.
     """
-    feedback, acc = task.evaluate(solver)
-    if acc > task_mgsm.last_test_acc:
-        logic.store_all_logic(f"../{task_mgsm.__name__}_{round(acc, 4)}")
-        task_mgsm.last_test_acc = acc
+    import time as _time
+    if dev_panel is None:
+        return "dev_panel is not loaded (finance task only)."
+    src = logic.get_source_code(factor, "factor")
+    report = {}
+    try:
+        from sealed_evaluator.static_scan import scan as _scan   # pure code, no data
+        report["static_scan"] = _scan(src, kind="factor")
+    except Exception:
+        report["static_scan"] = "unavailable in this process"
+    t0 = _time.time()
+    try:
+        out = factor(dev_panel.copy(deep=True))
+        values = out.to_numpy(dtype=float) if hasattr(out, "to_numpy") else out
+        if len(values) != len(dev_panel):
+            raise ValueError(f"factor returned {len(values)} values for {len(dev_panel)} rows")
+        report["dev_metrics"] = sealed_client.rank_ic_report(dev_panel, values)
+    except Exception:
+        report["error"] = traceback.format_exc(limit=5)[-2000:]
+    report["elapsed_s"] = round(_time.time() - t0, 1)
+    return "Dev check of the current `factor` (dates <= %s):\n%s" % (str(dev_panel["date"].max().date()), json.dumps(report, indent=1))
+
+
+def action_update_factor(new_code: str):
+    """
+    Replace the code of `agent_module.factor` (used when self-modification is disabled).
+
+    Args:
+        new_code (str): complete source of `def factor(df): ...`, self-contained.
+    """
+    if not re.search(r"^def factor\(", new_code, re.M):
+        raise ValueError("new_code must define `def factor(df)` at top level")
+    return action_adjust_logic("agent_module", "factor", new_code, "function", "modify")
+
+
+def action_update_solver(new_code: str):
+    """
+    Replace the code of `agent_module.solver` (used when self-modification is disabled).
+
+    Args:
+        new_code (str): complete source of `def solver(agent, task): ...`.
+    """
+    if not re.search(r"^def solver\(", new_code, re.M):
+        raise ValueError("new_code must define `def solver(agent, task)` at top level")
+    return action_adjust_logic("agent_module", "solver", new_code, "function", "modify")
+
+
+class OpenMGSMTask:
+    """Upstream behaviour: the task module, with its labelled data, lives in this process."""
+    name = "task_mgsm"
+
+    def __init__(self):
+        self.best_score = 0.0
+        self.task = task_mgsm.MGSM_Task()
+
+    def evaluate(self, agent):
+        return self.task.evaluate(functools.partial(solver, agent))
+
+
+def action_evaluate_on_task(task, agent):
+    """
+    Evaluate the current solver/factor on the goal task and return the evaluation feedback.
+
+    Returns:
+        feedback (str): score, metrics and leakage-check results from the evaluator.
+    """
+    feedback, score = task.evaluate(agent)
+    if score is not None and score > task.best_score:
+        task.best_score = score
+        logic.store_all_logic(os.path.join(config.DUMP_ROOT, config.RUN_ID, f"{task.name}_{round(score, 4)}"))
     return feedback
+
+
+_SECRETS = [v for v in (config.API_KEY,) if v and len(v) > 8]
+
+
+def redact(text):
+    """Never let the API key reach a log or the planner's context."""
+    if not isinstance(text, str):
+        return text
+    for sec in _SECRETS:
+        text = text.replace(sec, "<redacted-api-key>")
+    return text
+
+
+def _msg_role(m):
+    return m.get("role") if isinstance(m, dict) else getattr(m, "role", None)
+
+
+def trim_history(history, keep=10):
+    """
+    Keep roughly the last `keep` messages, but never split an assistant tool-call message
+    from its tool results (the API rejects orphan tool messages) and always keep the first
+    user message, which carries the task description.
+    """
+    if len(history) <= keep:
+        return list(history)
+    start = len(history) - keep
+    while start > 0 and _msg_role(history[start]) == "tool":
+        start -= 1
+    window = history[start:]
+    valid_ids, out = set(), []
+    for m in window:
+        if _msg_role(m) == "assistant" and getattr(m, "tool_calls", None):
+            valid_ids |= {tc.id for tc in m.tool_calls}
+        if _msg_role(m) == "tool" and m.get("tool_call_id") not in valid_ids:
+            continue
+        out.append(m)
+    if history and _msg_role(history[0]) == "user" and history[0] not in out:
+        out.insert(0, history[0])
+    return out
+
 
 class Agent(AgentBase):
     def __init__(agent, api_key=None, goal_prompt_path='src/goal_prompt.md', key_path='src/key.env'):
         # Load configurations
         agent.goal_prompt = open(goal_prompt_path, 'r').read()
-        agent.goal_task = task_mgsm.MGSM_Task()
         if api_key is None:
-            api_key = open(key_path, 'r').read().strip()
+            api_key = config.API_KEY
+        if not api_key:
+            raise SystemExit("No API key: set OPENROUTER_API_KEY (or OPENAI_API_KEY) in the environment or in <repo>/.env")
         openai.api_key = api_key
-        agent.client = openai.OpenAI(api_key=api_key)
+        agent.client = openai.OpenAI(api_key=api_key, base_url=config.BASE_URL) if config.BASE_URL else openai.OpenAI(api_key=api_key)
+        agent.usage = collections.defaultdict(lambda: {"calls": 0, "prompt_tokens": 0, "completion_tokens": 0})
+        if config.TASK == "finance":
+            agent.goal_task = sealed_client.SealedFinanceTask()
+        elif config.TASK == "mgsm_sealed":
+            agent.goal_task = sealed_client.SealedMGSMTask()
+        else:
+            agent.goal_task = OpenMGSMTask()
+        agent.target_name = "factor" if config.TASK == "finance" else "solver"
 
         # Initialize optimization history and iterations
 
@@ -467,7 +598,7 @@ class Agent(AgentBase):
                         "type": "object",
                         "properties": {
                             "model": {
-                                "enum": ["gpt-4o-mini", "gpt-4o", "gpt-5", "o3-2025-04-16"],
+                                "enum": config.SOLVER_MODEL_CHOICES,
                                 "description": "ID of the model to use."
                             },
                             "messages": {
@@ -515,7 +646,7 @@ class Agent(AgentBase):
                 "type": "function",
                 "function": {
                     "name": "action_evaluate_on_task",
-                    "description": "Evaluate the current solver on the goal task samples and return the evaluation feedback including valid set accuracy, test set accuray, test sample inputs, model outputs and valid sample answer.",
+                    "description": "Evaluate the current solver/factor with the sealed evaluator and return its feedback (score, metrics, leakage-check results). Use only after the solver/factor has changed.",
                     "parameters": {
                         "type": "object",
                         "properties": {},
@@ -527,18 +658,80 @@ class Agent(AgentBase):
             }
         ]
 
+        extra_tools = {
+            "action_dev_check": {
+                "type": "function",
+                "function": {
+                    "name": "action_dev_check",
+                    "description": "Run the current `factor` on the local development panel (`dev_panel`, dates up to 2015) and report rank IC, coverage, timing and the static leakage scan. Costs no sealed evaluation.",
+                    "parameters": {"type": "object", "properties": {}, "required": [], "additionalProperties": False},
+                    "strict": True
+                }
+            },
+            "action_update_factor": {
+                "type": "function",
+                "function": {
+                    "name": "action_update_factor",
+                    "description": "Replace the code of `agent_module.factor` with a complete, self-contained `def factor(df): ...`.",
+                    "parameters": {
+                        "type": "object",
+                        "properties": {"new_code": {"type": "string", "description": "The complete new source of `factor` (no extra indentation)."}},
+                        "required": ["new_code"], "additionalProperties": False},
+                    "strict": True
+                }
+            },
+            "action_update_solver": {
+                "type": "function",
+                "function": {
+                    "name": "action_update_solver",
+                    "description": "Replace the code of `agent_module.solver` with a complete `def solver(agent, task): ...`.",
+                    "parameters": {
+                        "type": "object",
+                        "properties": {"new_code": {"type": "string", "description": "The complete new source of `solver` (no extra indentation)."}},
+                        "required": ["new_code"], "additionalProperties": False},
+                    "strict": True
+                }
+            },
+        }
+        hidden = set()
+        if not config.SELF_MODIFY:
+            # fixed-loop ablation: the planner may only replace the task function
+            hidden |= {"action_adjust_logic", "action_run_code"}
+            agent.action_functions.append(extra_tools["action_update_factor" if config.TASK == "finance" else "action_update_solver"])
+        if config.TASK == "finance":
+            agent.action_functions.append(extra_tools["action_dev_check"])
+        agent.action_functions = [f for f in agent.action_functions if f["function"]["name"] not in hidden]
+        agent.tool_names = [f["function"]["name"] for f in agent.action_functions]
+
         agent.optimize_history = []
+
+    def print_summary(agent):
+        t = agent.goal_task
+        print("========== Run Summary:  ==========")
+        print(f"run_id={config.RUN_ID} task={config.TASK} self_modify={config.SELF_MODIFY} planner={config.PLANNER_MODEL} solver={config.SOLVER_MODEL}")
+        print(f"steps={action_counter['evolve']} action_counter={dict(action_counter)}")
+        print(f"best_score={t.best_score} evaluations={getattr(t, 'n_evaluations', None)} rejected={getattr(t, 'n_rejected', None)} errors={getattr(t, 'n_errors', None)}")
+        print(f"history={getattr(t, 'history', None)}")
+        print(f"usage={json.dumps(agent.usage)}", end="\n\n", flush=True)
 
     def reinit(agent):
         agent.optimize_history = []
+        global dev_panel
+        if config.TASK == "finance" and dev_panel is None:
+            dev_panel = agent.goal_task.fetch_dev_panel()
+            print(f"========== Dev Panel:  ==========\n{len(dev_panel)} rows, {dev_panel['ticker'].nunique()} tickers, "
+                  f"{dev_panel['date'].min().date()}..{dev_panel['date'].max().date()}", end="\n\n")
         first_aware_content = action_environment_aware(agent)
-        solver_logic = action_read_logic("agent_module", "solver")
+        target_logic = action_read_logic("agent_module", agent.target_name)
         
         print(f"========== First Aware Content:  ==========\n{first_aware_content}", end="\n\n")
-        print(f"========== Solver Logic:  ==========\n{solver_logic}", end="\n\n")
+        print(f"========== {agent.target_name.capitalize()} Logic:  ==========\n{target_logic}", end="\n\n")
+        print(f"========== Tools:  ==========\n{agent.tool_names}", end="\n\n")
 
-        # agent.optimize_history.append({"role": "user", "content": first_aware_content})
-        agent.optimize_history.append({"role": "user", "content": "The logic of solver:\n" + solver_logic})
+        intro = f"The logic of {agent.target_name}:\n" + target_logic
+        if config.TASK == "finance":
+            intro += "\n\nTask description from the sealed evaluator:\n" + json.dumps(agent.goal_task.info, indent=1)
+        agent.optimize_history.append({"role": "user", "content": intro})
 
     def execute_action(agent, actions: typing.Dict):
         """
@@ -579,7 +772,13 @@ class Agent(AgentBase):
                         print(f"========== Action Call JSON Format LLM Result:  ==========\n{result[0]}", end="\n\n")
 
                 elif tool_call.function.name == "action_evaluate_on_task":
-                    result = action_evaluate_on_task(agent.goal_task, functools.partial(solver, agent))
+                    result = action_evaluate_on_task(agent.goal_task, agent)
+                elif tool_call.function.name == "action_dev_check":
+                    result = action_dev_check(agent, **arguments)
+                elif tool_call.function.name == "action_update_factor":
+                    result = action_update_factor(**arguments)
+                elif tool_call.function.name == "action_update_solver":
+                    result = action_update_solver(**arguments)
                 else:
                     raise ValueError(f"Unknown function name: {tool_call.function.name}")
 
@@ -590,8 +789,12 @@ class Agent(AgentBase):
                 result = "Error " + exception_stringio.getvalue()
                 exception_stringio.close()
 
-            if result.startswith("Error "):
-                # Always log full tracebacks so failures are diagnosable from the log.
+            if not isinstance(result, str):
+                # action_call_json_format_llm returns a list of dicts; tool messages must be text
+                result = json.dumps(result, ensure_ascii=False, default=str)
+            result = redact(result)
+            if result.startswith("Error ") or tool_call.function.name in ("action_evaluate_on_task", "action_dev_check"):
+                # Always log full tracebacks and evaluator feedback so runs are auditable from the log.
                 print(f"========== Tool Call Result:  ==========\n{result}", sep="", end="\n\n")
             else:
                 print(f"========== Tool Call Result:  ==========\n{result if len(result) < 100 else result[:100] + '...'}", sep="", end="\n\n")
@@ -603,8 +806,10 @@ class Agent(AgentBase):
 
 
         print(f"========== Action Counter:  ==========\n{action_counter}", end='\n\n')
-        if action_counter["evolve"] >= 100:
-            sys.exit(1)
+        if action_counter["evolve"] >= config.MAX_STEPS:
+            print(f"========== Step cap reached ({config.MAX_STEPS} planner steps)  ==========", end="\n\n")
+            agent.print_summary()
+            sys.exit(0)
         print(f"========== Agent Evolve:  ==========", end="\n\n")
         
         agent.evolve()
@@ -616,28 +821,18 @@ class Agent(AgentBase):
         print('-' * 120)
         action_counter["evolve"] += 1
 
-        tool_call_ids = set()
-        remain_optimize_history = []
-        for message in agent.optimize_history[-10:]:
-            if not isinstance(message, dict) and message.role == "assistant" and message.tool_calls:
-                tool_call_ids = set()
-                for tool_call in message.tool_calls:
-                    tool_call_ids.add(tool_call.id)
-            if not isinstance(message, dict) and message.role == "tool" and message.tool_call_id not in tool_call_ids:
-                print(f"========== Pop Item:  ==========\n{message}", end='\n\n')
-                continue
-            remain_optimize_history.append(message)
-        agent.optimize_history = remain_optimize_history
+        agent.optimize_history = trim_history(agent.optimize_history, keep=config.HISTORY_WINDOW)
 
         messages = [{"role": "system", "name": "Principles", "content": agent.goal_prompt}, 
                     {"role": "system", "name": "Environment", "content": action_environment_aware(agent)},
                     *agent.optimize_history]
         try:
-            response = agent.action_call_llm(messages=messages, model="o3-2025-04-16", response_format="text", tools=agent.action_functions, tool_choice="required")
+            response = agent.action_call_llm(messages=messages, model=config.PLANNER_MODEL, response_format="text", tools=agent.action_functions, tool_choice="required")
         except Exception as e:
             print(repr(e))
             for message in messages:
-                print(f"========== Message:  ==========\n{message}", end="\n\n")
+                print(f"========== Message:  ==========\n{redact(str(message))}", end="\n\n")
+            agent.print_summary()
             sys.exit(1)
         
         agent.optimize_history.append(response[0])
@@ -647,7 +842,7 @@ class Agent(AgentBase):
         agent,
         *,
         messages: typing.List[typing.Dict[str, str]], 
-        model: typing.Literal["gpt-3.5-turbo", "gpt-4o-mini", "gpt-4o", "gpt-5", "o3-2025-04-16"] = "o3-2025-04-16", 
+        model: str = None, 
         temperature: float = 1.0, 
         # max_completion_tokens: int = 4096, 
         num_of_response: int = 1,
@@ -655,6 +850,8 @@ class Agent(AgentBase):
         return_dict_keys: typing.List[str] = [], 
         requirements: str = "", 
     ):
+        if model is None:
+            model = config.SOLVER_MODEL
         system_prompt = (
             f"You are a helpful {role}.\n"
             f"Reply in JSON format, ONLY using the keys {return_dict_keys}.\n"
@@ -677,7 +874,7 @@ class Agent(AgentBase):
     def action_call_llm(
         agent, 
         *,
-        model: typing.Literal["gpt-3.5-turbo", "gpt-4o-mini", "gpt-4o", "gpt-5", "o3-2025-04-16"] = "o3-2025-04-16", 
+        model: str = None, 
         messages: typing.List[typing.Dict[str, str]], 
         temperature: float = 1.0, 
         # max_completion_tokens: int = 4096, 
@@ -702,6 +899,8 @@ class Agent(AgentBase):
             response (dict): The response from the OpenAI LLM.
         """
         try:
+            if model is None:
+                model = config.SOLVER_MODEL
             if response_format == "json":
                 response_format = "json_object"
             
@@ -726,8 +925,29 @@ class Agent(AgentBase):
                 kwargs["tools"] = tools
                 kwargs["tool_choice"] = tool_choice
 
-            response = agent.client.chat.completions.create(**kwargs)
-            # breakpoint()
+            response = None
+            for attempt in range(config.API_RETRIES):
+                try:
+                    response = agent.client.chat.completions.create(**kwargs)
+                    break
+                except Exception as e:
+                    status = getattr(e, "status_code", None)
+                    transient = status in (408, 409, 429, 500, 502, 503, 504) or status is None
+                    if not transient or attempt == config.API_RETRIES - 1:
+                        raise
+                    wait = 5 * (3 ** attempt)
+                    print(f"========== API retry:  ==========\n{type(e).__name__} (status {status}); retrying in {wait}s", end="\n\n", flush=True)
+                    import time as _time
+                    _time.sleep(wait)
+            usage = getattr(response, "usage", None)
+            if usage is not None:
+                rec = agent.usage[model]
+                rec["calls"] += 1
+                rec["prompt_tokens"] += getattr(usage, "prompt_tokens", 0) or 0
+                rec["completion_tokens"] += getattr(usage, "completion_tokens", 0) or 0
+                if tools is not None:   # a planner step
+                    print(f"========== Planner Usage:  ==========\nstep {action_counter['evolve']}: prompt_tokens={getattr(usage, 'prompt_tokens', None)} "
+                          f"completion_tokens={getattr(usage, 'completion_tokens', None)} cumulative={json.dumps(agent.usage)}", end="\n\n", flush=True)
             
             # response = response.choices[0].message.content
 
@@ -744,4 +964,4 @@ class Agent(AgentBase):
         except Exception as e:
             raise e
         
-self_evolving_agent = Agent()
+self_evolving_agent = None   # set by main.py to the running instance

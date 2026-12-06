@@ -19,5 +19,8 @@ The notes directory contains the following.
 - r_and_d_agent_quant_a_mulit_agent_framework_for_data_centric_factors_and_model_joint_optimizations_25sep25.pdf
   Copy of the R&D Agent-Quant paper at https://arxiv.org/pdf/2505.15155
 
+- submission_445866537
+  Instructor's feedback on my midway report
+
 
 

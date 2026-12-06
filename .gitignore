@@ -37,3 +37,10 @@ report/**/*.synctex.gz
 
 # private machine details, local only
 notes/my_system.txt
+
+# sealed evaluator: downloaded market data and the live audit trail (curated copies live under runs/<run_id>/)
+sealed_evaluator/data/
+sealed_evaluator/audit/
+
+# per-run dumps of the agent's self-modified code (large; the best factors are kept in runs/)
+dumps/
