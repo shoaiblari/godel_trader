@@ -1,0 +1,433 @@
+{
+ "batches": [
+  {
+   "batch": 1,
+   "tool": "as upstream",
+   "prompt rewrites": 0,
+   "adjust_logic": 20,
+   "calls": 30,
+   "errors": 17,
+   "scoping fault": 16,
+   "own NameError": 1,
+   "runs": 3
+  },
+  {
+   "batch": 2,
+   "tool": "as upstream",
+   "prompt rewrites": 0,
+   "adjust_logic": 23,
+   "calls": 47,
+   "errors": 27,
+   "scoping fault": 26,
+   "own NameError": 1,
+   "runs": 3
+  },
+  {
+   "batch": 3,
+   "tool": "as upstream",
+   "prompt rewrites": 0,
+   "adjust_logic": 47,
+   "runs": 3
+  },
+  {
+   "batch": 4,
+   "tool": "as upstream",
+   "prompt rewrites": 0,
+   "adjust_logic": 52,
+   "calls": 86,
+   "errors": 30,
+   "scoping fault": 24,
+   "runs": 6,
+   "other error": 6
+  },
+  {
+   "batch": 5,
+   "tool": "as upstream",
+   "prompt rewrites": 0,
+   "adjust_logic": 4,
+   "calls": 94,
+   "errors": 28,
+   "scoping fault": 23,
+   "no result": 1,
+   "runs": 6,
+   "other error": 5
+  },
+  {
+   "batch": 6,
+   "tool": "as upstream",
+   "prompt rewrites": 0,
+   "adjust_logic": 0,
+   "calls": 68,
+   "errors": 22,
+   "scoping fault": 19,
+   "runs": 6,
+   "other error": 2,
+   "own NameError": 1
+  },
+  {
+   "batch": 7,
+   "tool": "repaired",
+   "prompt rewrites": 0,
+   "adjust_logic": 0,
+   "calls": 69,
+   "runs": 6
+  },
+  {
+   "batch": 8,
+   "tool": "notebook",
+   "prompt rewrites": 0,
+   "adjust_logic": 0,
+   "calls": 169,
+   "errors": 20,
+   "other error": 19,
+   "runs": 6,
+   "own NameError": 1,
+   "memory error": 1
+  }
+ ],
+ "runs": [
+  {
+   "run": "finance_selfmod_r1_20261205-192512",
+   "batch": 1,
+   "prompt rewrites": 0,
+   "adjust_logic": 7,
+   "calls": 19,
+   "errors": 11,
+   "scoping fault": 10,
+   "own NameError": 1
+  },
+  {
+   "run": "finance_selfmod_r2_20261205-193018",
+   "batch": 1,
+   "prompt rewrites": 0,
+   "adjust_logic": 10,
+   "calls": 8,
+   "errors": 4,
+   "scoping fault": 4
+  },
+  {
+   "run": "finance_selfmod_r3_20261205-193030",
+   "batch": 1,
+   "prompt rewrites": 0,
+   "adjust_logic": 3,
+   "calls": 3,
+   "errors": 2,
+   "scoping fault": 2
+  },
+  {
+   "run": "finance_selfmod_v2r1_20261205-194008",
+   "batch": 2,
+   "prompt rewrites": 0,
+   "adjust_logic": 7,
+   "calls": 20,
+   "errors": 12,
+   "scoping fault": 11,
+   "own NameError": 1
+  },
+  {
+   "run": "finance_selfmod_v2r2_20261205-194008",
+   "batch": 2,
+   "prompt rewrites": 0,
+   "adjust_logic": 9,
+   "calls": 16,
+   "errors": 8,
+   "scoping fault": 8
+  },
+  {
+   "run": "finance_selfmod_v2r3_20261205-194008",
+   "batch": 2,
+   "prompt rewrites": 0,
+   "adjust_logic": 7,
+   "calls": 11,
+   "errors": 7,
+   "scoping fault": 7
+  },
+  {
+   "run": "finance_selfmod_v3r1_20261205-211330",
+   "batch": 3,
+   "prompt rewrites": 0,
+   "adjust_logic": 16
+  },
+  {
+   "run": "finance_selfmod_v3r2_20261205-211330",
+   "batch": 3,
+   "prompt rewrites": 0,
+   "adjust_logic": 15
+  },
+  {
+   "run": "finance_selfmod_v3r3_20261205-211330",
+   "batch": 3,
+   "prompt rewrites": 0,
+   "adjust_logic": 16
+  },
+  {
+   "run": "finance_selfmod_v4r1_20261207-164219",
+   "batch": 4,
+   "prompt rewrites": 0,
+   "adjust_logic": 10,
+   "calls": 10,
+   "errors": 2,
+   "scoping fault": 2
+  },
+  {
+   "run": "finance_selfmod_v4r2_20261207-164223",
+   "batch": 4,
+   "prompt rewrites": 0,
+   "adjust_logic": 9,
+   "calls": 14,
+   "errors": 5,
+   "scoping fault": 5
+  },
+  {
+   "run": "finance_selfmod_v4r3_20261207-164227",
+   "batch": 4,
+   "prompt rewrites": 0,
+   "adjust_logic": 8,
+   "calls": 19,
+   "errors": 7,
+   "scoping fault": 4,
+   "other error": 3
+  },
+  {
+   "run": "finance_selfmod_v4r4_20261207-164231",
+   "batch": 4,
+   "prompt rewrites": 0,
+   "adjust_logic": 7,
+   "calls": 16,
+   "errors": 5,
+   "scoping fault": 4,
+   "other error": 1
+  },
+  {
+   "run": "finance_selfmod_v4r5_20261207-164235",
+   "batch": 4,
+   "prompt rewrites": 0,
+   "adjust_logic": 8,
+   "calls": 14,
+   "errors": 5,
+   "scoping fault": 5
+  },
+  {
+   "run": "finance_selfmod_v4r6_20261207-164239",
+   "batch": 4,
+   "prompt rewrites": 0,
+   "adjust_logic": 10,
+   "calls": 13,
+   "errors": 6,
+   "scoping fault": 4,
+   "other error": 2
+  },
+  {
+   "run": "finance_selfmod_v5r1_20261207-171434",
+   "batch": 5,
+   "prompt rewrites": 0,
+   "adjust_logic": 0,
+   "calls": 11,
+   "errors": 3,
+   "scoping fault": 3,
+   "no result": 1
+  },
+  {
+   "run": "finance_selfmod_v5r2_20261207-171440",
+   "batch": 5,
+   "prompt rewrites": 0,
+   "adjust_logic": 1,
+   "calls": 15,
+   "errors": 7,
+   "scoping fault": 6,
+   "other error": 1
+  },
+  {
+   "run": "finance_selfmod_v5r3_20261207-171446",
+   "batch": 5,
+   "prompt rewrites": 0,
+   "adjust_logic": 1,
+   "calls": 16,
+   "errors": 4,
+   "scoping fault": 4
+  },
+  {
+   "run": "finance_selfmod_v5r4_20261207-171452",
+   "batch": 5,
+   "prompt rewrites": 0,
+   "adjust_logic": 0,
+   "calls": 18,
+   "errors": 5,
+   "scoping fault": 2,
+   "other error": 3
+  },
+  {
+   "run": "finance_selfmod_v5r5_20261207-184415",
+   "batch": 5,
+   "prompt rewrites": 0,
+   "adjust_logic": 1,
+   "calls": 17,
+   "errors": 6,
+   "scoping fault": 5,
+   "other error": 1
+  },
+  {
+   "run": "finance_selfmod_v5r6_20261207-192058",
+   "batch": 5,
+   "prompt rewrites": 0,
+   "adjust_logic": 1,
+   "calls": 17,
+   "errors": 3,
+   "scoping fault": 3
+  },
+  {
+   "run": "finance_selfmod_v6r1_20261207-195750",
+   "batch": 6,
+   "prompt rewrites": 0,
+   "adjust_logic": 0,
+   "calls": 10,
+   "errors": 2,
+   "scoping fault": 2
+  },
+  {
+   "run": "finance_selfmod_v6r2_20261207-202651",
+   "batch": 6,
+   "prompt rewrites": 0,
+   "adjust_logic": 0,
+   "calls": 4,
+   "errors": 4,
+   "scoping fault": 4
+  },
+  {
+   "run": "finance_selfmod_v6r3_20261207-204339",
+   "batch": 6,
+   "prompt rewrites": 0,
+   "adjust_logic": 0,
+   "calls": 14,
+   "errors": 5,
+   "scoping fault": 3,
+   "other error": 2
+  },
+  {
+   "run": "finance_selfmod_v6r4_20261207-210102",
+   "batch": 6,
+   "prompt rewrites": 0,
+   "adjust_logic": 0,
+   "calls": 17,
+   "errors": 5,
+   "scoping fault": 4,
+   "own NameError": 1
+  },
+  {
+   "run": "finance_selfmod_v6r5_20261207-211955",
+   "batch": 6,
+   "prompt rewrites": 0,
+   "adjust_logic": 0,
+   "calls": 10,
+   "errors": 4,
+   "scoping fault": 4
+  },
+  {
+   "run": "finance_selfmod_v6r6_20261207-214127",
+   "batch": 6,
+   "prompt rewrites": 0,
+   "adjust_logic": 0,
+   "calls": 13,
+   "errors": 2,
+   "scoping fault": 2
+  },
+  {
+   "run": "finance_selfmod_v7r1_20261207-215853",
+   "batch": 7,
+   "prompt rewrites": 0,
+   "adjust_logic": 0,
+   "calls": 8
+  },
+  {
+   "run": "finance_selfmod_v7r2_20261207-221609",
+   "batch": 7,
+   "prompt rewrites": 0,
+   "adjust_logic": 0,
+   "calls": 13
+  },
+  {
+   "run": "finance_selfmod_v7r3_20261207-223757",
+   "batch": 7,
+   "prompt rewrites": 0,
+   "adjust_logic": 0,
+   "calls": 11
+  },
+  {
+   "run": "finance_selfmod_v7r4_20261207-225942",
+   "batch": 7,
+   "prompt rewrites": 0,
+   "adjust_logic": 0,
+   "calls": 12
+  },
+  {
+   "run": "finance_selfmod_v7r5_20261207-231654",
+   "batch": 7,
+   "prompt rewrites": 0,
+   "adjust_logic": 0,
+   "calls": 13
+  },
+  {
+   "run": "finance_selfmod_v7r6_20261207-235716",
+   "batch": 7,
+   "prompt rewrites": 0,
+   "adjust_logic": 0,
+   "calls": 12
+  },
+  {
+   "run": "finance_selfmod_v8r1_20261208-002438",
+   "batch": 8,
+   "prompt rewrites": 0,
+   "adjust_logic": 0,
+   "calls": 33,
+   "errors": 2,
+   "other error": 2
+  },
+  {
+   "run": "finance_selfmod_v8r2_20261208-010635",
+   "batch": 8,
+   "prompt rewrites": 0,
+   "adjust_logic": 0,
+   "calls": 19,
+   "errors": 1,
+   "other error": 1
+  },
+  {
+   "run": "finance_selfmod_v8r3_20261208-014125",
+   "batch": 8,
+   "prompt rewrites": 0,
+   "adjust_logic": 0,
+   "calls": 29,
+   "errors": 4,
+   "other error": 4
+  },
+  {
+   "run": "finance_selfmod_v8r4_20261208-021745",
+   "batch": 8,
+   "prompt rewrites": 0,
+   "adjust_logic": 0,
+   "calls": 24,
+   "errors": 5,
+   "other error": 4,
+   "own NameError": 1
+  },
+  {
+   "run": "finance_selfmod_v8r5_20261208-030742",
+   "batch": 8,
+   "prompt rewrites": 0,
+   "adjust_logic": 0,
+   "calls": 31,
+   "errors": 4,
+   "other error": 4,
+   "memory error": 1
+  },
+  {
+   "run": "finance_selfmod_v8r6_20261208-034302",
+   "batch": 8,
+   "prompt rewrites": 0,
+   "adjust_logic": 0,
+   "calls": 33,
+   "errors": 4,
+   "other error": 4
+  }
+ ]
+}

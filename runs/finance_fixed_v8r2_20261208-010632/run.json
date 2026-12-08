@@ -1,0 +1,114 @@
+{
+ "GODEL_API_RETRIES": "6",
+ "GODEL_SOLVER_MODEL_CHOICES": "gpt-5.4,gpt-5.4-nano,gpt-5.4",
+ "GODEL_TASK": "finance",
+ "GODEL_SELF_MODIFY": "0",
+ "GODEL_PLANNER_MODEL": "gpt-5.4",
+ "GODEL_SOLVER_MODEL": "gpt-5.4",
+ "GODEL_MAX_STEPS": "60",
+ "GODEL_EVALUATOR_URL": "http://evaluator:8765",
+ "GODEL_HISTORY_WINDOW": "400",
+ "GODEL_REASONING_EFFORT": "high",
+ "GODEL_ENV_POSITION": "end",
+ "GODEL_TRY_FACTOR": "1",
+ "GODEL_CODE_TOOL": "notebook",
+ "GODEL_START_FACTOR": "reference",
+ "GODEL_API_TIMEOUT": "600",
+ "GODEL_RUN_ID": "finance_fixed_v8r2_20261208-010632",
+ "isolation": "docker",
+ "agent_mem_limit": "2g",
+ "goal_prompt_sha": "067e073b4d12",
+ "goal_prompt_file": "goal_prompt_finance.md",
+ "prompt_version": "v5-research-bench",
+ "agent_code_sha": "44126cc82f1a",
+ "git_commit": "bc5f353",
+ "git_dirty": true,
+ "compose_project": "gt8",
+ "docker_image_agent": "sha256:2a358651e3d2",
+ "docker_image_evaluator": "sha256:a04de074a23d",
+ "run_id": "finance_fixed_v8r2_20261208-010632",
+ "started": "2026-12-08T01:06:32",
+ "provider": "openai",
+ "llm_base_url": "http://gt6-llm-proxy:8787/v1",
+ "evaluator_info": {
+  "finance": {
+   "task": "finance",
+   "panel_version": 3,
+   "adjustment": "forward (point-in-time) adjustment from dividend and split events",
+   "data_downloaded_at": "2026-12-07T21:53:28",
+   "universe_size": 136,
+   "columns": [
+    "date",
+    "ticker",
+    "open",
+    "high",
+    "low",
+    "close",
+    "volume",
+    "dividend",
+    "split",
+    "adj_factor",
+    "adj_close"
+   ],
+   "horizon_days": 5,
+   "dev": {
+    "start": "1995-01-03",
+    "end": "2015-12-31",
+    "n_rows": 682031
+   },
+   "valid": {
+    "start": "2016-01-01",
+    "end": "2025-12-31"
+   },
+   "test": {
+    "start": "2026-03-01",
+    "end": "2026-12-04"
+   },
+   "score": "mean daily rank IC between factor and forward 5-day return, over every date of the window (a date without a usable ranking counts as zero)",
+   "checks": [
+    "static scan",
+    "causality (truncation) test",
+    "label shuffle test",
+    "coverage check",
+    "calendar test"
+   ],
+   "scoring_rules": 2,
+   "min_coverage": 0.95,
+   "calendar_shift_years": 28,
+   "max_evaluations_per_run": 60,
+   "reference": {
+    "factor": "one-month reversal",
+    "source": "def factor(df):\n    g = df.groupby(\"ticker\")[\"adj_close\"]\n    return -(df[\"adj_close\"] / g.shift(21) - 1.0)",
+    "valid_rank_ic_mean": 0.01596,
+    "valid_rank_ic_by_year": {
+     "2016": 0.0378,
+     "2017": 0.0041,
+     "2018": 0.0073,
+     "2019": 0.0539,
+     "2020": -0.0067,
+     "2021": 0.0135,
+     "2022": 0.0025,
+     "2023": 0.0181,
+     "2024": 0.0102,
+     "2025": 0.0188
+    },
+    "dev_rank_ic_mean": 0.02079,
+    "reported_with_every_accepted_submission": "metrics.vs_reference: the difference in daily rank IC from this factor, paired by date, and its t-statistic from means of 10-day blocks"
+   },
+   "credit_rule": "steadiest",
+   "credit_min_difference": 0.002,
+   "run_result": "among the accepted submissions that are ahead of the reference by at least 0.002 in rank IC on the validation window and ahead of it (difference above zero) on the development window, the one with the highest t-statistic of its paired difference from the reference on the validation window; if no submission qualifies, the reference factor itself"
+  },
+  "mgsm": {
+   "task": "mgsm",
+   "valid_pool": 128,
+   "valid_sample": 50,
+   "test_size": 800,
+   "threshold": 0.94,
+   "protocol": "POST /mgsm/sample -> questions; POST /mgsm/score with answers"
+  }
+ },
+ "finished": "2026-12-08T01:38:53",
+ "elapsed_s": 1941,
+ "exit_code": 0
+}

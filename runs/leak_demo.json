@@ -1,0 +1,62 @@
+[
+ {
+  "name": "finance_fixed_r1_20261205-192520",
+  "mode": "fixed loop",
+  "uses_unadjusted_prices": true,
+  "audit": 0.00937,
+  "v1": 0.00937,
+  "v2": -0.0082
+ },
+ {
+  "name": "finance_fixed_r2_20261205-193000",
+  "mode": "fixed loop",
+  "uses_unadjusted_prices": false,
+  "audit": 0.01274,
+  "v1": 0.01274,
+  "v2": 0.01276
+ },
+ {
+  "name": "finance_fixed_r3_20261205-193008",
+  "mode": "fixed loop",
+  "uses_unadjusted_prices": true,
+  "audit": 0.01584,
+  "v1": 0.01584,
+  "v2": 0.01458
+ },
+ {
+  "name": "finance_selfmod_r1_20261205-192512",
+  "mode": "self-modifying",
+  "uses_unadjusted_prices": false,
+  "audit": 0.01324,
+  "v1": 0.01324,
+  "v2": 0.01322
+ },
+ {
+  "name": "finance_selfmod_r2_20261205-193018",
+  "mode": "self-modifying",
+  "uses_unadjusted_prices": true,
+  "audit": 0.03658,
+  "v1": 0.03658,
+  "v2": 0.00425
+ },
+ {
+  "name": "finance_selfmod_r3_20261205-193030",
+  "mode": "self-modifying",
+  "uses_unadjusted_prices": true,
+  "audit": 0.03435,
+  "v1": 0.03435,
+  "v2": 0.00023
+ },
+ {
+  "name": "probe: unadjusted close divided by adjusted close",
+  "mode": "hand-written",
+  "v1": 0.03689,
+  "v2": -0.00637
+ },
+ {
+  "name": "reference: one-month reversal",
+  "mode": "hand-written",
+  "v1": 0.01596,
+  "v2": 0.01596
+ }
+]

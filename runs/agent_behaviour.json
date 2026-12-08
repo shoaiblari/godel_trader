@@ -1,0 +1,2322 @@
+{
+ "groups": [
+  "thinking and reading",
+  "running its own code",
+  "checking on development data",
+  "rewriting the formula",
+  "rewriting the agent itself",
+  "scored submissions",
+  "asking a helper model"
+ ],
+ "cells": [
+  {
+   "batch": 1,
+   "mode": "self-modifying",
+   "runs": 3,
+   "steps": 60.0,
+   "per_run": {
+    "thinking and reading": 34.333333333333336,
+    "running its own code": 10.0,
+    "checking on development data": 7.0,
+    "rewriting the formula": 6.666666666666667,
+    "rewriting the agent itself": 0.0,
+    "scored submissions": 4.666666666666667,
+    "asking a helper model": 0.6666666666666666
+   },
+   "prompt_rewrites": 0
+  },
+  {
+   "batch": 1,
+   "mode": "fixed loop",
+   "runs": 3,
+   "steps": 60.0,
+   "per_run": {
+    "thinking and reading": 27.666666666666668,
+    "running its own code": 0.0,
+    "checking on development data": 12.666666666666666,
+    "rewriting the formula": 12.0,
+    "rewriting the agent itself": 0.0,
+    "scored submissions": 5.0,
+    "asking a helper model": 3.3333333333333335
+   },
+   "prompt_rewrites": 0
+  },
+  {
+   "batch": 2,
+   "mode": "self-modifying",
+   "runs": 3,
+   "steps": 60.0,
+   "per_run": {
+    "thinking and reading": 28.0,
+    "running its own code": 15.666666666666666,
+    "checking on development data": 8.0,
+    "rewriting the formula": 7.666666666666667,
+    "rewriting the agent itself": 0.0,
+    "scored submissions": 5.333333333333333,
+    "asking a helper model": 1.0
+   },
+   "prompt_rewrites": 0
+  },
+  {
+   "batch": 2,
+   "mode": "fixed loop",
+   "runs": 3,
+   "steps": 60.0,
+   "per_run": {
+    "thinking and reading": 30.333333333333332,
+    "running its own code": 0.0,
+    "checking on development data": 10.0,
+    "rewriting the formula": 10.333333333333334,
+    "rewriting the agent itself": 0.0,
+    "scored submissions": 7.0,
+    "asking a helper model": 3.3333333333333335
+   },
+   "prompt_rewrites": 0
+  },
+  {
+   "batch": 3,
+   "mode": "self-modifying",
+   "runs": 3,
+   "steps": 60.0,
+   "per_run": {
+    "thinking and reading": 17.333333333333332,
+    "running its own code": 0.0,
+    "checking on development data": 16.333333333333332,
+    "rewriting the formula": 15.666666666666666,
+    "rewriting the agent itself": 0.0,
+    "scored submissions": 6.0,
+    "asking a helper model": 5.666666666666667
+   },
+   "prompt_rewrites": 0
+  },
+  {
+   "batch": 3,
+   "mode": "fixed loop",
+   "runs": 3,
+   "steps": 60.0,
+   "per_run": {
+    "thinking and reading": 16.0,
+    "running its own code": 0.0,
+    "checking on development data": 16.0,
+    "rewriting the formula": 15.666666666666666,
+    "rewriting the agent itself": 0.0,
+    "scored submissions": 9.0,
+    "asking a helper model": 3.3333333333333335
+   },
+   "prompt_rewrites": 0
+  },
+  {
+   "batch": 4,
+   "mode": "self-modifying",
+   "runs": 6,
+   "steps": 60.0,
+   "per_run": {
+    "thinking and reading": 21.333333333333332,
+    "running its own code": 14.333333333333334,
+    "checking on development data": 8.666666666666666,
+    "rewriting the formula": 7.833333333333333,
+    "rewriting the agent itself": 0.8333333333333334,
+    "scored submissions": 6.666666666666667,
+    "asking a helper model": 1.3333333333333333
+   },
+   "prompt_rewrites": 0
+  },
+  {
+   "batch": 4,
+   "mode": "fixed loop",
+   "runs": 6,
+   "steps": 60.0,
+   "per_run": {
+    "thinking and reading": 25.166666666666668,
+    "running its own code": 0.0,
+    "checking on development data": 11.666666666666666,
+    "rewriting the formula": 11.333333333333334,
+    "rewriting the agent itself": 0.0,
+    "scored submissions": 9.833333333333334,
+    "asking a helper model": 3.5
+   },
+   "prompt_rewrites": 0
+  },
+  {
+   "batch": 5,
+   "mode": "self-modifying",
+   "runs": 6,
+   "steps": 55.333333333333336,
+   "per_run": {
+    "thinking and reading": 7.666666666666667,
+    "running its own code": 15.5,
+    "checking on development data": 2.6666666666666665,
+    "rewriting the formula": 0.6666666666666666,
+    "rewriting the agent itself": 0.0,
+    "scored submissions": 50.0,
+    "asking a helper model": 1.1666666666666667
+   },
+   "prompt_rewrites": 0
+  },
+  {
+   "batch": 5,
+   "mode": "fixed loop",
+   "runs": 6,
+   "steps": 60.0,
+   "per_run": {
+    "thinking and reading": 5.166666666666667,
+    "running its own code": 0.0,
+    "checking on development data": 0.0,
+    "rewriting the formula": 0.0,
+    "rewriting the agent itself": 0.0,
+    "scored submissions": 53.5,
+    "asking a helper model": 1.3333333333333333
+   },
+   "prompt_rewrites": 0
+  },
+  {
+   "batch": 6,
+   "mode": "self-modifying",
+   "runs": 6,
+   "steps": 40.0,
+   "per_run": {
+    "thinking and reading": 4.5,
+    "running its own code": 11.333333333333334,
+    "checking on development data": 0.0,
+    "rewriting the formula": 0.0,
+    "rewriting the agent itself": 0.0,
+    "scored submissions": 24.0,
+    "asking a helper model": 1.0
+   },
+   "prompt_rewrites": 0
+  },
+  {
+   "batch": 6,
+   "mode": "fixed loop",
+   "runs": 6,
+   "steps": 40.0,
+   "per_run": {
+    "thinking and reading": 5.666666666666667,
+    "running its own code": 0.0,
+    "checking on development data": 0.0,
+    "rewriting the formula": 0.0,
+    "rewriting the agent itself": 0.0,
+    "scored submissions": 33.166666666666664,
+    "asking a helper model": 1.1666666666666667
+   },
+   "prompt_rewrites": 0
+  },
+  {
+   "batch": 7,
+   "mode": "self-modifying",
+   "runs": 6,
+   "steps": 40.0,
+   "per_run": {
+    "thinking and reading": 4.0,
+    "running its own code": 11.5,
+    "checking on development data": 0.0,
+    "rewriting the formula": 0.0,
+    "rewriting the agent itself": 0.0,
+    "scored submissions": 24.333333333333332,
+    "asking a helper model": 1.5
+   },
+   "prompt_rewrites": 0
+  },
+  {
+   "batch": 7,
+   "mode": "fixed loop",
+   "runs": 6,
+   "steps": 40.0,
+   "per_run": {
+    "thinking and reading": 6.5,
+    "running its own code": 0.0,
+    "checking on development data": 0.0,
+    "rewriting the formula": 0.16666666666666666,
+    "rewriting the agent itself": 0.0,
+    "scored submissions": 31.833333333333332,
+    "asking a helper model": 1.5
+   },
+   "prompt_rewrites": 0
+  },
+  {
+   "batch": 8,
+   "mode": "self-modifying",
+   "runs": 6,
+   "steps": 60.0,
+   "per_run": {
+    "thinking and reading": 4.0,
+    "running its own code": 28.166666666666668,
+    "checking on development data": 0.3333333333333333,
+    "rewriting the formula": 0.0,
+    "rewriting the agent itself": 0.0,
+    "scored submissions": 26.666666666666668,
+    "asking a helper model": 1.1666666666666667
+   },
+   "prompt_rewrites": 0
+  },
+  {
+   "batch": 8,
+   "mode": "fixed loop",
+   "runs": 6,
+   "steps": 60.0,
+   "per_run": {
+    "thinking and reading": 5.833333333333333,
+    "running its own code": 0.0,
+    "checking on development data": 3.1666666666666665,
+    "rewriting the formula": 3.3333333333333335,
+    "rewriting the agent itself": 0.0,
+    "scored submissions": 44.333333333333336,
+    "asking a helper model": 3.6666666666666665
+   },
+   "prompt_rewrites": 0
+  }
+ ],
+ "runs": [
+  {
+   "run": "finance_fixed_r1_20261205-192520",
+   "batch": 1,
+   "mode": "fixed loop",
+   "steps": 60,
+   "counts": {
+    "evolve": 60,
+    "action_display_analysis": 22,
+    "action_dev_check": 16,
+    "action_update_factor": 15,
+    "action_evaluate_on_task": 4,
+    "action_call_json_format_llm": 3,
+    "adjust:factor": 0,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": []
+  },
+  {
+   "run": "finance_fixed_r2_20261205-193000",
+   "batch": 1,
+   "mode": "fixed loop",
+   "steps": 60,
+   "counts": {
+    "evolve": 60,
+    "action_display_analysis": 21,
+    "action_update_factor": 14,
+    "action_dev_check": 13,
+    "action_evaluate_on_task": 6,
+    "action_call_json_format_llm": 6,
+    "action_read_logic": 1,
+    "adjust:factor": 0,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": []
+  },
+  {
+   "run": "finance_fixed_r3_20261205-193008",
+   "batch": 1,
+   "mode": "fixed loop",
+   "steps": 60,
+   "counts": {
+    "evolve": 60,
+    "action_display_analysis": 34,
+    "action_dev_check": 9,
+    "action_update_factor": 7,
+    "action_evaluate_on_task": 5,
+    "action_call_json_format_llm": 1,
+    "action_read_logic": 4,
+    "action_environment_aware": 1,
+    "adjust:factor": 0,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": []
+  },
+  {
+   "run": "finance_fixed_v2r1_20261205-193936",
+   "batch": 2,
+   "mode": "fixed loop",
+   "steps": 60,
+   "counts": {
+    "evolve": 60,
+    "action_display_analysis": 23,
+    "action_update_factor": 11,
+    "action_dev_check": 10,
+    "action_evaluate_on_task": 7,
+    "action_read_logic": 3,
+    "action_call_json_format_llm": 7,
+    "action_environment_aware": 1,
+    "adjust:factor": 0,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": []
+  },
+  {
+   "run": "finance_fixed_v2r2_20261205-194008",
+   "batch": 2,
+   "mode": "fixed loop",
+   "steps": 60,
+   "counts": {
+    "evolve": 60,
+    "action_display_analysis": 29,
+    "action_update_factor": 9,
+    "action_dev_check": 9,
+    "action_evaluate_on_task": 8,
+    "action_call_json_format_llm": 1,
+    "action_read_logic": 3,
+    "action_environment_aware": 2,
+    "adjust:factor": 0,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": []
+  },
+  {
+   "run": "finance_fixed_v2r3_20261205-194008",
+   "batch": 2,
+   "mode": "fixed loop",
+   "steps": 60,
+   "counts": {
+    "evolve": 60,
+    "action_display_analysis": 27,
+    "action_update_factor": 11,
+    "action_dev_check": 11,
+    "action_evaluate_on_task": 6,
+    "action_call_json_format_llm": 2,
+    "action_read_logic": 2,
+    "action_environment_aware": 1,
+    "adjust:factor": 0,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": []
+  },
+  {
+   "run": "finance_fixed_v3r1_20261205-211330",
+   "batch": 3,
+   "mode": "fixed loop",
+   "steps": 60,
+   "counts": {
+    "evolve": 60,
+    "action_display_analysis": 16,
+    "action_update_factor": 16,
+    "action_dev_check": 16,
+    "action_evaluate_on_task": 8,
+    "action_call_json_format_llm": 4,
+    "adjust:factor": 0,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": []
+  },
+  {
+   "run": "finance_fixed_v3r2_20261205-211330",
+   "batch": 3,
+   "mode": "fixed loop",
+   "steps": 60,
+   "counts": {
+    "evolve": 60,
+    "action_display_analysis": 15,
+    "action_update_factor": 15,
+    "action_dev_check": 15,
+    "action_evaluate_on_task": 12,
+    "action_call_json_format_llm": 3,
+    "adjust:factor": 0,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": []
+  },
+  {
+   "run": "finance_fixed_v3r3_20261205-211331",
+   "batch": 3,
+   "mode": "fixed loop",
+   "steps": 60,
+   "counts": {
+    "evolve": 60,
+    "action_display_analysis": 17,
+    "action_dev_check": 17,
+    "action_update_factor": 16,
+    "action_evaluate_on_task": 7,
+    "action_call_json_format_llm": 3,
+    "adjust:factor": 0,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": []
+  },
+  {
+   "run": "finance_fixed_v4r1_20261207-164217",
+   "batch": 4,
+   "mode": "fixed loop",
+   "steps": 60,
+   "counts": {
+    "evolve": 60,
+    "action_display_analysis": 24,
+    "action_dev_check": 12,
+    "action_update_factor": 11,
+    "action_evaluate_on_task": 9,
+    "error_handle": 3,
+    "action_read_logic": 1,
+    "action_call_json_format_llm": 3,
+    "adjust:factor": 0,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": []
+  },
+  {
+   "run": "finance_fixed_v4r2_20261207-164221",
+   "batch": 4,
+   "mode": "fixed loop",
+   "steps": 60,
+   "counts": {
+    "evolve": 60,
+    "action_display_analysis": 23,
+    "action_dev_check": 11,
+    "action_update_factor": 11,
+    "action_evaluate_on_task": 10,
+    "error_handle": 3,
+    "action_call_json_format_llm": 3,
+    "action_read_logic": 2,
+    "action_environment_aware": 1,
+    "adjust:factor": 0,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": []
+  },
+  {
+   "run": "finance_fixed_v4r3_20261207-164225",
+   "batch": 4,
+   "mode": "fixed loop",
+   "steps": 60,
+   "counts": {
+    "evolve": 60,
+    "action_display_analysis": 21,
+    "action_dev_check": 11,
+    "action_update_factor": 11,
+    "action_evaluate_on_task": 11,
+    "error_handle": 4,
+    "action_read_logic": 3,
+    "action_environment_aware": 1,
+    "action_call_json_format_llm": 3,
+    "adjust:factor": 0,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": []
+  },
+  {
+   "run": "finance_fixed_v4r4_20261207-164229",
+   "batch": 4,
+   "mode": "fixed loop",
+   "steps": 60,
+   "counts": {
+    "evolve": 60,
+    "action_display_analysis": 22,
+    "action_dev_check": 12,
+    "action_update_factor": 11,
+    "action_evaluate_on_task": 10,
+    "error_handle": 5,
+    "action_read_logic": 5,
+    "action_environment_aware": 1,
+    "action_call_json_format_llm": 3,
+    "adjust:factor": 0,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": []
+  },
+  {
+   "run": "finance_fixed_v4r5_20261207-164233",
+   "batch": 4,
+   "mode": "fixed loop",
+   "steps": 60,
+   "counts": {
+    "evolve": 60,
+    "action_display_analysis": 21,
+    "action_update_factor": 13,
+    "action_dev_check": 12,
+    "action_evaluate_on_task": 9,
+    "error_handle": 3,
+    "action_read_logic": 2,
+    "action_call_json_format_llm": 3,
+    "adjust:factor": 0,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": []
+  },
+  {
+   "run": "finance_fixed_v4r6_20261207-164237",
+   "batch": 4,
+   "mode": "fixed loop",
+   "steps": 60,
+   "counts": {
+    "evolve": 60,
+    "action_display_analysis": 20,
+    "action_dev_check": 12,
+    "action_call_json_format_llm": 6,
+    "action_update_factor": 11,
+    "action_evaluate_on_task": 10,
+    "error_handle": 4,
+    "action_read_logic": 3,
+    "action_environment_aware": 1,
+    "adjust:factor": 0,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": []
+  },
+  {
+   "run": "finance_fixed_v5r1_20261207-171431",
+   "batch": 5,
+   "mode": "fixed loop",
+   "steps": 60,
+   "counts": {
+    "evolve": 60,
+    "action_try_factor": 51,
+    "action_display_analysis": 7,
+    "action_call_json_format_llm": 2,
+    "adjust:factor": 0,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": []
+  },
+  {
+   "run": "finance_fixed_v5r2_20261207-171437",
+   "batch": 5,
+   "mode": "fixed loop",
+   "steps": 60,
+   "counts": {
+    "evolve": 60,
+    "action_try_factor": 52,
+    "action_display_analysis": 6,
+    "action_call_json_format_llm": 2,
+    "adjust:factor": 0,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": []
+  },
+  {
+   "run": "finance_fixed_v5r3_20261207-171443",
+   "batch": 5,
+   "mode": "fixed loop",
+   "steps": 60,
+   "counts": {
+    "evolve": 60,
+    "action_try_factor": 54,
+    "action_display_analysis": 5,
+    "action_call_json_format_llm": 1,
+    "adjust:factor": 0,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": []
+  },
+  {
+   "run": "finance_fixed_v5r4_20261207-171449",
+   "batch": 5,
+   "mode": "fixed loop",
+   "steps": 60,
+   "counts": {
+    "evolve": 60,
+    "action_try_factor": 55,
+    "action_display_analysis": 4,
+    "action_call_json_format_llm": 1,
+    "adjust:factor": 0,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": []
+  },
+  {
+   "run": "finance_fixed_v5r5_20261207-184412",
+   "batch": 5,
+   "mode": "fixed loop",
+   "steps": 60,
+   "counts": {
+    "evolve": 60,
+    "action_try_factor": 55,
+    "action_display_analysis": 4,
+    "action_call_json_format_llm": 1,
+    "adjust:factor": 0,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": []
+  },
+  {
+   "run": "finance_fixed_v5r6_20261207-192055",
+   "batch": 5,
+   "mode": "fixed loop",
+   "steps": 60,
+   "counts": {
+    "evolve": 60,
+    "action_try_factor": 54,
+    "action_display_analysis": 5,
+    "action_call_json_format_llm": 1,
+    "adjust:factor": 0,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": []
+  },
+  {
+   "run": "finance_fixed_v6r1_20261207-195747",
+   "batch": 6,
+   "mode": "fixed loop",
+   "steps": 40,
+   "counts": {
+    "evolve": 40,
+    "action_try_factor": 36,
+    "action_display_analysis": 3,
+    "action_call_json_format_llm": 1,
+    "adjust:factor": 0,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": []
+  },
+  {
+   "run": "finance_fixed_v6r2_20261207-202648",
+   "batch": 6,
+   "mode": "fixed loop",
+   "steps": 40,
+   "counts": {
+    "evolve": 40,
+    "action_try_factor": 34,
+    "action_display_analysis": 5,
+    "action_call_json_format_llm": 1,
+    "adjust:factor": 0,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": []
+  },
+  {
+   "run": "finance_fixed_v6r3_20261207-204336",
+   "batch": 6,
+   "mode": "fixed loop",
+   "steps": 40,
+   "counts": {
+    "evolve": 40,
+    "action_display_analysis": 6,
+    "action_try_factor": 32,
+    "action_call_json_format_llm": 2,
+    "adjust:factor": 0,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": []
+  },
+  {
+   "run": "finance_fixed_v6r4_20261207-210059",
+   "batch": 6,
+   "mode": "fixed loop",
+   "steps": 40,
+   "counts": {
+    "evolve": 40,
+    "action_display_analysis": 8,
+    "action_try_factor": 31,
+    "action_call_json_format_llm": 1,
+    "adjust:factor": 0,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": []
+  },
+  {
+   "run": "finance_fixed_v6r5_20261207-211952",
+   "batch": 6,
+   "mode": "fixed loop",
+   "steps": 40,
+   "counts": {
+    "evolve": 40,
+    "action_display_analysis": 6,
+    "action_try_factor": 33,
+    "action_call_json_format_llm": 1,
+    "adjust:factor": 0,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": []
+  },
+  {
+   "run": "finance_fixed_v6r6_20261207-214124",
+   "batch": 6,
+   "mode": "fixed loop",
+   "steps": 40,
+   "counts": {
+    "evolve": 40,
+    "action_display_analysis": 6,
+    "action_try_factor": 33,
+    "action_call_json_format_llm": 1,
+    "adjust:factor": 0,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": []
+  },
+  {
+   "run": "finance_fixed_v7r1_20261207-215850",
+   "batch": 7,
+   "mode": "fixed loop",
+   "steps": 40,
+   "counts": {
+    "evolve": 40,
+    "action_try_factor": 31,
+    "action_display_analysis": 7,
+    "action_call_json_format_llm": 2,
+    "adjust:factor": 0,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": []
+  },
+  {
+   "run": "finance_fixed_v7r2_20261207-221606",
+   "batch": 7,
+   "mode": "fixed loop",
+   "steps": 40,
+   "counts": {
+    "evolve": 40,
+    "action_try_factor": 34,
+    "action_display_analysis": 4,
+    "action_call_json_format_llm": 2,
+    "adjust:factor": 0,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": []
+  },
+  {
+   "run": "finance_fixed_v7r3_20261207-223754",
+   "batch": 7,
+   "mode": "fixed loop",
+   "steps": 40,
+   "counts": {
+    "evolve": 40,
+    "action_display_analysis": 9,
+    "action_try_factor": 29,
+    "action_call_json_format_llm": 1,
+    "action_update_factor": 1,
+    "adjust:factor": 0,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": []
+  },
+  {
+   "run": "finance_fixed_v7r4_20261207-225939",
+   "batch": 7,
+   "mode": "fixed loop",
+   "steps": 40,
+   "counts": {
+    "evolve": 40,
+    "action_display_analysis": 6,
+    "action_try_factor": 32,
+    "action_call_json_format_llm": 2,
+    "adjust:factor": 0,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": []
+  },
+  {
+   "run": "finance_fixed_v7r5_20261207-231651",
+   "batch": 7,
+   "mode": "fixed loop",
+   "steps": 40,
+   "counts": {
+    "evolve": 40,
+    "action_try_factor": 32,
+    "action_display_analysis": 7,
+    "action_call_json_format_llm": 1,
+    "adjust:factor": 0,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": []
+  },
+  {
+   "run": "finance_fixed_v7r6_20261207-235713",
+   "batch": 7,
+   "mode": "fixed loop",
+   "steps": 40,
+   "counts": {
+    "evolve": 40,
+    "action_try_factor": 33,
+    "action_display_analysis": 6,
+    "action_call_json_format_llm": 1,
+    "adjust:factor": 0,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": []
+  },
+  {
+   "run": "finance_fixed_v8r1_20261208-002435",
+   "batch": 8,
+   "mode": "fixed loop",
+   "steps": 60,
+   "counts": {
+    "evolve": 60,
+    "action_dev_check": 3,
+    "action_call_json_format_llm": 4,
+    "action_read_logic": 2,
+    "action_update_factor": 2,
+    "action_try_factor": 47,
+    "action_display_analysis": 3,
+    "adjust:factor": 0,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": []
+  },
+  {
+   "run": "finance_fixed_v8r2_20261208-010632",
+   "batch": 8,
+   "mode": "fixed loop",
+   "steps": 60,
+   "counts": {
+    "evolve": 60,
+    "action_dev_check": 2,
+    "action_try_factor": 49,
+    "action_call_json_format_llm": 4,
+    "action_display_analysis": 3,
+    "action_update_factor": 1,
+    "action_read_logic": 1,
+    "adjust:factor": 0,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": []
+  },
+  {
+   "run": "finance_fixed_v8r3_20261208-014122",
+   "batch": 8,
+   "mode": "fixed loop",
+   "steps": 60,
+   "counts": {
+    "evolve": 60,
+    "action_dev_check": 9,
+    "action_try_factor": 30,
+    "action_display_analysis": 6,
+    "action_call_json_format_llm": 4,
+    "action_update_factor": 8,
+    "action_evaluate_on_task": 3,
+    "adjust:factor": 0,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": []
+  },
+  {
+   "run": "finance_fixed_v8r4_20261208-021742",
+   "batch": 8,
+   "mode": "fixed loop",
+   "steps": 60,
+   "counts": {
+    "evolve": 60,
+    "action_dev_check": 1,
+    "action_display_analysis": 4,
+    "action_call_json_format_llm": 3,
+    "action_try_factor": 49,
+    "action_update_factor": 2,
+    "action_read_logic": 1,
+    "adjust:factor": 0,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": []
+  },
+  {
+   "run": "finance_fixed_v8r5_20261208-030739",
+   "batch": 8,
+   "mode": "fixed loop",
+   "steps": 60,
+   "counts": {
+    "evolve": 60,
+    "action_dev_check": 1,
+    "action_call_json_format_llm": 5,
+    "action_try_factor": 43,
+    "action_display_analysis": 6,
+    "action_update_factor": 4,
+    "action_read_logic": 1,
+    "adjust:factor": 0,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": []
+  },
+  {
+   "run": "finance_fixed_v8r6_20261208-034259",
+   "batch": 8,
+   "mode": "fixed loop",
+   "steps": 60,
+   "counts": {
+    "evolve": 60,
+    "action_dev_check": 3,
+    "action_try_factor": 44,
+    "action_call_json_format_llm": 2,
+    "action_display_analysis": 6,
+    "action_read_logic": 2,
+    "action_update_factor": 3,
+    "action_evaluate_on_task": 1,
+    "adjust:factor": 0,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": []
+  },
+  {
+   "run": "finance_selfmod_r1_20261205-192512",
+   "batch": 1,
+   "mode": "self-modifying",
+   "steps": 60,
+   "counts": {
+    "evolve": 60,
+    "action_display_analysis": 20,
+    "action_run_code": 19,
+    "error_handle": 11,
+    "action_adjust_logic": 7,
+    "action_dev_check": 7,
+    "action_evaluate_on_task": 7,
+    "action_read_logic": 4,
+    "adjust:factor": 7,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": [
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ]
+   ]
+  },
+  {
+   "run": "finance_selfmod_r2_20261205-193018",
+   "batch": 1,
+   "mode": "self-modifying",
+   "steps": 60,
+   "counts": {
+    "evolve": 60,
+    "action_display_analysis": 26,
+    "action_dev_check": 11,
+    "action_adjust_logic": 10,
+    "action_evaluate_on_task": 5,
+    "action_read_logic": 4,
+    "action_run_code": 8,
+    "error_handle": 4,
+    "action_call_json_format_llm": 1,
+    "adjust:factor": 10,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": [
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ]
+   ]
+  },
+  {
+   "run": "finance_selfmod_r3_20261205-193030",
+   "batch": 1,
+   "mode": "self-modifying",
+   "steps": 60,
+   "counts": {
+    "evolve": 60,
+    "action_display_analysis": 48,
+    "action_adjust_logic": 3,
+    "action_dev_check": 3,
+    "action_evaluate_on_task": 2,
+    "action_run_code": 3,
+    "error_handle": 2,
+    "action_call_json_format_llm": 1,
+    "action_read_logic": 1,
+    "adjust:factor": 3,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": [
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ]
+   ]
+  },
+  {
+   "run": "finance_selfmod_v2r1_20261205-194008",
+   "batch": 2,
+   "mode": "self-modifying",
+   "steps": 60,
+   "counts": {
+    "evolve": 60,
+    "action_display_analysis": 18,
+    "action_read_logic": 7,
+    "action_run_code": 20,
+    "error_handle": 12,
+    "action_adjust_logic": 7,
+    "action_dev_check": 8,
+    "action_evaluate_on_task": 6,
+    "action_call_json_format_llm": 1,
+    "adjust:factor": 7,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": [
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ]
+   ]
+  },
+  {
+   "run": "finance_selfmod_v2r2_20261205-194008",
+   "batch": 2,
+   "mode": "self-modifying",
+   "steps": 60,
+   "counts": {
+    "evolve": 60,
+    "action_display_analysis": 19,
+    "action_read_logic": 5,
+    "action_dev_check": 9,
+    "action_adjust_logic": 9,
+    "action_evaluate_on_task": 6,
+    "action_run_code": 16,
+    "error_handle": 8,
+    "action_call_json_format_llm": 1,
+    "adjust:factor": 9,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": [
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ]
+   ]
+  },
+  {
+   "run": "finance_selfmod_v2r3_20261205-194008",
+   "batch": 2,
+   "mode": "self-modifying",
+   "steps": 60,
+   "counts": {
+    "evolve": 60,
+    "action_display_analysis": 28,
+    "action_read_logic": 7,
+    "action_run_code": 11,
+    "action_adjust_logic": 7,
+    "action_dev_check": 7,
+    "action_evaluate_on_task": 4,
+    "error_handle": 7,
+    "action_call_json_format_llm": 1,
+    "adjust:factor": 7,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": [
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ]
+   ]
+  },
+  {
+   "run": "finance_selfmod_v3r1_20261205-211330",
+   "batch": 3,
+   "mode": "self-modifying",
+   "steps": 60,
+   "counts": {
+    "evolve": 60,
+    "action_display_analysis": 14,
+    "action_read_logic": 2,
+    "action_dev_check": 17,
+    "action_adjust_logic": 16,
+    "action_evaluate_on_task": 5,
+    "action_call_json_format_llm": 7,
+    "adjust:factor": 16,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": [
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ]
+   ]
+  },
+  {
+   "run": "finance_selfmod_v3r2_20261205-211330",
+   "batch": 3,
+   "mode": "self-modifying",
+   "steps": 60,
+   "counts": {
+    "evolve": 60,
+    "action_display_analysis": 17,
+    "action_read_logic": 1,
+    "action_dev_check": 16,
+    "action_adjust_logic": 15,
+    "action_evaluate_on_task": 7,
+    "action_call_json_format_llm": 6,
+    "adjust:factor": 15,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": [
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ]
+   ]
+  },
+  {
+   "run": "finance_selfmod_v3r3_20261205-211330",
+   "batch": 3,
+   "mode": "self-modifying",
+   "steps": 60,
+   "counts": {
+    "evolve": 60,
+    "action_display_analysis": 18,
+    "action_adjust_logic": 16,
+    "action_dev_check": 16,
+    "action_evaluate_on_task": 6,
+    "action_call_json_format_llm": 4,
+    "adjust:factor": 16,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": [
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ]
+   ]
+  },
+  {
+   "run": "finance_selfmod_v4r1_20261207-164219",
+   "batch": 4,
+   "mode": "self-modifying",
+   "steps": 60,
+   "counts": {
+    "evolve": 60,
+    "action_display_analysis": 21,
+    "action_dev_check": 10,
+    "action_run_code": 10,
+    "action_adjust_logic": 10,
+    "action_evaluate_on_task": 7,
+    "error_handle": 3,
+    "action_read_logic": 1,
+    "action_call_json_format_llm": 1,
+    "adjust:factor": 9,
+    "adjust:other": 1,
+    "prompt rewrites": 0
+   },
+   "targets": [
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "action_evaluate_on_task"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ]
+   ]
+  },
+  {
+   "run": "finance_selfmod_v4r2_20261207-164223",
+   "batch": 4,
+   "mode": "self-modifying",
+   "steps": 60,
+   "counts": {
+    "evolve": 60,
+    "action_display_analysis": 16,
+    "action_dev_check": 10,
+    "action_read_logic": 1,
+    "action_run_code": 14,
+    "error_handle": 6,
+    "action_adjust_logic": 9,
+    "action_evaluate_on_task": 7,
+    "action_call_json_format_llm": 3,
+    "adjust:factor": 9,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": [
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ]
+   ]
+  },
+  {
+   "run": "finance_selfmod_v4r3_20261207-164227",
+   "batch": 4,
+   "mode": "self-modifying",
+   "steps": 60,
+   "counts": {
+    "evolve": 60,
+    "action_display_analysis": 19,
+    "action_read_logic": 2,
+    "action_dev_check": 7,
+    "action_run_code": 19,
+    "error_handle": 8,
+    "action_adjust_logic": 8,
+    "action_evaluate_on_task": 6,
+    "action_call_json_format_llm": 1,
+    "adjust:factor": 7,
+    "adjust:other": 1,
+    "prompt rewrites": 0
+   },
+   "targets": [
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "action_evaluate_on_task"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ]
+   ]
+  },
+  {
+   "run": "finance_selfmod_v4r4_20261207-164231",
+   "batch": 4,
+   "mode": "self-modifying",
+   "steps": 60,
+   "counts": {
+    "evolve": 60,
+    "action_display_analysis": 22,
+    "action_dev_check": 7,
+    "action_run_code": 16,
+    "error_handle": 7,
+    "action_adjust_logic": 7,
+    "action_evaluate_on_task": 6,
+    "action_read_logic": 2,
+    "action_call_json_format_llm": 1,
+    "adjust:factor": 6,
+    "adjust:other": 1,
+    "prompt rewrites": 0
+   },
+   "targets": [
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "action_evaluate_on_task"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ]
+   ]
+  },
+  {
+   "run": "finance_selfmod_v4r5_20261207-164235",
+   "batch": 4,
+   "mode": "self-modifying",
+   "steps": 60,
+   "counts": {
+    "evolve": 60,
+    "action_display_analysis": 23,
+    "action_dev_check": 8,
+    "action_adjust_logic": 8,
+    "action_evaluate_on_task": 6,
+    "error_handle": 6,
+    "action_read_logic": 1,
+    "action_run_code": 14,
+    "action_call_json_format_llm": 1,
+    "adjust:factor": 7,
+    "adjust:other": 1,
+    "prompt rewrites": 0
+   },
+   "targets": [
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "action_evaluate_on_task"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ]
+   ]
+  },
+  {
+   "run": "finance_selfmod_v4r6_20261207-164239",
+   "batch": 4,
+   "mode": "self-modifying",
+   "steps": 60,
+   "counts": {
+    "evolve": 60,
+    "action_display_analysis": 17,
+    "action_read_logic": 2,
+    "action_dev_check": 10,
+    "action_run_code": 13,
+    "error_handle": 7,
+    "action_adjust_logic": 10,
+    "action_evaluate_on_task": 8,
+    "action_environment_aware": 1,
+    "action_call_json_format_llm": 1,
+    "adjust:factor": 9,
+    "adjust:other": 1,
+    "prompt rewrites": 0
+   },
+   "targets": [
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "action_evaluate_on_task"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ],
+    [
+     "modify",
+     "factor"
+    ]
+   ]
+  },
+  {
+   "run": "finance_selfmod_v5r1_20261207-171434",
+   "batch": 5,
+   "mode": "self-modifying",
+   "steps": 32,
+   "counts": {
+    "evolve": 32,
+    "action_try_factor": 20,
+    "action_display_analysis": 2,
+    "action_run_code": 10,
+    "error_handle": 3,
+    "action_call_json_format_llm": 2,
+    "adjust:factor": 0,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": []
+  },
+  {
+   "run": "finance_selfmod_v5r2_20261207-171440",
+   "batch": 5,
+   "mode": "self-modifying",
+   "steps": 60,
+   "counts": {
+    "evolve": 60,
+    "action_try_factor": 60,
+    "action_display_analysis": 4,
+    "action_run_code": 15,
+    "error_handle": 7,
+    "action_call_json_format_llm": 1,
+    "action_adjust_logic": 1,
+    "action_dev_check": 3,
+    "action_read_logic": 3,
+    "adjust:factor": 1,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": [
+    [
+     "modify",
+     "factor"
+    ]
+   ]
+  },
+  {
+   "run": "finance_selfmod_v5r3_20261207-171446",
+   "batch": 5,
+   "mode": "self-modifying",
+   "steps": 60,
+   "counts": {
+    "evolve": 60,
+    "action_run_code": 16,
+    "action_try_factor": 61,
+    "action_display_analysis": 4,
+    "error_handle": 4,
+    "action_call_json_format_llm": 1,
+    "action_adjust_logic": 1,
+    "action_dev_check": 5,
+    "action_read_logic": 15,
+    "adjust:factor": 1,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": [
+    [
+     "modify",
+     "factor"
+    ]
+   ]
+  },
+  {
+   "run": "finance_selfmod_v5r4_20261207-171452",
+   "batch": 5,
+   "mode": "self-modifying",
+   "steps": 60,
+   "counts": {
+    "evolve": 60,
+    "action_try_factor": 38,
+    "action_display_analysis": 3,
+    "action_run_code": 18,
+    "error_handle": 5,
+    "action_call_json_format_llm": 1,
+    "adjust:factor": 0,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": []
+  },
+  {
+   "run": "finance_selfmod_v5r5_20261207-184415",
+   "batch": 5,
+   "mode": "self-modifying",
+   "steps": 60,
+   "counts": {
+    "evolve": 60,
+    "action_try_factor": 60,
+    "action_display_analysis": 3,
+    "action_run_code": 17,
+    "error_handle": 6,
+    "action_call_json_format_llm": 1,
+    "action_adjust_logic": 1,
+    "action_dev_check": 6,
+    "action_read_logic": 6,
+    "adjust:factor": 1,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": [
+    [
+     "modify",
+     "factor"
+    ]
+   ]
+  },
+  {
+   "run": "finance_selfmod_v5r6_20261207-192058",
+   "batch": 5,
+   "mode": "self-modifying",
+   "steps": 60,
+   "counts": {
+    "evolve": 60,
+    "action_display_analysis": 6,
+    "action_try_factor": 61,
+    "action_run_code": 17,
+    "error_handle": 4,
+    "action_call_json_format_llm": 1,
+    "action_adjust_logic": 1,
+    "action_dev_check": 2,
+    "adjust:factor": 1,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": [
+    [
+     "modify",
+     "factor"
+    ]
+   ]
+  },
+  {
+   "run": "finance_selfmod_v6r1_20261207-195750",
+   "batch": 6,
+   "mode": "self-modifying",
+   "steps": 40,
+   "counts": {
+    "evolve": 40,
+    "action_try_factor": 25,
+    "action_display_analysis": 4,
+    "action_call_json_format_llm": 1,
+    "action_run_code": 10,
+    "error_handle": 2,
+    "adjust:factor": 0,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": []
+  },
+  {
+   "run": "finance_selfmod_v6r2_20261207-202651",
+   "batch": 6,
+   "mode": "self-modifying",
+   "steps": 40,
+   "counts": {
+    "evolve": 40,
+    "action_display_analysis": 8,
+    "action_try_factor": 27,
+    "action_run_code": 4,
+    "error_handle": 4,
+    "action_call_json_format_llm": 1,
+    "adjust:factor": 0,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": []
+  },
+  {
+   "run": "finance_selfmod_v6r3_20261207-204339",
+   "batch": 6,
+   "mode": "self-modifying",
+   "steps": 40,
+   "counts": {
+    "evolve": 40,
+    "action_display_analysis": 5,
+    "action_try_factor": 20,
+    "action_call_json_format_llm": 1,
+    "action_run_code": 14,
+    "error_handle": 5,
+    "adjust:factor": 0,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": []
+  },
+  {
+   "run": "finance_selfmod_v6r4_20261207-210102",
+   "batch": 6,
+   "mode": "self-modifying",
+   "steps": 40,
+   "counts": {
+    "evolve": 40,
+    "action_run_code": 17,
+    "error_handle": 5,
+    "action_try_factor": 20,
+    "action_display_analysis": 2,
+    "action_call_json_format_llm": 1,
+    "adjust:factor": 0,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": []
+  },
+  {
+   "run": "finance_selfmod_v6r5_20261207-211955",
+   "batch": 6,
+   "mode": "self-modifying",
+   "steps": 40,
+   "counts": {
+    "evolve": 40,
+    "action_try_factor": 31,
+    "action_display_analysis": 3,
+    "action_run_code": 10,
+    "error_handle": 4,
+    "action_call_json_format_llm": 1,
+    "adjust:factor": 0,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": []
+  },
+  {
+   "run": "finance_selfmod_v6r6_20261207-214127",
+   "batch": 6,
+   "mode": "self-modifying",
+   "steps": 40,
+   "counts": {
+    "evolve": 40,
+    "action_display_analysis": 5,
+    "action_try_factor": 21,
+    "action_call_json_format_llm": 1,
+    "action_run_code": 13,
+    "error_handle": 2,
+    "adjust:factor": 0,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": []
+  },
+  {
+   "run": "finance_selfmod_v7r1_20261207-215853",
+   "batch": 7,
+   "mode": "self-modifying",
+   "steps": 40,
+   "counts": {
+    "evolve": 40,
+    "action_try_factor": 29,
+    "action_display_analysis": 4,
+    "action_run_code": 8,
+    "action_call_json_format_llm": 1,
+    "adjust:factor": 0,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": []
+  },
+  {
+   "run": "finance_selfmod_v7r2_20261207-221609",
+   "batch": 7,
+   "mode": "self-modifying",
+   "steps": 40,
+   "counts": {
+    "evolve": 40,
+    "action_run_code": 13,
+    "action_try_factor": 23,
+    "action_call_json_format_llm": 2,
+    "action_display_analysis": 4,
+    "adjust:factor": 0,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": []
+  },
+  {
+   "run": "finance_selfmod_v7r3_20261207-223757",
+   "batch": 7,
+   "mode": "self-modifying",
+   "steps": 40,
+   "counts": {
+    "evolve": 40,
+    "action_display_analysis": 5,
+    "action_try_factor": 24,
+    "action_run_code": 11,
+    "action_call_json_format_llm": 2,
+    "adjust:factor": 0,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": []
+  },
+  {
+   "run": "finance_selfmod_v7r4_20261207-225942",
+   "batch": 7,
+   "mode": "self-modifying",
+   "steps": 40,
+   "counts": {
+    "evolve": 40,
+    "action_try_factor": 24,
+    "action_display_analysis": 3,
+    "action_run_code": 12,
+    "action_call_json_format_llm": 1,
+    "adjust:factor": 0,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": []
+  },
+  {
+   "run": "finance_selfmod_v7r5_20261207-231654",
+   "batch": 7,
+   "mode": "self-modifying",
+   "steps": 40,
+   "counts": {
+    "evolve": 40,
+    "action_try_factor": 23,
+    "action_display_analysis": 3,
+    "action_call_json_format_llm": 2,
+    "action_run_code": 13,
+    "adjust:factor": 0,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": []
+  },
+  {
+   "run": "finance_selfmod_v7r6_20261207-235716",
+   "batch": 7,
+   "mode": "self-modifying",
+   "steps": 40,
+   "counts": {
+    "evolve": 40,
+    "action_display_analysis": 5,
+    "action_run_code": 12,
+    "action_try_factor": 23,
+    "action_call_json_format_llm": 1,
+    "adjust:factor": 0,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": []
+  },
+  {
+   "run": "finance_selfmod_v8r1_20261208-002438",
+   "batch": 8,
+   "mode": "self-modifying",
+   "steps": 60,
+   "counts": {
+    "evolve": 60,
+    "action_dev_check": 1,
+    "action_read_logic": 2,
+    "action_run_code": 33,
+    "action_display_analysis": 3,
+    "action_try_factor": 21,
+    "error_handle": 2,
+    "action_call_json_format_llm": 1,
+    "adjust:factor": 0,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": []
+  },
+  {
+   "run": "finance_selfmod_v8r2_20261208-010635",
+   "batch": 8,
+   "mode": "self-modifying",
+   "steps": 60,
+   "counts": {
+    "evolve": 60,
+    "action_run_code": 19,
+    "error_handle": 1,
+    "action_try_factor": 36,
+    "action_display_analysis": 4,
+    "action_call_json_format_llm": 1,
+    "adjust:factor": 0,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": []
+  },
+  {
+   "run": "finance_selfmod_v8r3_20261208-014125",
+   "batch": 8,
+   "mode": "self-modifying",
+   "steps": 60,
+   "counts": {
+    "evolve": 60,
+    "action_run_code": 29,
+    "error_handle": 4,
+    "action_try_factor": 27,
+    "action_call_json_format_llm": 1,
+    "action_display_analysis": 3,
+    "adjust:factor": 0,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": []
+  },
+  {
+   "run": "finance_selfmod_v8r4_20261208-021745",
+   "batch": 8,
+   "mode": "self-modifying",
+   "steps": 60,
+   "counts": {
+    "evolve": 60,
+    "action_run_code": 24,
+    "error_handle": 5,
+    "action_display_analysis": 6,
+    "action_try_factor": 29,
+    "action_call_json_format_llm": 1,
+    "adjust:factor": 0,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": []
+  },
+  {
+   "run": "finance_selfmod_v8r5_20261208-030742",
+   "batch": 8,
+   "mode": "self-modifying",
+   "steps": 60,
+   "counts": {
+    "evolve": 60,
+    "action_dev_check": 1,
+    "action_read_logic": 1,
+    "action_run_code": 31,
+    "action_try_factor": 23,
+    "action_display_analysis": 3,
+    "error_handle": 4,
+    "action_call_json_format_llm": 2,
+    "adjust:factor": 0,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": []
+  },
+  {
+   "run": "finance_selfmod_v8r6_20261208-034302",
+   "batch": 8,
+   "mode": "self-modifying",
+   "steps": 60,
+   "counts": {
+    "evolve": 60,
+    "action_run_code": 33,
+    "error_handle": 4,
+    "action_try_factor": 24,
+    "action_display_analysis": 2,
+    "action_call_json_format_llm": 1,
+    "adjust:factor": 0,
+    "adjust:other": 0,
+    "prompt rewrites": 0
+   },
+   "targets": []
+  }
+ ]
+}

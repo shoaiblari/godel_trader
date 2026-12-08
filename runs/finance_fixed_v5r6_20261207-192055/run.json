@@ -1,0 +1,79 @@
+{
+ "GODEL_TASK": "finance",
+ "GODEL_SELF_MODIFY": "0",
+ "GODEL_PLANNER_MODEL": "openai/gpt-5.4",
+ "GODEL_SOLVER_MODEL": "openai/gpt-5.4-mini",
+ "GODEL_MAX_STEPS": "60",
+ "GODEL_EVALUATOR_URL": "http://evaluator:8765",
+ "GODEL_HISTORY_WINDOW": "400",
+ "GODEL_REASONING_EFFORT": "high",
+ "GODEL_ENV_POSITION": "end",
+ "GODEL_TRY_FACTOR": "1",
+ "GODEL_RUN_ID": "finance_fixed_v5r6_20261207-192055",
+ "isolation": "docker",
+ "agent_mem_limit": "2g",
+ "goal_prompt_sha": "7ad8c5130bd7",
+ "goal_prompt_file": "goal_prompt_finance.md",
+ "prompt_version": "v3-research-protocol",
+ "agent_code_sha": "7e967c7fbe0e",
+ "git_commit": "bc5f353",
+ "git_dirty": true,
+ "docker_image_agent": "sha256:4ca747c1bb96",
+ "docker_image_evaluator": "sha256:ff82a98c2a31",
+ "run_id": "finance_fixed_v5r6_20261207-192055",
+ "started": "2026-12-07T19:20:56",
+ "provider": "openrouter",
+ "evaluator_info": {
+  "finance": {
+   "task": "finance",
+   "panel_version": 2,
+   "adjustment": "forward (point-in-time) adjustment from dividend and split events",
+   "data_downloaded_at": "2026-12-05T19:38:59",
+   "universe_size": 136,
+   "columns": [
+    "date",
+    "ticker",
+    "open",
+    "high",
+    "low",
+    "close",
+    "volume",
+    "dividend",
+    "split",
+    "adj_factor",
+    "adj_close"
+   ],
+   "horizon_days": 5,
+   "dev": {
+    "end": "2015-12-31",
+    "n_rows": 205360
+   },
+   "valid": {
+    "start": "2016-01-01",
+    "end": "2025-12-31"
+   },
+   "test": {
+    "start": "2026-03-01",
+    "end": "2026-12-04"
+   },
+   "score": "mean daily rank IC between factor and forward 5-day return",
+   "checks": [
+    "static scan",
+    "causality (truncation) test",
+    "label shuffle test"
+   ],
+   "max_evaluations_per_run": 60
+  },
+  "mgsm": {
+   "task": "mgsm",
+   "valid_pool": 128,
+   "valid_sample": 50,
+   "test_size": 800,
+   "threshold": 0.94,
+   "protocol": "POST /mgsm/sample -> questions; POST /mgsm/score with answers"
+  }
+ },
+ "finished": "2026-12-07T19:45:44",
+ "elapsed_s": 1488,
+ "exit_code": 0
+}
