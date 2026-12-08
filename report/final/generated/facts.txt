@@ -1,0 +1,192 @@
+# Facts for the report (scripts/make_report_tables.py)
+
+## Audit trails
+
+accepted: 1871
+rejected: 3
+rejected by causality: 3
+runs: 78
+runs batch 1: 6
+runs batch 2: 6
+runs batch 3: 6
+runs batch 4: 12
+runs batch 5: 12
+runs batch 6: 12
+runs batch 7: 12
+runs batch 8: 12
+submissions: 1874
+
+## Unseen stocks, minus the reference
+
+batch 2 self-modifying (3 runs, 0 on the reference): main valid IC 0.0142, unseen valid IC 0.0166
+    valid +0.0006 (-0.0119 to +0.0129), p=0.91 | test +0.0060 (-0.0362 to +0.0443), p=0.76
+    main panel: valid -0.0017 (-0.0167 to +0.0126), p=0.82 | test +0.0239 (-0.0227 to +0.0723), p=0.33
+    committee: valid +0.0030 (-0.0099 to +0.0155), p=0.63 | test +0.0097 (-0.0350 to +0.0502), p=0.65
+batch 2 fixed loop (3 runs, 0 on the reference): main valid IC 0.0128, unseen valid IC 0.0158
+    valid -0.0002 (-0.0119 to +0.0113), p=0.98 | test +0.0119 (-0.0309 to +0.0507), p=0.56
+    main panel: valid -0.0032 (-0.0174 to +0.0103), p=0.66 | test +0.0252 (-0.0245 to +0.0742), p=0.32
+    committee: valid +0.0004 (-0.0114 to +0.0121), p=0.94 | test +0.0138 (-0.0304 to +0.0538), p=0.52
+batch 2 both arms (6 runs, 0 on the reference): main valid IC 0.0135, unseen valid IC 0.0162
+    valid +0.0002 (-0.0117 to +0.0120), p=0.96 | test +0.0089 (-0.0336 to +0.0474), p=0.65
+    main panel: valid -0.0024 (-0.0169 to +0.0113), p=0.73 | test +0.0245 (-0.0234 to +0.0727), p=0.32
+    committee: valid +0.0021 (-0.0101 to +0.0140), p=0.72 | test +0.0130 (-0.0318 to +0.0531), p=0.54
+batch 3 self-modifying (3 runs, 0 on the reference): main valid IC 0.0126, unseen valid IC 0.0095
+    valid -0.0065 (-0.0214 to +0.0084), p=0.39 | test +0.0055 (-0.0437 to +0.0538), p=0.82
+    main panel: valid -0.0034 (-0.0205 to +0.0133), p=0.70 | test -0.0008 (-0.0542 to +0.0527), p=0.97
+    committee: valid -0.0051 (-0.0217 to +0.0114), p=0.54 | test +0.0113 (-0.0453 to +0.0664), p=0.70
+batch 3 fixed loop (3 runs, 0 on the reference): main valid IC 0.0147, unseen valid IC 0.0173
+    valid +0.0013 (-0.0100 to +0.0125), p=0.80 | test +0.0106 (-0.0312 to +0.0474), p=0.58
+    main panel: valid -0.0012 (-0.0148 to +0.0117), p=0.86 | test +0.0221 (-0.0239 to +0.0672), p=0.35
+    committee: valid +0.0021 (-0.0094 to +0.0133), p=0.71 | test +0.0122 (-0.0309 to +0.0500), p=0.54
+batch 3 both arms (6 runs, 0 on the reference): main valid IC 0.0137, unseen valid IC 0.0134
+    valid -0.0026 (-0.0148 to +0.0095), p=0.67 | test +0.0081 (-0.0342 to +0.0460), p=0.69
+    main panel: valid -0.0023 (-0.0166 to +0.0113), p=0.75 | test +0.0107 (-0.0357 to +0.0570), p=0.67
+    committee: valid +0.0006 (-0.0122 to +0.0131), p=0.93 | test +0.0162 (-0.0311 to +0.0584), p=0.48
+batch 4 self-modifying (6 runs, 0 on the reference): main valid IC 0.0143, unseen valid IC 0.0166
+    valid +0.0006 (-0.0119 to +0.0129), p=0.91 | test +0.0069 (-0.0377 to +0.0459), p=0.74
+    main panel: valid -0.0017 (-0.0166 to +0.0124), p=0.82 | test +0.0237 (-0.0230 to +0.0725), p=0.34
+    committee: valid +0.0038 (-0.0092 to +0.0165), p=0.55 | test +0.0140 (-0.0345 to +0.0566), p=0.54
+batch 4 fixed loop (6 runs, 0 on the reference): main valid IC 0.0132, unseen valid IC 0.0152
+    valid -0.0008 (-0.0113 to +0.0097), p=0.89 | test +0.0076 (-0.0293 to +0.0409), p=0.67
+    main panel: valid -0.0028 (-0.0153 to +0.0093), p=0.66 | test +0.0207 (-0.0221 to +0.0641), p=0.35
+    committee: valid +0.0018 (-0.0088 to +0.0124), p=0.72 | test +0.0139 (-0.0269 to +0.0505), p=0.48
+batch 4 both arms (12 runs, 0 on the reference): main valid IC 0.0137, unseen valid IC 0.0159
+    valid -0.0001 (-0.0116 to +0.0112), p=0.99 | test +0.0072 (-0.0333 to +0.0431), p=0.70
+    main panel: valid -0.0022 (-0.0160 to +0.0107), p=0.74 | test +0.0222 (-0.0225 to +0.0681), p=0.34
+    committee: valid +0.0032 (-0.0086 to +0.0147), p=0.58 | test +0.0146 (-0.0302 to +0.0543), p=0.49
+batch 5 self-modifying (6 runs, 0 on the reference): main valid IC 0.0161, unseen valid IC 0.0165
+    valid +0.0005 (-0.0132 to +0.0140), p=0.94 | test +0.0131 (-0.0351 to +0.0549), p=0.57
+    main panel: valid +0.0002 (-0.0159 to +0.0154), p=0.98 | test +0.0261 (-0.0228 to +0.0763), p=0.31
+    committee: valid +0.0030 (-0.0111 to +0.0171), p=0.66 | test +0.0190 (-0.0335 to +0.0644), p=0.45
+batch 5 fixed loop (6 runs, 0 on the reference): main valid IC 0.0204, unseen valid IC 0.0175
+    valid +0.0015 (-0.0081 to +0.0110), p=0.76 | test +0.0068 (-0.0327 to +0.0429), p=0.71
+    main panel: valid +0.0044 (-0.0071 to +0.0157), p=0.44 | test +0.0058 (-0.0379 to +0.0462), p=0.78
+    committee: valid +0.0050 (-0.0051 to +0.0151), p=0.32 | test +0.0126 (-0.0316 to +0.0524), p=0.55
+batch 5 both arms (12 runs, 0 on the reference): main valid IC 0.0183, unseen valid IC 0.0170
+    valid +0.0010 (-0.0104 to +0.0122), p=0.86 | test +0.0099 (-0.0331 to +0.0474), p=0.63
+    main panel: valid +0.0023 (-0.0110 to +0.0151), p=0.73 | test +0.0160 (-0.0291 to +0.0598), p=0.49
+    committee: valid +0.0054 (-0.0065 to +0.0173), p=0.38 | test +0.0183 (-0.0309 to +0.0610), p=0.44
+batch 6 self-modifying (6 runs, 0 on the reference): main valid IC 0.0208, unseen valid IC 0.0198
+    valid +0.0038 (-0.0024 to +0.0102), p=0.23 | test +0.0051 (-0.0173 to +0.0253), p=0.63
+    main panel: valid +0.0048 (-0.0025 to +0.0119), p=0.20 | test +0.0096 (-0.0137 to +0.0327), p=0.42
+    committee: valid +0.0082 (+0.0021 to +0.0144), p=0.01 | test +0.0122 (-0.0100 to +0.0319), p=0.25
+batch 6 fixed loop (6 runs, 0 on the reference): main valid IC 0.0195, unseen valid IC 0.0180
+    valid +0.0020 (-0.0032 to +0.0071), p=0.45 | test +0.0045 (-0.0183 to +0.0245), p=0.66
+    main panel: valid +0.0035 (-0.0025 to +0.0094), p=0.24 | test +0.0064 (-0.0161 to +0.0270), p=0.56
+    committee: valid +0.0048 (-0.0002 to +0.0097), p=0.06 | test +0.0081 (-0.0146 to +0.0280), p=0.45
+batch 6 both arms (12 runs, 0 on the reference): main valid IC 0.0201, unseen valid IC 0.0189
+    valid +0.0029 (-0.0025 to +0.0084), p=0.29 | test +0.0048 (-0.0174 to +0.0242), p=0.63
+    main panel: valid +0.0042 (-0.0022 to +0.0103), p=0.20 | test +0.0080 (-0.0141 to +0.0294), p=0.47
+    committee: valid +0.0067 (+0.0015 to +0.0120), p=0.01 | test +0.0104 (-0.0112 to +0.0288), p=0.31
+batch 7 self-modifying (6 runs, 0 on the reference): main valid IC 0.0211, unseen valid IC 0.0213
+    valid +0.0053 (-0.0018 to +0.0125), p=0.15 | test +0.0069 (-0.0205 to +0.0311), p=0.59
+    main panel: valid +0.0052 (-0.0032 to +0.0132), p=0.22 | test +0.0138 (-0.0106 to +0.0377), p=0.27
+    committee: valid +0.0088 (+0.0017 to +0.0159), p=0.02 | test +0.0126 (-0.0146 to +0.0366), p=0.34
+batch 7 fixed loop (6 runs, 0 on the reference): main valid IC 0.0198, unseen valid IC 0.0161
+    valid +0.0001 (-0.0040 to +0.0042), p=0.95 | test +0.0023 (-0.0178 to +0.0209), p=0.79
+    main panel: valid +0.0038 (-0.0011 to +0.0087), p=0.12 | test +0.0048 (-0.0151 to +0.0230), p=0.62
+    committee: valid +0.0016 (-0.0024 to +0.0056), p=0.44 | test +0.0042 (-0.0157 to +0.0228), p=0.66
+batch 7 both arms (12 runs, 0 on the reference): main valid IC 0.0205, unseen valid IC 0.0187
+    valid +0.0027 (-0.0028 to +0.0082), p=0.33 | test +0.0046 (-0.0188 to +0.0256), p=0.68
+    main panel: valid +0.0045 (-0.0019 to +0.0107), p=0.17 | test +0.0093 (-0.0124 to +0.0297), p=0.39
+    committee: valid +0.0057 (+0.0004 to +0.0110), p=0.04 | test +0.0088 (-0.0137 to +0.0294), p=0.42
+batch 8 self-modifying (6 runs, 2 on the reference): main valid IC 0.0176, unseen valid IC 0.0175
+    valid +0.0015 (-0.0008 to +0.0038), p=0.20 | test +0.0034 (-0.0065 to +0.0126), p=0.48
+    main panel: valid +0.0016 (-0.0011 to +0.0043), p=0.26 | test +0.0044 (-0.0048 to +0.0130), p=0.33
+    committee: valid +0.0019 (-0.0004 to +0.0042), p=0.10 | test +0.0040 (-0.0057 to +0.0131), p=0.40
+batch 8 fixed loop (6 runs, 1 on the reference): main valid IC 0.0182, unseen valid IC 0.0168
+    valid +0.0007 (-0.0009 to +0.0025), p=0.39 | test +0.0015 (-0.0060 to +0.0088), p=0.68
+    main panel: valid +0.0022 (+0.0003 to +0.0042), p=0.03 | test +0.0015 (-0.0063 to +0.0086), p=0.67
+    committee: valid +0.0009 (-0.0007 to +0.0026), p=0.27 | test +0.0018 (-0.0054 to +0.0087), p=0.62
+batch 8 both arms (12 runs, 3 on the reference): main valid IC 0.0179, unseen valid IC 0.0171
+    valid +0.0011 (-0.0008 to +0.0031), p=0.26 | test +0.0025 (-0.0061 to +0.0105), p=0.56
+    main panel: valid +0.0019 (-0.0004 to +0.0041), p=0.10 | test +0.0030 (-0.0054 to +0.0105), p=0.46
+    committee: valid +0.0015 (-0.0005 to +0.0034), p=0.14 | test +0.0028 (-0.0055 to +0.0108), p=0.49
+
+## Between the arms and between batches
+
+arm_tests: [{"batch": 4, "cell": "unseen_valid", "self_modifying_minus_fixed": 0.0014118912584014376, "p": 0.43506493506493504, "ways": 924}, {"batch": 4, "cell": "unseen_test", "self_modifying_minus_fixed": -0.000687689955860743, "p": 0.8939393939393939, "ways": 924}, {"batch": 4, "cell": "main_valid", "self_modifying_minus_fixed": 0.0010755972989848275, "p": 0.5367965367965368, "ways": 924}, {"batch": 4, "cell": "main_test", "self_modifying_minus_fixed": 0.0029684808894878123, "p": 0.7510822510822511, "ways": 924}, {"batch": 5, "cell": "unseen_valid", "self_modifying_minus_fixed": -0.0010075001800368098, "p": 0.4264069264069264, "ways": 924}, {"batch": 5, "cell": "unseen_test", "self_modifying_minus_fixed": 0.006275779481098524, "p": 0.6038961038961039, "ways": 924}, {"batch": 5, "cell": "main_valid", "self_modifying_minus_fixed": -0.0042704288644630495, "p": 0.025974025974025976, "ways": 924}, {"batch": 5, "cell": "main_test", "self_modifying_minus_fixed": 0.02030100884837225, "p": 0.006493506493506494, "ways": 924}, {"batch": 6, "cell": "unseen_valid", "self_modifying_minus_fixed": 0.0018577014797026108, "p": 0.3658008658008658, "ways": 924}, {"batch": 6, "cell": "unseen_test", "self_modifying_minus_fixed": 0.0005412182382054723, "p": 0.9047619047619048, "ways": 924}, {"batch": 6, "cell": "main_valid", "self_modifying_minus_fixed": 0.0012569010835310028, "p": 0.6212121212121212, "ways": 924}, {"batch": 6, "cell": "main_test", "self_modifying_minus_fixed": 0.0031641396829516326, "p": 0.696969696969697, "ways": 924}, {"batch": 7, "cell": "unseen_valid", "self_modifying_minus_fixed": 0.005185995803314955, "p": 0.008658008658008658, "ways": 924}, {"batch": 7, "cell": "unseen_test", "self_modifying_minus_fixed": 0.004558059893601002, "p": 0.5108225108225108, "ways": 924}, {"batch": 7, "cell": "main_valid", "self_modifying_minus_fixed": 0.0013422939751118572, "p": 0.3787878787878788, "ways": 924}, {"batch": 7, "cell": "main_test", "self_modifying_minus_fixed": 0.009043961509111471, "p": 0.12554112554112554, "ways": 924}, {"batch": 8, "cell": "unseen_valid", "self_modifying_minus_fixed": 0.0007676142944628393, "p": 0.34415584415584416, "ways": 924}, {"batch": 8, "cell": "unseen_test", "self_modifying_minus_fixed": 0.0019096417513027875, "p": 0.3398268398268398, "ways": 924}, {"batch": 8, "cell": "main_valid", "self_modifying_minus_fixed": -0.0006330358217668947, "p": 0.30952380952380953, "ways": 924}, {"batch": 8, "cell": "main_test", "self_modifying_minus_fixed": 0.0028917205522885157, "p": 0.3354978354978355, "ways": 924}]
+repair_tests: [{"mode": "self-modifying", "cell": "unseen_valid", "batch7_minus_batch6": 0.001495969099671847, "p": 0.42857142857142855, "ways": 924}, {"mode": "self-modifying", "cell": "unseen_test", "batch7_minus_batch6": 0.0018108145475732931, "p": 0.5865800865800865, "ways": 924}, {"mode": "self-modifying", "cell": "main_valid", "batch7_minus_batch6": 0.00038885647294039163, "p": 0.8679653679653679, "ways": 924}, {"mode": "self-modifying", "cell": "main_test", "batch7_minus_batch6": 0.004207910205337083, "p": 0.48268398268398266, "ways": 924}, {"mode": "fixed loop", "cell": "unseen_valid", "batch7_minus_batch6": -0.0018323252239404973, "p": 0.37445887445887444, "ways": 924}, {"mode": "fixed loop", "cell": "unseen_test", "batch7_minus_batch6": -0.0022060271078222365, "p": 0.7835497835497836, "ways": 924}, {"mode": "fixed loop", "cell": "main_valid", "batch7_minus_batch6": 0.00030346358135953724, "p": 0.8463203463203464, "ways": 924}, {"mode": "fixed loop", "cell": "main_test", "batch7_minus_batch6": -0.001671911620822756, "p": 0.8203463203463204, "ways": 924}]
+batch8_against_batch7: [{"mode": "self-modifying", "cell": "unseen_valid", "batch8_minus_batch7": -0.003811152540903244, "p": 0.04329004329004329, "ways": 924}, {"mode": "self-modifying", "cell": "unseen_test", "batch8_minus_batch7": -0.003444437998336339, "p": 0.34415584415584416, "ways": 924}, {"mode": "fixed loop", "cell": "unseen_valid", "batch8_minus_batch7": 0.0006072289679488717, "p": 0.461038961038961, "ways": 924}, {"mode": "fixed loop", "cell": "unseen_test", "batch8_minus_batch7": -0.0007960198560381243, "p": 0.935064935064935, "ways": 924}]
+pooled_fixed_6_and_7: {"runs": 12, "valid": [0.0010567226084067167, -0.003474750192159904, 0.0055313672306733916, 0.644, 2514], "test": [0.003425682953362884, -0.017902424211124694, 0.022600984726184294, 0.7224, 189]}
+
+## Declared
+
+valid: [0.0009687643775337337, -0.01037459153768729, 0.012198357276326774, 0.8612, 2514]
+batch6_valid: [0.00290173596022827, -0.0025137941870875813, 0.00838577716820535, 0.2908, 2514]
+batch6_runs: 12
+batch7_selfmod_valid: [0.005326555799751424, -0.0018240524849350375, 0.012506109392315121, 0.1512, 2514]
+batch7_selfmod_runs: 6
+batch7_fixed_valid: [0.0001405599964364677, -0.003968763750280654, 0.00421701200677438, 0.953, 2514]
+batch7_fixed_runs: 6
+test: [0.009941519673233559, -0.0330976474397979, 0.04739338866144515, 0.6254, 189]
+batch6_test: [0.004799305626376739, -0.017385687986586823, 0.02418400628075775, 0.6328, 189]
+batch7_selfmod_test: [0.006880729293052767, -0.020547499592896597, 0.031135931441942936, 0.5918, 189]
+batch7_fixed_test: [0.0023226693994517714, -0.017766427100386915, 0.020876573912781145, 0.7942, 189]
+batch6_cautious_valid: [0.00019854527471646052, -0.0005185314033487406, 0.0009308042823035117, 0.586, 2514]
+batch6_cautious_test: [0.0007231758570680313, -0.0026467671654566167, 0.00393536237281634, 0.6654, 189]
+batch6_late_cautious_valid: [2.2232290073326713e-19, -5.622042710653671e-19, 1.0284054101002064e-18, 0.6086, 2514]
+batch6_late_cautious_test: [-2.0823565535039053e-18, -4.594980746940484e-18, 7.010313570824921e-19, 0.1366, 189]
+batch6_late_runs: 8
+batch7_cautious_valid: [2.0229060522334207e-19, -4.039785165182639e-19, 8.224576710571843e-19, 0.5398, 2514]
+batch7_cautious_test: [-3.2812891146122145e-19, -2.739761680312576e-18, 2.20282346155785e-18, 0.7886, 189]
+batch6_kept_valid: [0.00290173596022827, -0.0025137941870875813, 0.00838577716820535, 0.2908, 2514]
+batch6_kept_test: [0.004799305626376739, -0.017385687986586823, 0.02418400628075775, 0.6328, 189]
+batch6_late_kept_valid: [0.004036880055517968, -0.001667582904621931, 0.009810894749416812, 0.1722, 2514]
+batch6_late_kept_test: [0.001825954043360965, -0.01910902865299774, 0.020828296327480886, 0.846, 189]
+batch7_kept_valid: [0.005326555799751424, -0.0018240524849350375, 0.012506109392315121, 0.1512, 2514]
+batch7_kept_test: [0.006880729293052767, -0.020547499592896597, 0.031135931441942936, 0.5918, 189]
+batch6_steadiest_valid: [0.0024621147395229594, -0.001110325267511097, 0.006128039637664787, 0.1748, 2514]
+batch6_steadiest_test: [0.004954606331680884, -0.009208343894355436, 0.017280532100447495, 0.4496, 189]
+batch6_late_steadiest_valid: [0.003115405923091719, -0.0005188536784944713, 0.006875139322575748, 0.0972, 2514]
+batch6_late_steadiest_test: [0.0027533630190846024, -0.010009972439614902, 0.014307431768435548, 0.6444, 189]
+batch7_steadiest_valid: [0.005086978204197683, -0.00039712908988926576, 0.010612151664580516, 0.0724, 2514]
+batch7_steadiest_test: [0.005591178889626945, -0.01753430325449927, 0.025738299150559793, 0.6066, 189]
+batch8_selfmod_valid: [0.0015154032588481792, -0.000823820086842335, 0.0038381282431831226, 0.2028, 2514]
+batch8_selfmod_test: [0.003436291294716439, -0.006451177456498959, 0.012631724143690466, 0.4824, 189]
+batch8_selfmod_runs: 6
+batch8_selfmod_on_reference: 2
+batch8_selfmod_top_valid: [0.002586248833638309, -0.003630803863262152, 0.00880428462736153, 0.4226, 2514]
+batch8_selfmod_top_test: [0.007428005514157817, -0.01779109985255851, 0.030766892677007718, 0.5426, 189]
+batch8_fixed_valid: [0.00074778896438534, -0.000939505240178358, 0.002464286857077181, 0.3896, 2514]
+batch8_fixed_test: [0.0015266495434136428, -0.00602555591427536, 0.008763776429742702, 0.6796, 189]
+batch8_fixed_runs: 6
+batch8_fixed_on_reference: 1
+batch8_fixed_top_valid: [0.0008040553962458913, -0.002650447710666179, 0.0042301444606322675, 0.6522, 2514]
+batch8_fixed_top_test: [0.003018882008844824, -0.010893565727525903, 0.016461947389269867, 0.6586, 189]
+batch8_both_valid: [0.00113159611161676, -0.0008412480467721454, 0.00309431496377448, 0.2566, 2514]
+batch8_both_test: [0.0024814704190650417, -0.0061053599137520275, 0.010543396440746785, 0.5564, 189]
+batch8_both_runs: 12
+batch8_both_on_reference: 3
+batch8_both_top_valid: [0.0016951521149421, -0.0030624776135462677, 0.006401705795823967, 0.4868, 2514]
+batch8_both_top_test: [0.00522344376150132, -0.01412091688712495, 0.023378565966177673, 0.5816, 189]
+batch8_committee_selfmod_valid: [0.0019404160655513254, -0.00038331133938090327, 0.004227243861755472, 0.0992, 2514]
+batch8_committee_selfmod_test: [0.003994825089069164, -0.005697826975707601, 0.013061958832504807, 0.4034, 189]
+batch8_committee_fixed_valid: [0.0009397301536481643, -0.000705047183147534, 0.0025953577892733784, 0.2656, 2514]
+batch8_committee_fixed_test: [0.0017560103668621222, -0.00538442380985681, 0.00871796794997285, 0.6234, 189]
+batch8_committee_both_valid: [0.0014579171127941828, -0.0004921253306168615, 0.003374411464182446, 0.137, 2514]
+batch8_committee_both_test: [0.002820757718270406, -0.00548903341911593, 0.010783439281048364, 0.4942, 189]
+batch7_committee_selfmod_valid: [0.008810223542553355, 0.0016590097255637724, 0.015924786344986622, 0.0172, 2514]
+batch7_committee_selfmod_test: [0.01256093210429385, -0.014571912341321212, 0.036557543265070165, 0.339, 189]
+
+## Hand-made blends (scripts/hand_blend.py; added after batch 7 had been seen)
+
+rev_1m (unseen): valid IC 0.0160, – | test IC 0.0311, –
+rev_1w (unseen): valid IC 0.0151, -0.0009 (-0.0140 to +0.0121), p=0.90 | test IC 0.0509, +0.0199 (-0.0303 to +0.0639), p=0.40
+mom_12_1 (unseen): valid IC 0.0043, -0.0117 (-0.0341 to +0.0103), p=0.30 | test IC 0.0209, -0.0102 (-0.0955 to +0.0767), p=0.81
+illiq_20 (unseen): valid IC 0.0179, +0.0019 (-0.0136 to +0.0173), p=0.81 | test IC 0.0120, -0.0191 (-0.0675 to +0.0292), p=0.43
+low_vol_20 (unseen): valid IC -0.0114, -0.0274 (-0.0534 to -0.0020), p=0.04 | test IC -0.0080, -0.0391 (-0.1006 to +0.0179), p=0.19
+five (unseen): valid IC 0.0182, +0.0022 (-0.0107 to +0.0149), p=0.73 | test IC 0.0465, +0.0154 (-0.0211 to +0.0506), p=0.40
+four (unseen): valid IC 0.0239, +0.0079 (-0.0014 to +0.0172), p=0.10 | test IC 0.0511, +0.0200 (-0.0165 to +0.0527), p=0.27
+batch 6 self-modifying committee: valid minus five +0.0060 (-0.0078 to +0.0203), p=0.40, minus four +0.0003 (-0.0079 to +0.0088), p=0.95 | test minus five -0.0032 (-0.0359 to +0.0298), p=0.84, minus four -0.0078 (-0.0304 to +0.0158), p=0.52
+batch 6 self-modifying average: valid minus five +0.0016 (-0.0111 to +0.0145), p=0.80, minus four -0.0041 (-0.0117 to +0.0036), p=0.29 | test minus five -0.0103 (-0.0417 to +0.0213), p=0.52, minus four -0.0150 (-0.0381 to +0.0079), p=0.20
+batch 6 fixed loop committee: valid minus five +0.0026 (-0.0089 to +0.0144), p=0.67, minus four -0.0032 (-0.0096 to +0.0033), p=0.34 | test minus five -0.0073 (-0.0362 to +0.0209), p=0.61, minus four -0.0119 (-0.0301 to +0.0067), p=0.21
+batch 6 fixed loop average: valid minus five -0.0002 (-0.0109 to +0.0108), p=0.97, minus four -0.0060 (-0.0118 to +0.0000), p=0.05 | test minus five -0.0109 (-0.0392 to +0.0168), p=0.46, minus four -0.0155 (-0.0342 to +0.0034), p=0.11
+batch 7 self-modifying committee: valid minus five +0.0066 (-0.0035 to +0.0170), p=0.20, minus four +0.0009 (-0.0030 to +0.0048), p=0.66 | test minus five -0.0028 (-0.0326 to +0.0272), p=0.84, minus four -0.0075 (-0.0230 to +0.0085), p=0.34
+batch 7 self-modifying average: valid minus five +0.0031 (-0.0065 to +0.0129), p=0.52, minus four -0.0026 (-0.0065 to +0.0013), p=0.19 | test minus five -0.0085 (-0.0382 to +0.0208), p=0.57, minus four -0.0131 (-0.0297 to +0.0035), p=0.12
+batch 7 fixed loop committee: valid minus five -0.0006 (-0.0112 to +0.0105), p=0.91, minus four -0.0063 (-0.0129 to +0.0002), p=0.06 | test minus five -0.0112 (-0.0389 to +0.0161), p=0.43, minus four -0.0158 (-0.0352 to +0.0048), p=0.13
+batch 7 fixed loop average: valid minus five -0.0020 (-0.0122 to +0.0085), p=0.70, minus four -0.0078 (-0.0139 to -0.0017), p=0.01 | test minus five -0.0131 (-0.0407 to +0.0137), p=0.35, minus four -0.0177 (-0.0367 to +0.0026), p=0.09
+batch 8 self-modifying committee: valid minus five -0.0002 (-0.0112 to +0.0111), p=0.97, minus four -0.0060 (-0.0134 to +0.0015), p=0.12 | test minus five -0.0114 (-0.0414 to +0.0184), p=0.46, minus four -0.0160 (-0.0411 to +0.0122), p=0.25
+batch 8 self-modifying average: valid minus five -0.0007 (-0.0115 to +0.0105), p=0.90, minus four -0.0064 (-0.0137 to +0.0010), p=0.09 | test minus five -0.0120 (-0.0415 to +0.0175), p=0.43, minus four -0.0166 (-0.0414 to +0.0111), p=0.23
+batch 8 fixed loop committee: valid minus five -0.0012 (-0.0129 to +0.0107), p=0.83, minus four -0.0070 (-0.0151 to +0.0013), p=0.10 | test minus five -0.0136 (-0.0463 to +0.0192), p=0.42, minus four -0.0183 (-0.0465 to +0.0134), p=0.24
+batch 8 fixed loop average: valid minus five -0.0014 (-0.0130 to +0.0104), p=0.81, minus four -0.0072 (-0.0152 to +0.0009), p=0.08 | test minus five -0.0139 (-0.0462 to +0.0187), p=0.41, minus four -0.0185 (-0.0464 to +0.0128), p=0.23
