@@ -641,7 +641,7 @@ which change did what; batch 7 isolates one of them.
 6. **The solver is the same model as the planner**, and a run has 60 steps instead of 40.
 7. **A tighter container.** The agent's container now sees only the two folders of its own run.
    Until batch 7 it could see the archive of all runs. No agent had looked there (we searched the
-   logs of all 64 earlier runs), but an agent that runs its own code should not be able to.
+   logs of all 66 earlier runs), but an agent that runs its own code should not be able to.
 
 Both arms get everything except the code tool, which only the self-modifying arm has.
 
