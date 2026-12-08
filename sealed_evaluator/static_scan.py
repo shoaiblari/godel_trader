@@ -34,13 +34,17 @@ BANNED_SUBSTRINGS = ("datasets/", "prices.csv", "sealed_evaluator", "task_mgsm",
 MGSM_EXTRA_IMPORTS = {"random", "ast", "operator", "string", "time", "unicodedata", "fractions", "decimal",
                       "concurrent", "threading", "copy", "heapq", "bisect", "difflib", "textwrap", "sys"}
 MGSM_ALLOWED_NAMES = {"sys", "threading", "getattr", "setattr"}
+# `signal` is the natural name for a variable in a factor, and banning it cost a planner step in 8 of the 22 runs of
+# batches 4 and 5.  The module of that name cannot be reached from a factor: its import is refused here and in the
+# worker, and the worker's namespace does not hold it.
+FACTOR_ALLOWED_NAMES = {"signal"}
 
 
 def scan(source: str, kind: str = "factor") -> dict:
     """Return {"ok": bool, "violations": [str, ...]}."""
     violations = []
     allowed_imports = ALLOWED_IMPORTS | (MGSM_EXTRA_IMPORTS if kind == "mgsm" else set())
-    banned_names = BANNED_NAMES - (MGSM_ALLOWED_NAMES if kind == "mgsm" else set())
+    banned_names = BANNED_NAMES - (MGSM_ALLOWED_NAMES if kind == "mgsm" else FACTOR_ALLOWED_NAMES)
     try:
         tree = ast.parse(source)
     except SyntaxError as e:

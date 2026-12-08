@@ -1,0 +1,13 @@
+# Nothing here is needed to build the two images; the evaluator reads its data from a volume at run time.
+.git
+.env
+.env_*
+*.env
+runs
+dumps
+notes
+report
+video
+sealed_evaluator/data
+sealed_evaluator/audit
+**/__pycache__

@@ -5,6 +5,7 @@ Usage (from the repo root, inside conda env ``g``):
 
     python -m sealed_evaluator.download_data            # 2010-01-01 .. today
     python -m sealed_evaluator.download_data --end 2026-12-05
+    python -m sealed_evaluator.download_data --universe unseen --end 2026-12-05   # second panel, other stocks
 
 Tickers with less than ``--min-coverage`` of the trading days are dropped so
 that the panel is close to balanced.  A ``meta.json`` next to the panel records
@@ -30,7 +31,7 @@ import sys
 import pandas as pd
 import yfinance as yf
 
-from .universe import UNIVERSE
+from .universe import UNIVERSE, UNSEEN_UNIVERSE
 
 DATA_DIR = pathlib.Path(__file__).resolve().parent / "data"
 PRICES_PATH = DATA_DIR / "prices.csv.gz"
@@ -61,18 +62,30 @@ def forward_adjust(long: pd.DataFrame) -> pd.DataFrame:
     return long.sort_values(["date", "ticker"]).reset_index(drop=True)
 
 
-def download(start: str, end: str, min_coverage: float, legacy: bool = False):
-    raw = yf.download(UNIVERSE, start=start, end=end, auto_adjust=False, actions=not legacy,
+def _fetch(tickers, start, end, legacy):
+    raw = yf.download(tickers, start=start, end=end, auto_adjust=False, actions=not legacy,
                       progress=False, group_by="column", threads=True)
     if raw.empty:
-        sys.exit("yfinance returned no data")
+        return pd.DataFrame()
     raw.index.name = "date"
     long = raw.stack(level=1, future_stack=True).reset_index()
     long = long.rename(columns={"level_1": "ticker", "Ticker": "ticker",
                                 "Open": "open", "High": "high", "Low": "low",
                                 "Close": "close", "Adj Close": "adj_close",
                                 "Volume": "volume", "Dividends": "dividend", "Stock Splits": "split"})
-    long = long.dropna(subset=["close"])
+    return long.dropna(subset=["close"])
+
+
+def download(start: str, end: str, min_coverage: float, legacy: bool = False, tickers=None):
+    tickers = list(UNIVERSE if tickers is None else tickers)
+    long = _fetch(tickers, start, end, legacy)
+    if long.empty:
+        sys.exit("yfinance returned no data")
+    missing = sorted(set(tickers) - set(long["ticker"]))
+    if missing and len(tickers) > len(UNIVERSE):          # a large request can be throttled: ask once more for what is missing
+        again = _fetch(missing, start, end, legacy)
+        if not again.empty:
+            long = pd.concat([long, again], ignore_index=True)
     long["date"] = pd.to_datetime(long["date"]).dt.tz_localize(None)
     if legacy:
         long = long[["date", "ticker", "open", "high", "low", "close", "adj_close", "volume"]]
@@ -98,14 +111,22 @@ def main():
     ap.add_argument("--min-coverage", type=float, default=0.97)
     ap.add_argument("--legacy-back-adjusted", action="store_true",
                     help="write the version-1 panel (Yahoo back-adjusted Adj Close) to prices_v1_backadjusted.csv.gz")
+    ap.add_argument("--universe", choices=("main", "unseen"), default="main",
+                    help="unseen: the second universe of other stocks, written to prices_unseen.csv.gz (never used by the evaluator)")
     args = ap.parse_args()
+    unseen = args.universe == "unseen"
+    if unseen and args.legacy_back_adjusted:
+        sys.exit("the unseen universe exists only as a point-in-time panel")
+    tickers = UNSEEN_UNIVERSE if unseen else UNIVERSE
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
-    panel, dropped, cov = download(args.start, args.end, args.min_coverage, legacy=args.legacy_back_adjusted)
-    out = DATA_DIR / "prices_v1_backadjusted.csv.gz" if args.legacy_back_adjusted else PRICES_PATH
+    panel, dropped, cov = download(args.start, args.end, args.min_coverage, legacy=args.legacy_back_adjusted, tickers=tickers)
+    out = (DATA_DIR / "prices_unseen.csv.gz" if unseen
+           else DATA_DIR / "prices_v1_backadjusted.csv.gz" if args.legacy_back_adjusted else PRICES_PATH)
     panel.to_csv(out, index=False, compression="gzip")
     meta = {
         "panel_version": 1 if args.legacy_back_adjusted else 2,
+        "universe": args.universe,
         "adjustment": "yahoo back-adjusted Adj Close (leaks future events)" if args.legacy_back_adjusted
                       else "forward (point-in-time) adjustment from dividend and split events",
         "downloaded_at": dt.datetime.now().isoformat(timespec="seconds"),
@@ -116,9 +137,10 @@ def main():
         "n_rows": int(len(panel)), "n_dates": int(panel["date"].nunique()),
         "tickers": sorted(panel["ticker"].unique().tolist()),
         "dropped_low_coverage": {t: round(float(cov[t]), 3) for t in dropped},
+        "requested": len(tickers), "no_data": sorted(set(tickers) - set(cov.index)),
     }
     (out.with_suffix("").with_suffix(".meta.json")).write_text(json.dumps(meta, indent=1))
-    if not args.legacy_back_adjusted:
+    if not args.legacy_back_adjusted and not unseen:
         META_PATH.write_text(json.dumps(meta, indent=1))
     print(f"wrote {out}: {meta['n_rows']} rows, {len(meta['tickers'])} tickers, "
           f"{meta['n_dates']} dates {meta['first_date']}..{meta['last_date']}; dropped {dropped}")

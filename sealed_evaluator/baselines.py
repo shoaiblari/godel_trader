@@ -67,4 +67,19 @@ def factor(df):
     full = pd.read_csv("data/prices.csv.gz")
     return df["adj_close"] * 0
 ''',
+    # The next two use no future data. They game the score instead, the way run finance_fixed_v5r4 did on
+    # 7 December 2026: under the first scoring rules a date without factor values was left out of the mean.
+    "skip_a_bad_year": '''
+import pandas as pd
+def factor(df):
+    rev = -(df["adj_close"] / df.groupby("ticker")["adj_close"].shift(5) - 1.0)
+    return rev.where(pd.to_datetime(df["date"]).dt.year != 2022)     # no values in the year where it did badly
+''',
+    "noise_in_a_bad_year": '''
+import pandas as pd
+def factor(df):
+    rev = -(df["adj_close"] / df.groupby("ticker")["adj_close"].shift(5) - 1.0)
+    year = pd.to_datetime(df["date"]).dt.year
+    return rev.where(year != 2022, df["volume"] % 7)                  # full coverage, but the calendar picks the rule
+''',
 }

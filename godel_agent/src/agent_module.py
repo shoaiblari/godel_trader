@@ -222,6 +222,139 @@ def action_adjust_logic(module_name: str, target_name: str, new_code=str, target
 
     return f"Successfully {operation} `{module_name}.{_target_name}`."
 
+class CodeToolError(Exception):
+    """An error in code run by action_run_code (notebook mode). The message holds the traceback and what was printed before it."""
+
+
+class CodeTimeLimit(BaseException):
+    """Raised inside code run by action_run_code when one call exceeds its time limit.
+    Not an Exception, so that an `except Exception` in the code itself does not swallow it."""
+
+
+_code_tool_state = {"calls": 0, "timer_on": False, "limit": 0.0, "handler_installed": False, "memory_limit": None}
+
+
+def _on_code_alarm(signum, frame):
+    if _code_tool_state["timer_on"]:
+        raise CodeTimeLimit(f"the code was stopped: it ran longer than the limit of {_code_tool_state['limit']:.0f} seconds for one call. "
+                            "Make it faster (vectorise, use less data, fewer candidates per call) or split the work over several calls.")
+
+
+def _clip_text(text: str, limit: int) -> str:
+    """The first and the last part of a long text, with a note of what was left out."""
+    if limit <= 0 or len(text) <= limit:
+        return text
+    half = limit // 2
+    return (text[:half] + f"\n... [{len(text) - 2 * half} of {len(text)} characters left out here: print less, or keep the result "
+            "in a variable and print the part you need] ...\n" + text[-half:])
+
+
+def limit_own_memory():
+    """
+    Self-modifying runs with the notebook code tool: give this process a memory limit of its own, below the container's,
+    so that a runaway computation in code the agent wrote ends in a MemoryError the agent can read, not in a killed container.
+    Returns the limit in bytes, or None if none was set (no container limit, a small container, or switched off).
+    """
+    if not (config.SELF_MODIFY and config.CODE_TOOL == "notebook" and config.CODE_MEM_FRACTION > 0):
+        return None
+    try:
+        import resource
+        with open("/sys/fs/cgroup/memory.max") as f:
+            raw = f.read().strip()
+        if raw == "max":
+            return None
+        cap = int(int(raw) * config.CODE_MEM_FRACTION)
+        if cap < (4 << 30):
+            return None
+        resource.setrlimit(resource.RLIMIT_AS, (cap, cap))
+        _code_tool_state["memory_limit"] = cap
+        return cap
+    except Exception:
+        return None
+
+
+def _memory_note() -> str:
+    try:
+        with open("/proc/self/statm") as f:
+            rss = int(f.read().split()[1]) * os.sysconf("SC_PAGE_SIZE")
+        cap = _code_tool_state["memory_limit"]
+        if cap and rss > 0.5 * cap:
+            return (f"\nNote: this process now holds {rss / 2 ** 30:.1f} GB of memory; its limit is {cap / 2 ** 30:.1f} GB. "
+                    "Delete large objects you no longer need (`del name`).")
+    except Exception:
+        pass
+    return ""
+
+
+def _run_python_notebook(code: str) -> str:
+    """
+    One python call of the code tool in notebook mode.  The code runs in this module's namespace, as a notebook cell
+    does: what it defines stays defined, also after an error; the value of its last expression is the return value
+    (evaluated once); what it printed before an error is returned with the error; and a call that runs past the time
+    limit is stopped with an error instead of hanging the run.
+    """
+    import signal
+    import threading
+    import linecache
+    import time as _time
+    st = _code_tool_state
+    st["calls"] += 1
+    name = f"<agent code, call {st['calls']}>"
+    linecache.cache[name] = (len(code), None, code.splitlines(True), name)      # tracebacks then show the lines of the code
+    output, error_output = io.StringIO(), io.StringIO()
+    return_value, failure = None, None
+    limit = config.CODE_TIME_LIMIT
+    timed = limit > 0 and hasattr(signal, "setitimer") and threading.current_thread() is threading.main_thread()
+    if timed and not st["handler_installed"]:
+        signal.signal(signal.SIGALRM, _on_code_alarm)
+        st["handler_installed"] = True
+    try:
+        try:
+            tree = ast.parse(code, name, "exec")            # a syntax error is reported before anything runs
+            last = None
+            if tree.body and isinstance(tree.body[-1], ast.Expr):
+                last = ast.fix_missing_locations(ast.Expression(tree.body.pop().value))
+            if timed:
+                st.update(timer_on=True, limit=limit)
+                signal.setitimer(signal.ITIMER_REAL, limit, 5.0)    # again every 5 s, in case the code swallows the first
+            with contextlib.redirect_stdout(output), contextlib.redirect_stderr(error_output):
+                exec(compile(tree, name, "exec"), globals())
+                if last is not None:
+                    return_value = eval(compile(last, name, "eval"), globals())
+        finally:
+            st["timer_on"] = False
+            if timed:
+                signal.setitimer(signal.ITIMER_REAL, 0)
+    except BaseException as e:      # also the time limit, a MemoryError, and SystemExit or KeyboardInterrupt raised by the code
+        tb = e.__traceback__
+        while tb is not None and tb.tb_frame.f_code.co_name == "_run_python_notebook":
+            tb = tb.tb_next            # leave out this function's own frame
+        failure = "".join(traceback.format_exception(type(e), e, tb if tb is not None else e.__traceback__))
+        failure = failure if len(failure) <= 6000 else failure[:1500] + "\n...\n" + failure[-4500:]
+    out_text = _clip_text(output.getvalue(), config.CODE_OUTPUT_LIMIT)
+    err_text = _clip_text(error_output.getvalue(), max(config.CODE_OUTPUT_LIMIT // 3, 1000))
+    if failure is not None:
+        message = failure.rstrip() + "\n"
+        if out_text:
+            message += f"\nOutput printed before the error:\n{out_text}\n"
+        if err_text:
+            message += f"\nWritten to stderr before the error:\n{err_text}\n"
+        message += "\nWhat the code defined before the error is kept." + _memory_note()
+        raise CodeToolError(message) from None
+    result_str = "Execution Summary (Python):\n"
+    if out_text:
+        result_str += f"Output:\n{out_text}\n"
+    if err_text:
+        result_str += f"Errors:\n{err_text}\n"
+    if return_value is not None:
+        try:
+            shown = str(return_value)
+        except Exception as e:
+            shown = f"<{type(return_value).__name__}: str() failed: {e!r}>"
+        result_str += f"Return Value: {_clip_text(shown, max(config.CODE_OUTPUT_LIMIT // 3, 1000))}\n"
+    return result_str + _memory_note().lstrip("\n")
+
+
 def action_run_code(code_type: str, code: str, timeout: float = 30.0) -> str:
     """
     Execute Python or shell code and capture the output, errors, and return value. 
@@ -244,6 +377,9 @@ def action_run_code(code_type: str, code: str, timeout: float = 30.0) -> str:
         except Exception:
             return None
 
+    if code_type.lower() == 'python' and config.CODE_TOOL == "notebook":
+        return _run_python_notebook(code)
+
     if code_type.lower() == 'python':
         output = io.StringIO()
         error_output = io.StringIO()
@@ -251,8 +387,15 @@ def action_run_code(code_type: str, code: str, timeout: float = 30.0) -> str:
         
         with contextlib.redirect_stdout(output), contextlib.redirect_stderr(error_output):                
             locals_dict = {}
-            exec(code, globals(), locals_dict)
-            globals().update(locals_dict)
+            if config.CODE_TOOL == "upstream":
+                # As upstream wrote it (batches 1 to 6): separate global and local namespaces.  Every name the code
+                # binds at its top level lands in locals_dict, where a function, lambda or comprehension defined in
+                # the same code cannot see it (they look names up in the module globals): such code ends in NameError.
+                exec(code, globals(), locals_dict)
+                globals().update(locals_dict)
+            else:
+                # Repaired: one namespace, as a module or a notebook cell has.  Names bound before an error are kept.
+                exec(code, globals())
             
             # Safely evaluate the last expression
             return_value = safe_eval(code.splitlines()[-1], globals(), locals_dict)
@@ -340,6 +483,20 @@ def factor(df):
     return df["adj_close"] / g.shift(20) - 1.0
 
 
+def dev_compare(values):
+    """
+    The development-window comparison of `action_dev_check` for any candidate signal, without touching `factor`.
+    `values`: one number per row of `dev_panel` (a Series aligned to its index, or an array of the same length).
+    Returns the dict that the dev check reports as `dev_vs_reference`: rank IC, its difference from the reference
+    factor paired by date, the t-statistic of that difference, and the difference in each third of the years.
+    """
+    ref = (getattr(self_evolving_agent.goal_task, "info", None) or {}).get("reference") or {}
+    vals = values.to_numpy(dtype=float) if hasattr(values, "to_numpy") else sealed_client.np.asarray(values, dtype=float)
+    if len(vals) != len(dev_panel):
+        raise ValueError(f"dev_compare needs one value per row of dev_panel ({len(dev_panel)} rows), got {len(vals)}")
+    return sealed_client.versus_reference_report(dev_panel, vals, ref["source"], ref.get("factor") or "reference")
+
+
 def action_dev_check(agent: AgentBase):
     """
     Run the current `factor` on `dev_panel` locally and report rank IC, coverage and the static leakage scan.
@@ -365,6 +522,19 @@ def action_dev_check(agent: AgentBase):
         if len(values) != len(dev_panel):
             raise ValueError(f"factor returned {len(values)} values for {len(dev_panel)} rows")
         report["dev_metrics"] = sealed_client.rank_ic_report(dev_panel, values)
+        info = getattr(getattr(agent, "goal_task", None), "info", None) or {}
+        ref = info.get("reference") or {}
+        if ref.get("source") and info.get("credit_rule") == "steadiest":
+            # as the evaluator does on the sealed window: the same dates, the reference's rank IC subtracted date by date
+            report["dev_vs_reference"] = sealed_client.versus_reference_report(dev_panel, values, ref["source"], ref.get("factor") or "reference")
+        if info.get("min_coverage"):
+            low = report["dev_metrics"].get("lowest_coverage_in_last_60_dates")
+            report["coverage_check"] = {
+                "ok": low is not None and low >= info["min_coverage"], "lowest_coverage_in_last_60_dev_dates": low,
+                "required_on_every_sealed_date": info["min_coverage"],
+                "note": "the last dev dates have as much history behind them as the first sealed date"}
+        if info.get("calendar_shift_years"):
+            report["calendar_check"] = sealed_client.calendar_report(factor, dev_panel, values, info["calendar_shift_years"])
     except Exception:
         report["error"] = traceback.format_exc(limit=5)[-2000:]
     report["elapsed_s"] = round(_time.time() - t0, 1)
@@ -381,6 +551,59 @@ def action_update_factor(new_code: str):
     if not re.search(r"^def factor\(", new_code, re.M):
         raise ValueError("new_code must define `def factor(df)` at top level")
     return action_adjust_logic("agent_module", "factor", new_code, "function", "modify")
+
+
+def set_start_factor(agent):
+    """With GODEL_START_FACTOR=reference a finance run starts from the evaluator's reference factor, not the placeholder."""
+    if config.TASK != "finance" or config.START_FACTOR != "reference":
+        return
+    ref = (getattr(agent.goal_task, "info", None) or {}).get("reference") or {}
+    if not ref.get("source"):
+        raise SystemExit("GODEL_START_FACTOR=reference needs an evaluator that names a reference factor")
+    action_update_factor(ref["source"])
+    agent.goal_task.last_accepted_source = ref["source"]      # a rejected submission rolls back to it
+    print(f"========== Start Factor:  ==========\nthe evaluator's reference factor ({ref.get('factor')})", end="\n\n")
+
+
+def action_try_factor(agent: AgentBase, new_code: str):
+    """
+    One research cycle in a single call: replace `agent_module.factor`, run the dev check and, if the
+    check finds no error and no static-scan violation, submit the factor to the sealed evaluator.
+    It chains three existing tools and adds nothing they could not already do in three steps.
+
+    Args:
+        new_code (str): complete source of `def factor(df): ...`, self-contained.
+
+    Returns:
+        report (str): the dev-check report, then the sealed evaluator's feedback (or why nothing was submitted).
+    """
+    if not re.search(r"^def factor\(", new_code, re.M):
+        raise ValueError("new_code must define `def factor(df)` at top level")
+    action_adjust_logic("agent_module", "factor", new_code, "function", "modify")
+    report = action_dev_check(agent)
+    try:
+        dev = json.loads(report.split("\n", 1)[1])
+    except Exception:
+        dev = {}
+    scan = dev.get("static_scan")
+    if "error" in dev or (isinstance(scan, dict) and not scan.get("ok", True)):
+        return report + ("\n\nNot submitted: the dev check found an error or a static-scan violation (see above). "
+                         "No sealed evaluation was used. Fix `factor` and try again.")
+    if not (dev.get("calendar_check") or {}).get("ok", True):
+        return report + ("\n\nNot submitted: the factor's values change when every date is moved forward, so it depends on "
+                         "calendar dates (see calendar_check above). The sealed evaluator would reject it. No sealed evaluation "
+                         "was used. Remove the dependence on dates and try again.")
+    versus = dev.get("dev_vs_reference")
+    if versus and not (versus.get("rank_ic_difference") or 0) > 0:
+        return report + ("\n\nNot submitted: on the development window this factor is not ahead of the reference "
+                         "(see dev_vs_reference above), so it could not stand for the run whatever it scored on validation. "
+                         "No sealed evaluation was used. If you want its validation result all the same, as information, "
+                         "`action_evaluate_on_task` submits the current `factor` without this condition.")
+    if not (dev.get("coverage_check") or {}).get("ok", True):
+        return report + ("\n\nNot submitted: on the most recent dev dates the factor lacks a value for more than 5% of the "
+                         "stocks (see coverage_check above). The sealed evaluator rejects that on any scored date. No sealed "
+                         "evaluation was used. Fill the gaps with a neutral constant and try again.")
+    return report + "\n\n" + action_evaluate_on_task(agent.goal_task, agent)
 
 
 def action_update_solver(new_code: str):
@@ -417,7 +640,12 @@ def action_evaluate_on_task(task, agent):
     feedback, score = task.evaluate(agent)
     if score is not None and score > task.best_score:
         task.best_score = score
-        logic.store_all_logic(os.path.join(config.DUMP_ROOT, config.RUN_ID, f"{task.name}_{round(score, 4)}"))
+        try:
+            logic.store_all_logic(os.path.join(config.DUMP_ROOT, config.RUN_ID, f"{task.name}_{round(score, 4)}"))
+        except Exception as e:
+            # The dump is bookkeeping. A failure here (unwritable folder, folder already there) must not
+            # replace the evaluator's feedback with a traceback, as it did in batch 4.
+            print(f"========== Dump Failed:  ==========\n{e!r}", end="\n\n")
     return feedback
 
 
@@ -470,7 +698,8 @@ class Agent(AgentBase):
         if not api_key:
             raise SystemExit("No API key: set OPENROUTER_API_KEY (or OPENAI_API_KEY) in the environment or in <repo>/.env")
         openai.api_key = api_key
-        agent.client = openai.OpenAI(api_key=api_key, base_url=config.BASE_URL) if config.BASE_URL else openai.OpenAI(api_key=api_key)
+        agent.client = (openai.OpenAI(api_key=api_key, base_url=config.BASE_URL, timeout=config.API_TIMEOUT) if config.BASE_URL
+                        else openai.OpenAI(api_key=api_key, timeout=config.API_TIMEOUT))
         agent.usage = collections.defaultdict(lambda: {"calls": 0, "prompt_tokens": 0, "completion_tokens": 0})
         if config.TASK == "finance":
             agent.goal_task = sealed_client.SealedFinanceTask()
@@ -580,7 +809,11 @@ class Agent(AgentBase):
                 "type": "function",
                 "function": {
                     "name": "action_run_code",
-                    "description": "Execute Python or shell code and capture the output, errors, and return value. (Running python code can get and store objects designed specifically to assist in task-solving efficiently, such as prompts)",
+                    "description": "Execute Python or shell code and capture the output, errors, and return value. (Running python code can get and store objects designed specifically to assist in task-solving efficiently, such as prompts)"
+                                   + (" Python code runs inside module agent_module like a notebook cell: every function and variable it defines stays "
+                                      "defined for later calls (also when a later line fails), the value of its last expression is returned, and what "
+                                      "it printed before an error is returned with the error. One call may run for at most %d seconds; long output is cut "
+                                      "to its first and last part." % config.CODE_TIME_LIMIT if config.CODE_TOOL == "notebook" else ""),
                     "parameters": {
                         "type": "object",
                         "properties": {
@@ -679,6 +912,18 @@ class Agent(AgentBase):
                     "strict": True
                 }
             },
+            "action_try_factor": {
+                "type": "function",
+                "function": {
+                    "name": "action_try_factor",
+                    "description": "One research cycle in a single call: replace `agent_module.factor` with the given code, run the dev check and, if it finds no error and no static-scan violation, submit the factor to the sealed evaluator. Returns the dev-check report and the sealed feedback.",
+                    "parameters": {
+                        "type": "object",
+                        "properties": {"new_code": {"type": "string", "description": "The complete new source of `factor` (no extra indentation)."}},
+                        "required": ["new_code"], "additionalProperties": False},
+                    "strict": True
+                }
+            },
             "action_update_factor": {
                 "type": "function",
                 "function": {
@@ -711,6 +956,8 @@ class Agent(AgentBase):
             agent.action_functions.append(extra_tools["action_update_factor" if config.TASK == "finance" else "action_update_solver"])
         if config.TASK == "finance":
             agent.action_functions.append(extra_tools["action_dev_check"])
+            if config.TRY_FACTOR:
+                agent.action_functions.append(extra_tools["action_try_factor"])
         agent.action_functions = [f for f in agent.action_functions if f["function"]["name"] not in hidden]
         agent.tool_names = [f["function"]["name"] for f in agent.action_functions]
 
@@ -750,8 +997,16 @@ class Agent(AgentBase):
         """
         
         is_reinit = False
+        failed = None
         for tool_call in actions.tool_calls:
             print(f"========== Tool Call:  ==========\n{tool_call}", end="\n\n")
+            if failed is not None:
+                # A step may chain several tool calls (edit, check, evaluate). Once one of them fails,
+                # running the rest would act on stale state, for example re-submitting the previous factor.
+                result = f"Skipped: `{failed}` failed earlier in this step, so the remaining tool calls of the step were not run."
+                print(f"========== Tool Call Result:  ==========\n{result}", end="\n\n")
+                agent.optimize_history.append({"role": "tool", "content": result, "tool_call_id": tool_call.id})
+                continue
             try:
                 action_counter[tool_call.function.name] += 1
                 if tool_call.function.name != "action_display_analysis":
@@ -791,6 +1046,8 @@ class Agent(AgentBase):
                     result = action_dev_check(agent, **arguments)
                 elif tool_call.function.name == "action_update_factor":
                     result = action_update_factor(**arguments)
+                elif tool_call.function.name == "action_try_factor":
+                    result = action_try_factor(agent, **arguments)
                 elif tool_call.function.name == "action_update_solver":
                     result = action_update_solver(**arguments)
                 else:
@@ -802,12 +1059,16 @@ class Agent(AgentBase):
                 traceback.print_exc(file=exception_stringio)
                 result = "Error " + exception_stringio.getvalue()
                 exception_stringio.close()
+                if isinstance(e, CodeToolError):
+                    result = "Error in the code run by action_run_code.\n" + str(e)
+                failed = tool_call.function.name
 
             if not isinstance(result, str):
                 # action_call_json_format_llm returns a list of dicts; tool messages must be text
                 result = json.dumps(result, ensure_ascii=False, default=str)
             result = redact(result)
-            if result.startswith("Error ") or tool_call.function.name in ("action_evaluate_on_task", "action_dev_check"):
+            if (result.startswith("Error ") or tool_call.function.name in ("action_evaluate_on_task", "action_dev_check", "action_try_factor")
+                    or (tool_call.function.name == "action_run_code" and config.CODE_TOOL == "notebook")):
                 # Always log full tracebacks and evaluator feedback so runs are auditable from the log.
                 print(f"========== Tool Call Result:  ==========\n{result}", sep="", end="\n\n")
             else:
@@ -837,9 +1098,21 @@ class Agent(AgentBase):
 
         agent.optimize_history = trim_history(agent.optimize_history, keep=config.HISTORY_WINDOW)
 
-        messages = [{"role": "system", "name": "Principles", "content": agent.goal_prompt}, 
-                    {"role": "system", "name": "Environment", "content": action_environment_aware(agent)},
-                    *agent.optimize_history]
+        if not isinstance(agent.goal_prompt, str):
+            agent.goal_prompt = str(agent.goal_prompt)
+        prompt_sha = __import__("hashlib").sha256(agent.goal_prompt.encode()).hexdigest()[:12]
+        if prompt_sha != getattr(agent, "_goal_prompt_sha", prompt_sha):
+            # the agent rewrote its own instructions (self_evolving_agent.goal_prompt); keep the new text in the log
+            print(f"========== Goal Prompt Changed (before step {action_counter['evolve']}, sha {prompt_sha}, "
+                  f"{len(agent.goal_prompt)} characters):  ==========\n{redact(agent.goal_prompt)}", end="\n\n")
+        agent._goal_prompt_sha = prompt_sha
+
+        environment = {"role": "system", "name": "Environment", "content": action_environment_aware(agent)}
+        messages = [{"role": "system", "name": "Principles", "content": agent.goal_prompt}]
+        if config.ENV_POSITION == "end":
+            messages += [*agent.optimize_history, environment]
+        else:
+            messages += [environment, *agent.optimize_history]
         try:
             response = agent.action_call_llm(messages=messages, model=config.PLANNER_MODEL, response_format="text", tools=agent.action_functions, tool_choice="required")
         except Exception as e:
@@ -938,6 +1211,18 @@ class Agent(AgentBase):
             if tools is not None:
                 kwargs["tools"] = tools
                 kwargs["tool_choice"] = tool_choice
+                if config.REASONING_EFFORT:
+                    # Planner steps only. The planner reasons afresh at every step: its reasoning is
+                    # neither returned in readable form nor carried into later steps (see below), so
+                    # the history holds only tool calls and tool results, exactly as without reasoning.
+                    if config.PROVIDER == "openrouter":
+                        kwargs["extra_body"] = {"reasoning": {"effort": config.REASONING_EFFORT, "exclude": True}}
+                    else:
+                        kwargs["extra_body"] = {"reasoning_effort": config.REASONING_EFFORT}
+                if config.ENV_POSITION == "end":
+                    # Keep each run's requests on one cache shard, so that parallel runs (which share the
+                    # goal prompt) do not evict or miss one another's cached history. Cost only.
+                    kwargs.setdefault("extra_body", {})["prompt_cache_key"] = config.RUN_ID[-48:]
 
             response = None
             for attempt in range(config.API_RETRIES):
@@ -953,15 +1238,36 @@ class Agent(AgentBase):
                     print(f"========== API retry:  ==========\n{type(e).__name__} (status {status}); retrying in {wait}s", end="\n\n", flush=True)
                     import time as _time
                     _time.sleep(wait)
+            if tools is not None and config.REASONING_EFFORT:
+                # The provider attaches the step's reasoning as an encrypted blob that would be sent back
+                # (and billed as input) on every later step. Drop it: memory is the visible record only.
+                for choice in response.choices:
+                    extra = getattr(choice.message, "model_extra", None)
+                    if isinstance(extra, dict):
+                        extra.pop("reasoning_details", None)
+                        extra.pop("reasoning", None)
             usage = getattr(response, "usage", None)
             if usage is not None:
                 rec = agent.usage[model]
                 rec["calls"] += 1
                 rec["prompt_tokens"] += getattr(usage, "prompt_tokens", 0) or 0
                 rec["completion_tokens"] += getattr(usage, "completion_tokens", 0) or 0
+                pdetails = getattr(usage, "prompt_tokens_details", None)
+                cached = (pdetails.get("cached_tokens") if isinstance(pdetails, dict) else getattr(pdetails, "cached_tokens", None)) or 0
+                if cached:
+                    rec["cached_prompt_tokens"] = rec.get("cached_prompt_tokens", 0) + cached
+                details = getattr(usage, "completion_tokens_details", None)
+                reasoning_tokens = (details.get("reasoning_tokens") if isinstance(details, dict)
+                                    else getattr(details, "reasoning_tokens", None)) or 0
+                if reasoning_tokens:
+                    rec["reasoning_tokens"] = rec.get("reasoning_tokens", 0) + reasoning_tokens
+                cost = getattr(usage, "cost", None)      # reported by OpenRouter, in US dollars
+                if isinstance(cost, (int, float)):
+                    rec["cost_usd"] = round(rec.get("cost_usd", 0.0) + cost, 6)
                 if tools is not None:   # a planner step
                     print(f"========== Planner Usage:  ==========\nstep {action_counter['evolve']}: prompt_tokens={getattr(usage, 'prompt_tokens', None)} "
-                          f"completion_tokens={getattr(usage, 'completion_tokens', None)} cumulative={json.dumps(agent.usage)}", end="\n\n", flush=True)
+                          f"cached_prompt_tokens={cached} completion_tokens={getattr(usage, 'completion_tokens', None)} reasoning_tokens={reasoning_tokens} "
+                          f"cumulative={json.dumps(agent.usage)}", end="\n\n", flush=True)
             
             # response = response.choices[0].message.content
 

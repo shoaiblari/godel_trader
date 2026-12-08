@@ -1,8 +1,9 @@
 """Execute one submitted factor function in a throw-away subprocess.
 
-Reads a JSON job from stdin: {"source": str, "panel_path": str, "cutoffs": [iso dates]}
+Reads a JSON job from stdin: {"source": str, "panel_path": str, "cutoffs": [iso dates],
+    "moved_panel_path": str (optional: the same panel with every date moved forward by whole years)}
 Writes a JSON result to stdout: {"ok": bool, "error": str|None,
-    "full": {"values": [..], "n": int} , "truncated": {cutoff: {"values": [...]}}}
+    "full": [values], "truncated": {cutoff: [values]}, "moved": [values] (if a moved panel was given)}
 
 The subprocess is started with ``python -I`` (isolated mode), has an address
 space limit, a wall-clock timeout enforced by the parent, and executes the
@@ -83,6 +84,8 @@ def main():
         for cutoff in job.get("cutoffs", []):
             sub = panel[panel["date"] <= pd.Timestamp(cutoff)].reset_index(drop=True)
             result["truncated"][cutoff] = run_factor(fn, sub).tolist()
+        if job.get("moved_panel_path"):
+            result["moved"] = run_factor(fn, pd.read_pickle(job["moved_panel_path"])).tolist()
         result["ok"] = True
     except BaseException:  # noqa: B036 - report everything, including SystemExit from the code
         tb = traceback.format_exc(limit=6)

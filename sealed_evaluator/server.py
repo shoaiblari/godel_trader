@@ -39,7 +39,9 @@ class State:
         self.lock = threading.Lock()
         self.runs = collections.defaultdict(lambda: {
             "n_requests": 0, "n_evaluations": 0, "n_accepted": 0, "n_rejected": 0, "n_errors": 0,
-            "best_score": None, "best_source_sha": None, "first_seen": None, "last_seen": None})
+            "best_score": None, "best_source_sha": None, "first_seen": None, "last_seen": None,
+            # the submission that stands for the run under the evaluator's credit rule (finance_task.CREDIT_RULE)
+            "credited_value": None, "credited_score": None, "credited_source_sha": None, "credited_evaluation": None})
 
     def audit(self, run_id, record):
         AUDIT_DIR.mkdir(exist_ok=True)
@@ -47,6 +49,12 @@ class State:
         with self.lock:
             with open(AUDIT_DIR / f"{_safe(run_id)}.jsonl", "a") as f:
                 f.write(json.dumps(record) + "\n")
+
+    def scored(self, run_id):
+        """Submissions of this run that were scored so far (accepted or rejected; errors do not count)."""
+        with self.lock:
+            r = self.runs[run_id]
+            return r["n_accepted"] + r["n_rejected"]
 
     def note(self, run_id, kind, result=None):
         with self.lock:
@@ -63,6 +71,10 @@ class State:
                     if r["best_score"] is None or result["score"] > r["best_score"]:
                         r["best_score"] = result["score"]
                         r["best_source_sha"] = result.get("source_sha")
+                    cv = (result.get("credit") or {}).get("value")
+                    if cv is not None and (r["credited_value"] is None or cv > r["credited_value"]):
+                        r.update(credited_value=cv, credited_score=result["score"],
+                                 credited_source_sha=result.get("source_sha"), credited_evaluation=r["n_accepted"] + r["n_rejected"])
                 elif st == "rejected":
                     r["n_rejected"] += 1
                 else:
@@ -114,6 +126,13 @@ def make_handler(state: State):
                 run_id = str(body.get("run_id") or "anon")
                 if self.path == "/finance/evaluate" and "finance" in state.tasks:
                     src = str(body.get("source") or "")
+                    from .finance_task import MAX_EVALS_PER_RUN
+                    if MAX_EVALS_PER_RUN and state.scored(run_id) >= MAX_EVALS_PER_RUN:
+                        result = {"status": "budget_exhausted", "split": "valid", "score": None,
+                                  "reason": f"this run has used all {MAX_EVALS_PER_RUN} of its sealed evaluations",
+                                  "run_counters": state.note(run_id, "refused")}
+                        state.audit(run_id, {"endpoint": self.path, "source": src, "result": result})
+                        return self._send(200, result)
                     result = state.tasks["finance"].evaluate(src, split="valid")
                     counters = state.note(run_id, "evaluation", result)
                     result["run_counters"] = counters

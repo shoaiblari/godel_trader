@@ -5,8 +5,9 @@
 #   cd docker
 #   export UID GID=$(id -g)          # files written by the containers stay yours
 #   docker compose build
-#   GODEL_RUN_ID=finance_docker_1 docker compose run --rm agent                  # self-modifying
-#   GODEL_RUN_ID=finance_docker_2 GODEL_SELF_MODIFY=0 docker compose run --rm agent  # fixed loop
+#   export GODEL_RUN_ID=finance_docker_1; mkdir -p ../runs/$GODEL_RUN_ID ../dumps/$GODEL_RUN_ID
+#   docker compose run --rm agent                          # self-modifying
+#   GODEL_SELF_MODIFY=0 docker compose run --rm agent      # fixed loop (use a new GODEL_RUN_ID and folders)
 #   docker compose down
 #
 # Logs land in ../runs/<GODEL_RUN_ID>/agent.log, the audit trail in ../sealed_evaluator/audit/.
@@ -20,18 +21,46 @@ services:
       - ../sealed_evaluator/data:/app/sealed_evaluator/data:ro
       - ../sealed_evaluator/audit:/app/sealed_evaluator/audit
     environment:
+      GT_PANEL: ${GT_PANEL:-3}                             # 3: prices from 1995 (batch 8 on); 2: from 2010 (batches 3 to 7)
+      GT_CREDIT_RULE: ${GT_CREDIT_RULE:-steadiest}         # which submission stands for a run; best_score = batches 1 to 7
       GT_TEST_START: ${GT_TEST_START:-2026-03-01}
+      GT_MAX_EVALS_PER_RUN: ${GT_MAX_EVALS_PER_RUN:-60}    # scored submissions allowed per run; 0 = no limit
+      GT_MIN_COVERAGE: ${GT_MIN_COVERAGE:-0.95}            # share of the stocks a factor must cover on every date;
+      GT_CALENDAR_SHIFT_YEARS: ${GT_CALENDAR_SHIFT_YEARS:-28}   # with both at 0: the scoring rules of batches 1 to 5
+      GT_REFERENCE: ${GT_REFERENCE-rev_1m}                 # factor every submission is compared with; empty = no comparison
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/health', timeout=3)"]
       interval: 3s
       timeout: 5s
       retries: 30
 
+  # Only for runs on an OpenAI key with a reasoning effort (scripts/run_experiment.py --provider openai starts it).
+  # OpenAI's chat endpoint refuses function tools together with a reasoning effort for gpt-5.4; this proxy rewrites
+  # the planner's requests for the Responses endpoint. It holds no key and no data: it forwards the key it is sent.
+  llm-proxy:
+    image: python:3.11-slim
+    profiles: ["openai"]
+    user: "${UID:-1000}:${GID:-1000}"
+    command: ["python", "/proxy/chat_to_responses_proxy.py", "--host", "0.0.0.0", "--port", "8787"]
+    environment:
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      - ../scripts/chat_to_responses_proxy.py:/proxy/chat_to_responses_proxy.py:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8787/health', timeout=3)"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+
   agent:
     build:
       context: ..
       dockerfile: docker/Dockerfile.agent
     user: "${UID:-1000}:${GID:-1000}"     # so runs/<run_id>/agent.log belongs to you
+    # The self-modifying agent executes code it writes inside its own process, with no limit of its own.
+    # Without a cap, one runaway analysis can exhaust the host's memory (it happened: 25 GB, 7 December 2026).
+    mem_limit: ${AGENT_MEM_LIMIT:-8g}
+    memswap_limit: ${AGENT_MEM_LIMIT:-8g}
     depends_on:
       evaluator:
         condition: service_healthy
@@ -44,8 +73,19 @@ services:
       GODEL_PLANNER_MODEL: ${GODEL_PLANNER_MODEL:-openai/gpt-5.4}
       GODEL_SOLVER_MODEL: ${GODEL_SOLVER_MODEL:-openai/gpt-5.4-mini}
       GODEL_MAX_STEPS: ${GODEL_MAX_STEPS:-60}
+      GODEL_HISTORY_WINDOW: ${GODEL_HISTORY_WINDOW:-10}
+      GODEL_REASONING_EFFORT: ${GODEL_REASONING_EFFORT:-}
+      GODEL_ENV_POSITION: ${GODEL_ENV_POSITION:-start}
+      GODEL_TRY_FACTOR: ${GODEL_TRY_FACTOR:-0}
+      GODEL_CODE_TOOL: ${GODEL_CODE_TOOL:-notebook}      # repaired = batch 7, upstream = batches 1 to 6
+      GODEL_START_FACTOR: ${GODEL_START_FACTOR:-reference}
+      GODEL_API_TIMEOUT: ${GODEL_API_TIMEOUT:-600}
       GODEL_RUN_ID: ${GODEL_RUN_ID:-docker_run}
       GODEL_DUMP_ROOT: /app/dumps
       PYTHONUNBUFFERED: "1"
     volumes:
-      - ../runs:/app/runs
+      # Only this run's own two folders.  An agent that can run any code must not be able to read the records of other
+      # runs (their formulas, their scores, the result files).  Both folders must exist and be writable before the
+      # container starts (scripts/run_experiment.py --docker creates them); Docker would create them root-owned.
+      - ../runs/${GODEL_RUN_ID:-docker_run}:/app/runs/${GODEL_RUN_ID:-docker_run}
+      - ../dumps/${GODEL_RUN_ID:-docker_run}:/app/dumps/${GODEL_RUN_ID:-docker_run}
