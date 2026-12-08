@@ -1006,9 +1006,9 @@ python -m sealed_evaluator.extend_history --universe main   # from 1995
 python -m sealed_evaluator.cli baselines   # the hand-written factors
 # a short run of each arm; agent and evaluator in separate containers
 python scripts/run_experiment.py --task finance --self-modify off \
-       --max-steps 10 --docker --build
+       --max-steps 10 --try-factor on --docker --build
 python scripts/run_experiment.py --task finance --self-modify on \
-       --max-steps 10 --docker
+       --max-steps 10 --try-factor on --docker
 python -m sealed_evaluator.cli test-run <run_id>   # sealed test score
 \end{verbatim}
 }

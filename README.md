@@ -130,17 +130,23 @@ each new trading day adds a day to that window (see "Reproducing the results").
 **Run one agent** (the single example for reproducibility; under one US dollar and a few minutes)
 
 ```bash
-python scripts/run_experiment.py --task finance --self-modify off --max-steps 10 --docker --build
+python scripts/run_experiment.py --task finance --self-modify off --max-steps 10 --try-factor on --docker --build
 ```
 
 The script builds two Docker images, starts the sealed evaluator in one container and the agent in
-another, runs the fixed-loop agent for ten steps and shows its log. It leaves three files in
-`runs/<run_id>/`: `agent.log`, `audit.jsonl` (the evaluator's record of every submission) and
-`run.json` (the settings). Then:
+another, runs the fixed-loop agent for ten steps and shows its log. `--try-factor on` gives the
+agent the tool that writes a formula, checks it and submits it in one step; without it, ten steps
+can pass before the agent submits anything. The run leaves three files in `runs/<run_id>/`:
+`agent.log`, `audit.jsonl` (the evaluator's record of every submission) and `run.json` (the
+settings). Then:
 
 ```bash
 python -m sealed_evaluator.cli test-run <run_id>     # the run's result on validation and on the held-out test window
 ```
+
+In a run this short it is normal that no submission qualifies under the crediting rule of the last
+batch (explained below). The command then says so and prints the scores of the reference formula,
+which stands for the run.
 
 For the self-modifying agent, use `--self-modify on`. If `.env` holds only an OpenAI key, it is used
 automatically; if it holds both keys, add `--provider openai` to use the OpenAI one.
