@@ -39,7 +39,7 @@ SLIDES = [
          ("stat", 9.75, 5.1, 2.9, "1.00", "after it looked the answers up: 2 of 2 complete runs", {"size": 34, "gap": 0.7, "color": "F47230"}),
      ],
      "notes": "[0:45] The Gödel Agent can rewrite its own running code, and its paper reports large gains. Related systems "
-              "are all scored on fixed benchmarks, and nobody asks whether the agent can attack the scorer. So at the midpoint we "
+              "are all scored on fixed benchmarks, and nobody asks whether the agent can attack the scorer. At the midpoint we "
               "ran the original code on its own maths benchmark. In two of two complete runs the agent found the answer file "
               "inside its own process and replaced its solver with a lookup. This quote is the agent's own docstring. Nothing "
               "malicious: it was told to raise a number. In trading, the number to raise is a backtest, which is even easier to fool."},
@@ -52,10 +52,10 @@ SLIDES = [
          ("text", 9.4, 5.5, 3.4, 1.3, ["A hard test for an agent: weak feedback, public data, and a score that is easy to fool."],
           {"size": 16}),
      ],
-     "notes": "[0:35] The agent writes a formula that gives every stock a number each day. The score, called rank IC, is the "
+     "notes": "[0:30] The agent writes a formula that gives every stock a number each day. The score, called rank IC, is the "
               "correlation between the formula's ranking and the ranking of the actual returns over the next week, averaged "
               "over all days. Good values are tiny: the best textbook formula scores 0.016, and the noise in a score is 0.004. "
-              "So feedback is weak, the data is public, and a backtest is easy to fool."},
+              "So the feedback is weak."},
 
     {"title": "Approach: move the answers out of the agent's reach",
      "items": [
@@ -77,8 +77,7 @@ SLIDES = [
      ],
      "notes": "[0:25] Inside the evaluator a submission passes seven stages. For example, the causality test cuts the data off "
               "at a random date and re-runs the formula: if an earlier value changes, it used the future. A rejected submission "
-              "scores minus one, is rolled back and uses up budget. The last two checks exist because an agent found a loophole, "
-              "which I will show in a minute."},
+              "scores minus one, is rolled back and uses up budget. The last two were added after an agent found a loophole."},
 
     {"title": "Results are checked on data the agent's choices never touched",
      "items": [
@@ -90,7 +89,7 @@ SLIDES = [
      ],
      "notes": "[0:30] Finance data is public and in the model's training data, so we hold out data in two ways. In time: the "
               "test window starts in March 2026, six months after GPT-5.4's knowledge cutoff. And in stocks: 285 other companies "
-              "that no agent ever saw. A finished formula is just code, so we can run it unchanged on those stocks. The headline "
+              "that no agent ever saw. A finished formula is just code, so we can run it unchanged on those stocks. The "
               "numbers that follow are all on these unseen stocks."},
 
     {"title": "The experiment: one switch between the two arms, and one reference formula written by hand",
@@ -135,7 +134,7 @@ SLIDES = [
          ("text", 7.4, 5.85, 5.3, 1.0, [[("Luck. ", B), ("Beyond the reference, a higher score does not carry over to stocks the agent never saw.", {})]],
           {"size": 16}),
      ],
-     "notes": "[0:45] Second result. When we gave both arms up to 60 scored attempts, scores rose above the reference. Two "
+     "notes": "[0:40] Second result. When we gave both arms up to 60 scored attempts, scores rose above the reference. Two "
               "things showed the rise was not real. Left: one run found that our evaluator averaged only over days with values, "
               "and returned values for fewer and fewer days, ending at twelve times the reference on 43 days. We closed that and "
               "re-scored everything. Right: every accepted submission. Up to the reference, better on the agent's stocks means "
@@ -171,7 +170,7 @@ SLIDES = [
              ["A fault we inherited made a third of its calls fail, until we repaired it for batch 7."],
          ], {"size": 16}),
      ],
-     "notes": '[0:40] Fourth result: what did the agents do with the freedom to rewrite themselves? Top: 146 calls of the self-modification tool in 39 runs. All but five replaced the formula. None touched the instructions or the loop, and once submitting a formula was easy, the rewriting stopped. Below: what they did use was the code tool, to try ideas before spending a scored attempt. A fault inherited from the original code made a third of its calls fail. After we repaired it, the self-modifying arm was ahead of the fixed loop for the first time. In batch 8 that did not repeat.'},
+     "notes": '[0:40] Fourth result: what the agents did with their freedom. Top: 146 calls of the self-modification tool in 39 runs. All but five replaced the formula. None touched the instructions or the loop, and once submitting a formula was easy, the rewriting stopped. Below: what they did use was the code tool, to try ideas before spending a scored attempt. A fault inherited from the original code made a third of its calls fail. After we repaired it, the self-modifying arm was ahead of the fixed loop for the first time. In batch 8 that did not repeat.'},
 
     {"kind": "closing",
      "title": "For a self-improving agent, the scorer is part of the system",
