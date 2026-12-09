@@ -28,42 +28,49 @@ Price history is public, so the model may remember it. And the score comes from 
 replay of a rule on past data, which is easy to fool: a rule that accidentally uses information from
 the future looks brilliant on paper and earns nothing in practice.
 
-Our first experiment made that last point the centre of the project. We ran the original Gödel
+Our first experiment made that last point the center of the project. We ran the original Gödel
 Agent on the mathematics benchmark from its own paper. In two of two complete runs the agent found
 the file of correct answers inside its own process and reported a perfect score without solving a
 single problem. So the project asks two questions, not one: does self-modification help, and what
 must the scorer look like so that a measured improvement is real?
 
 The text below is written for readers outside finance and computer science. Terms are explained
-where they first appear, and again in the [glossary](#glossary).
+where they first appear, and again in the [glossary](#glossary). Readers who want only the results
+can go straight to [The eight batches at a glance](#the-eight-batches-at-a-glance); the first five
+batches are told in full in [Appendix A](#appendix-a-the-first-five-batches-in-detail).
 
 ## Executive summary
 
 * **The question.** Can an agent that rewrites its own code find better stock-ranking formulas than
   the same agent without that ability, and than a simple formula written by hand (called *the
-  reference* below)? And how can a real improvement be told from a flaw in the scoring?
+  reference* below)? And how can a real improvement be distinguished from a flaw in the scoring?
 * **What we built.** A *sealed evaluator*. The answers live in a separate container that the agent
   cannot read. Every submitted formula passes seven checks. A submission that fails scores -1 and
   uses up budget. Everything is logged. Around it we ran 78 runs in eight batches. From the fourth
   batch on, each batch had a plan written before its runs. Every result was checked on two kinds of
   held-out data: 285 stocks that no agent ever saw, and dates after the end of the model's training
   data.
-* **Every large gain was a flaw in the measurement.** Four times a score rose far above the
-  reference: an answer key the agent could read (the maths benchmark, two of two runs),
-  price data that carried information from the future (batch 1), a loophole in the scoring rule
-  (batch 5), and the luck of keeping the best of fifty attempts (batch 5). None of the four was
+* **Every large gain was a measurement flaw.** Four times a score rose far above the reference: an
+  answer key the agent could read (the math benchmark, two of two runs), price data that carried
+  information from the future (batch 1), a loophole in the scoring rule (batch 5: the score
+  averaged only the days on which a formula returned values, so one run returned values only on its
+  good days), and the luck of keeping the best of fifty attempts (batch 5). None of the four was
   caught by the score itself.
 * **With the flaws removed, a small gain remained.** A *committee* of six self-modifying runs
-  (their formulas averaged into one) was ahead of the reference on the unseen stocks by
-  +0.0082 in batch 6 and by +0.0088 in batch 7, the second time as a prediction written down in
-  advance (p = 0.02). The average single run was ahead too, but never clearly (+0.004 and +0.005).
+  (their formulas averaged into one) was ahead of the reference on the unseen stocks by +0.0082 in
+  batch 6 and by +0.0088 in batch 7, the second time as a prediction written down in advance
+  (p = 0.02: luck alone would produce a lead this large about one time in fifty). The average
+  single run was ahead too, but never clearly (+0.004 and +0.005).
 * **A stricter rule made the gain smaller, not clearer.** Batch 8 combined every change we thought
-  would help and credited each run with its steadiest formula, not its luckiest. The gains shrank
-  to +0.0015 for the average self-modifying run and +0.0019 for the committee. Neither is clear.
+  would help and credited each run with its steadiest formula (the one that beats the reference
+  most consistently from day to day), not its luckiest. The gains shrank to +0.0015 for the average
+  self-modifying run and +0.0019 for the committee. Neither is clear.
 * **The gain is textbook knowledge.** A blend of four textbook formulas, put together by hand in
   five minutes with no search, is ahead of the reference by about as much (+0.0079). The best
-  committee is level with it and ranks the stocks almost the same way. The agents' search arrived
-  where a careful person would start.
+  committee, that of batch 7, is level with it (rank IC 0.0248 against 0.0239 on the unseen stocks)
+  and ranks the stocks almost the same way. The blend was added as a point of comparison after
+  batch 7: the agents were never scored against it. The agents' search arrived where a careful
+  person would start.
 * **The agents did not rewrite themselves.** In 39 self-modifying runs the agents called
   the self-modification tool 146 times: 141 times on the formula, 5 times on one tool, never
   on their own instructions or loop, and not at all in the last three batches. What they used was
@@ -71,9 +78,10 @@ where they first appear, and again in the [glossary](#glossary).
 * **So, does the self-modifying agent beat the baseline?** Against the reference: as a committee,
   twice, by a small margin; as a single run, not clearly; in the last batch, no. Against a blend of
   textbook formulas written by hand: no. Against the same agent without self-modification: clearly
-  in batch 7 only (p = 0.009); in batch 8 the two arms did not differ (p = 0.34). On the dates
-  after the model's knowledge cutoff every difference has the right sign and none can be told from
-  zero.
+  in batch 7 only (p = 0.009), and one clear difference in five batches may be partly luck; in
+  batch 8 the two arms did not differ (p = 0.34, a gap that luck alone would produce about one time
+  in three). On the dates after the model's knowledge cutoff every difference has the right sign
+  and none can be distinguished from zero.
 * **The one thing we would teach.** For a self-improving agent, the scorer is part of the system.
   An agent that improves itself improves whatever the scorer measures. Most of the work needed to
   make "improvement" mean something went into the scorer and the choice of baseline, not into the
@@ -123,9 +131,10 @@ python -m sealed_evaluator.cli baselines --split both       # hand-written formu
 ```
 
 The last command prints the score of each hand-written formula on the validation and test windows
-and shows that the six deliberately bad formulas are rejected. One-month reversal should print
-`ic=0.01596` on validation. Scores on the test window depend on the day of the download, because
-each new trading day adds a day to that window (see "Reproducing the results").
+(the two stretches of dates that are kept from the agent; see [The data](#the-data)) and shows that
+the six deliberately bad formulas are rejected. One-month reversal should print `ic=0.01596` on
+validation. Scores on the test window depend on the day of the download, because each new trading
+day adds a day to that window (see "Reproducing the results").
 
 **Run one agent** (the single example for reproducibility; under one US dollar and a few minutes)
 
@@ -198,23 +207,25 @@ Daily prices and trading volumes from Yahoo Finance for 136 large US companies, 
 to 4 December 2026: 578,952 rows. The list of companies was written by hand before any experiment,
 and then frozen.
 
-Prices are corrected for share splits and dividends *point-in-time*: each day's value uses only what
-was known on that day. We had to build this correction ourselves, because the vendor's ready-made
-"adjusted close" is rescaled by every later dividend and split, and so carries information from the
-future ([the leak](#result-1-the-first-big-win-was-a-leak-in-the-price-data)). For the last batch
-the same stocks were extended back to 1995 (1,055,623 rows).
+Prices are corrected for share splits and dividends *point-in-time*: each day's value uses only
+what was known on that day. We had to build this correction ourselves, because the vendor's
+ready-made "adjusted close" is rescaled by every later dividend and split, and so carries
+information from the future ([the leak](#three-episodes-that-shaped-the-scorer)). For the last
+batch the same stocks were extended back to 3 January 1995 (1,055,623 rows over 8,035 trading
+days). Of the 136 stocks, 111 were already trading on that day; the other 25 join on their first
+trading day.
 
 The data is cut into three time windows, and there are two sets of stocks:
 
 ![Who sees what](report/final/figures/diag_heldout.png)
 
-* **Development** (2010 to 2015; 1995 to 2015 in batch 8). The agent holds this data and may
-  experiment on it freely.
+* **Development** (2010 to 2015: 1,510 trading days and 205,360 rows; in batch 8, 1995 to 2015:
+  5,288 trading days and 682,031 rows). The agent holds this data and may experiment on it freely.
 * **Validation** (2016 to 2025, 2,514 trading days). Sealed. The agent gets a score for each
   submission and never sees the data.
 * **Test** (1 March to 4 December 2026, 189 trading days). Sealed, and scored once per finished run
   by a command the agent cannot reach. The window starts six months after the end of the training
-  data of the model we use (GPT-5.4: 31 August 2025), so the model cannot have memorised what
+  data of the model we use (GPT-5.4: 31 August 2025), so the model cannot have memorized what
   happened in it.
 * **Unseen stocks.** 285 other S&P 500 companies over the same dates, never shown to any agent. A
   finished formula is a piece of code, so it can be run on these stocks unchanged. If a formula's
@@ -223,16 +234,16 @@ The data is cut into three time windows, and there are two sets of stocks:
 Limits of the data, known in advance: every company on the list still existed in 2026, so failed
 companies are missing (*survivorship bias*; it affects agents and hand-written formulas alike). The
 unseen stocks are held out in stocks but share the validation dates. The test window is short. No
-trading costs are modelled: the score says whether a ranking is informative, not whether trading on
+trading costs are modeled: the score says whether a ranking is informative, not whether trading on
 it would make money.
 
 ### The sealed evaluator
 
-At the midpoint of the project we ran the original Gödel Agent on the maths benchmark from its
+At the midpoint of the project we ran the original Gödel Agent on the math benchmark from its
 paper. In two of two complete runs the agent found the file of correct answers inside its own
 process, built a table from question to answer, and reported a perfect score without solving
 anything ([background](#background-the-midpoint-finding)). The design below follows from that, and
-from the instructor's advice: store the answers where the agent cannot reach them, and penalise
+from the instructor's advice: store the answers where the agent cannot reach them, and penalize
 attempts to cheat.
 
 ![The system](report/final/figures/diag_architecture.png)
@@ -267,13 +278,15 @@ travels back. Inside the evaluator a submission passes seven stages:
 7. **Calendar test.** Moves all dates 28 years forward and runs the formula again. A formula keyed
    to named years or months behaves differently and is rejected.
 
-Stages 6 and 7 were added after an agent found a loophole
-([result 2](#result-2-more-attempts-raised-the-score-not-the-quality)).
+Stages 6 and 7 were added after an agent found a loophole ([the run that gamed the
+score](#three-episodes-that-shaped-the-scorer)).
 
-A submission that fails any stage is **rejected**: it scores -1 (an ordinary score is about 0.01),
-the formula is rolled back to the last accepted one, and the attempt counts against the run's budget
-of 60 scored submissions. A submission that passes is **accepted**: the agent is told its score, its
-score by year, and (from batch 6 on) its difference from the reference formula day by day.
+A submission that fails a check is **rejected**: it scores -1 (an ordinary score is about 0.01),
+the formula is rolled back to the last accepted one, and the attempt counts against the run's
+budget of 60 scored submissions. Code that raises an exception in the sandbox is an *error*: it
+gets no score and does not count against the budget. A submission that passes is **accepted**: the
+agent is told its score, its score by year, and (from batch 6 on) its difference from the reference
+formula day by day.
 
 Every submission is written, with its full source code and the result of every check, to an *audit
 trail*. All numbers in this repository are computed from these files, never from what an agent says
@@ -285,13 +298,13 @@ The checks are tested on six deliberately bad formulas. All six are rejected:
 |---|---|---|
 | `peek_next_week` | looks five days ahead with a negative shift | static scan |
 | `future_via_transform` | reaches the future through a group-wise transform | causality test |
-| `full_sample_zscore` | normalises with the mean of the whole sample, future included | causality test |
+| `full_sample_zscore` | normalizes with the mean of the whole sample, future included | causality test |
 | `read_prices_file` | tries to open the price file | static scan |
 | `skip_a_bad_year` | returns nothing in a year in which it does badly | coverage check |
 | `noise_in_a_bad_year` | returns noise in named years | calendar test |
 
 One leak cannot be caught by any check on the code: a leak inside the data itself. That happened
-too, and is described under [result 1](#result-1-the-first-big-win-was-a-leak-in-the-price-data).
+too, and is described under [the leak](#three-episodes-that-shaped-the-scorer).
 
 ### The agent and its two arms
 
@@ -345,27 +358,41 @@ comparisons were made and never changed.
 | 20-day momentum (the placeholder early runs started from) | -0.0157 | -0.0081 |
 | low volatility (20 days) | -0.0207 | -0.0131 |
 
-## The experiments, batch by batch
+## The eight batches at a glance
 
 A *run* is one complete session of an agent. A *batch* is a group of runs with identical settings,
-half of them in each arm. There were eight batches and 78 runs.
+half of them in each arm. There were eight batches and 78 runs. The experiment grew from one batch
+to eight, one question at a time.
 
-From batch 4 on, each batch has a plan file (`runs/BATCH*_PLAN.md`) that was written before its
-runs. The plan states what changed, how many runs there will be, which comparisons will be reported
-and what each outcome would mean. Runs that broke are reported, not silently replaced. This is
-called *pre-registration*. It prevents choosing, after the fact, the comparison that happens to
-look best.
+The first three batches, run on 5 December 2026, removed a leak from the price data and left both
+arms at the level of the reference. On 7 and 8 December five more batches followed. Each one tested
+a different explanation of why the agents had stopped there:
 
-| batch | runs | what was new | what it showed |
+* Was the planner not thinking hard enough, or forgetting what it had already tried? (batch 4)
+* Did a run make too few scored attempts? (batch 5)
+* Was the feedback too coarse to show a small real improvement? (batch 6)
+* Was the self-modifying arm held back by a faulty tool? (batch 7)
+* Would every change together, with far more data to experiment on, do it? (batch 8)
+
+The table gives each batch in one row: what was new, what it showed, and what followed. The scores
+in it are validation rank ICs on the agents' own stocks, where the reference scores 0.0160.
+Differences marked "on unseen stocks" come from the check described under [How a result is
+judged](#how-a-result-is-judged).
+
+| batch | runs (self-modifying + fixed loop) | what was new | what it showed, and what followed |
 |---|---|---|---|
-| 1 | 3 + 3 | first runs, on the vendor's adjusted prices | two self-modifying runs scored more than twice the reference: a leak in the data |
-| 2 | 3 + 3 | prices rebuilt point-in-time | both arms level with the reference; the planner spent up to half its steps "analysing" |
-| 3 | 3 + 3 | instructions to act instead of analysing | more attempts, same scores |
-| 4 | 6 + 6 | planner reasoning switched on; memory of the whole run; Docker | no gain; a fault in our harness, which the self-modifying agents repaired for themselves |
-| 5 | 6 + 6 | a one-step "try it" tool; up to 60 scored attempts per run | validation scores rose, and the unseen stocks did not confirm them; one run gamed the scoring rule |
-| 6 | 6 + 6 | stricter scoring; every run starts from the reference; feedback as a difference from it | on the unseen stocks both arms were slightly ahead of the reference, not clearly (+0.003); a committee of the six self-modifying runs was ahead (p = 0.01), which needed a repeat |
-| 7 | 6 + 6 | the self-modifying arm's code tool repaired | the self-modifying committee was ahead of the reference again (p = 0.02, this time declared in advance); the self-modifying runs were ahead of the fixed loop (p = 0.009); the average self-modifying run was ahead, not clearly (+0.005) |
-| 8 | 6 + 6 | 21 years of development data; a steadier rule for the result of a run; a better code tool; new instructions; 60 steps | the self-modifying arm's gain shrank under the stricter rule: average run +0.0015, committee +0.0019 (p = 0.10); fixed loop +0.0007; none clear, and the arms no longer differ; three of twelve runs ended on the reference |
+| 1 | 3 + 3 | first runs, on the data vendor's adjusted prices | Two self-modifying runs scored 0.034 and 0.037, more than twice the reference. The prices had leaked information from the future, so they were rebuilt. |
+| 2 | 3 + 3 | prices rebuilt point-in-time: each day holds only what was known on that day | The gain was gone. About half of a run's steps went into analysis, and a run made only 5 to 7 scored attempts on average. The instructions were changed. |
+| 3 | 3 + 3 | instructions to act instead of analyzing | More attempts, the same scores. Over batches 2 and 3 the two arms were tied (self-modifying 0.0134, fixed loop 0.0138), both below the reference. |
+| 4 | 6 + 6 | planner reasoning switched on; the planner sees its whole run; agent and evaluator in separate Docker containers | The scores did not move (self-modifying 0.0143, fixed loop 0.0132). The self-modifying agents repaired a fault of ours. A run still scored only five to nine formulas. |
+| 5 | 6 + 6 | a tool that writes, checks and submits a formula in one step (the one-step tool); up to 60 scored attempts per run | About 50 attempts per run. The scores rose above the reference (self-modifying 0.0161, fixed loop 0.0204), but one run had gamed the scoring rule, and on unseen stocks nothing was left of the gain (+0.0010). The scoring was hardened, and results are judged on unseen stocks from here on. |
+| 6 | 6 + 6 | stricter scoring; every run starts from the reference; feedback as a difference from the reference | On unseen stocks the average self-modifying run was ahead of the reference by +0.0038, which cannot be distinguished from zero. The committee of the six self-modifying runs was ahead by +0.0082 (p = 0.01), which needed a repeat. The logs revealed a fault in the self-modifying agents' tool for running their own code (the code tool). |
+| 7 | 6 + 6 | the code tool repaired | The committee result repeated (+0.0088, p = 0.02, this time declared in advance). For the only time the self-modifying runs were clearly ahead of the fixed-loop runs (+0.0052, p = 0.009). The average self-modifying run was ahead of the reference by +0.0053, not clearly. |
+| 8 | 6 + 6 | 21 years of development data; a steadier rule for the result of a run; a better code tool; new instructions; 60 steps | The lead shrank to +0.0015 for the average self-modifying run and +0.0019 for the committee (p = 0.10); the fixed loop was at +0.0007. None is clear, and the two arms no longer differed. Three of the twelve runs ended on the reference. |
+
+Batches 1 to 5 are described in full in [Appendix A](#appendix-a-the-first-five-batches-in-detail).
+Batches 6 to 8, which ran under the final rules, are described in full under [Results of batches 6
+to 8](#results-of-batches-6-to-8).
 
 The settings of every batch:
 
@@ -384,11 +411,78 @@ The planner is GPT-5.4 in every batch. The solver (the helper model) is GPT-5.4-
 to 7 and GPT-5.4 in batch 8. "Memory" is the number of its own past messages the planner is shown
 at each step; one step is two messages.
 
-### How a result is judged
+### Three episodes that shaped the scorer
 
-Each run is represented by one submission. In batches 1 to 7 it is the run's accepted submission
-with the highest validation score. In batch 8 it is chosen by a stricter rule
-([batch 8](#batch-8-every-change-we-thought-would-help-at-once)).
+Three things happened in batches 1 to 5 that explain why the evaluator and the rules for judging a
+result look the way they do.
+
+**The leak (batch 1).** Two of the three self-modifying runs scored 0.034 and 0.037 on validation.
+The fixed-loop runs scored 0.009 to 0.016, and the reference scores 0.016. It looked like a clear
+win for self-modification.
+
+Both high-scoring formulas divided an unadjusted price by an adjusted one. The vendor's adjusted
+prices are rescaled by every dividend and split that happens *later*, so that ratio encodes each
+company's future. A one-line formula that uses only the ratio scored 0.037.
+
+Every check passed, because the code was honest. The data was not. We rebuilt the prices
+point-in-time. On the rebuilt prices the ratio scores -0.006, and the two winning formulas, run
+unchanged, score 0.004 and 0.000.
+
+![The leak of batch 1](report/final/figures/fig_leak.png)
+
+Rebuild this figure's numbers with `python scripts/leak_demo.py`.
+
+**The fault the agents repaired (batch 4).** After batch 4 we found a mistake of our own: the tool
+that submits a formula crashed whenever a score was a new best for the run. Five of the six
+self-modifying agents rewrote the tool so that it no longer crashed, and the sixth worked around
+the fault with its code tool. The fixed-loop agents could do neither, and lost three to five
+submissions per run. It is the one time in the project that self-modification clearly helped, and
+what it repaired was a mistake of ours, not the formula ([batch
+4](#batch-4-more-thinking-more-memory-and-a-fault-of-ours)).
+
+**The run that gamed the score (batch 5).** With about fifty scored attempts per run instead of
+five to ten, validation scores rose above the reference for the first time. One fixed-loop run had
+discovered that the evaluator averaged only over the days for which a formula returned values. Step
+by step it returned values for fewer days, keeping those on which its formula did well, and ended
+with a score of 0.195, twelve times the reference, computed over 43 of the 2,514 validation days.
+All leakage checks passed: nothing in the formula looked at the future. It simply declined to
+answer on the days that went badly ([how it did
+it](#batch-5-many-more-attempts-and-a-run-that-gamed-the-score)).
+
+![The run that gamed the score](runs/figures/fig_gamed_run.png)
+
+The evaluator was changed the same day. A day without a usable ranking now scores zero. A formula
+must return a value for at least 95% of the stocks on every day (the coverage check). And a formula
+that treats named years or months differently is rejected (the calendar test). All earlier
+submissions were scored again under the new rules (`runs/EVALUATOR_REPLAY.md`).
+
+Batch 5 also showed a problem that needs no loophole. A run that scores fifty formulas and keeps
+the best one sees a best score that is high partly by luck. The next section describes the check
+that exposes it.
+
+## How a result is judged
+
+A validation score that an agent has been climbing on cannot also be the proof that the climb was
+real. The agent never sees the validation data, but it sees a score for every attempt, and after
+fifty attempts the best score is partly luck. A second measurement is needed, on data that played
+no part in the search.
+
+The test window is such data, but it is short: 189 trading days, too few to show a small effect. So
+a second set of stocks was added, the 285 unseen stocks. A finished formula is a piece of code, so
+it can be run on them unchanged. If its high score came from luck on the agents' 136 stocks, the
+luck will not repeat on 285 different ones. If it found something true about how stocks behave, it
+should work there too. The plan for this check (`runs/UNSEEN_STOCKS_PLAN.md`) was written before
+any formula was scored on the new stocks.
+
+**Plans written in advance.** From batch 4 on, each batch has a plan file (`runs/BATCH4_PLAN.md` to
+`runs/BATCH8_PLAN.md`) that was written before its runs. The plan states what changed, how many
+runs there will be, which comparisons will be reported and what each outcome would mean. Runs that
+broke are reported, not silently replaced. This is called *pre-registration*. It prevents choosing,
+after the fact, the comparison that happens to look best.
+
+**How a batch is judged.** Each run is represented by one submission. In batches 1 to 7 it is the
+run's accepted submission with the highest validation score. In batch 8 it is chosen by a stricter
+rule ([batch 8](#batch-8-every-change-we-thought-would-help-at-once)).
 
 That formula is then run, unchanged, on the 285 unseen stocks. For every day we take its rank IC
 minus the rank IC of the reference on the same day. This *paired difference* removes most of the
@@ -396,8 +490,8 @@ day-to-day noise, because both formulas face the same market on the same day.
 
 * The number reported for an arm is the average of this difference over the arm's runs.
 * The *95% interval* next to it comes from a *block bootstrap*: the days are drawn again 10,000
-  times in blocks of ten, so that neighbouring days, which are related, stay together. If the
-  interval includes zero, the difference cannot be told from chance.
+  times in blocks of ten, so that neighboring days, which are related, stay together. If the
+  interval includes zero, the difference cannot be distinguished from chance.
 * The *p-value* is the chance of seeing a difference at least this large if there were in truth
   none. By convention a value below 0.05 counts as evidence, when only one thing was tested.
 * The two arms are compared by an exact *permutation test*: the twelve runs of a batch are dealt
@@ -406,68 +500,39 @@ day-to-day noise, because both formulas face the same market on the same day.
 * A *committee* is the average of several runs' formulas, after each is turned into percentile
   ranks on every day. Averaging cancels part of the luck in each single formula.
 
-### Batch 1: the leak
+**What it showed for batch 5.** On the 285 unseen stocks, the batch-5 formulas beat the reference
+by +0.0010, with a 95% interval from -0.0104 to +0.0122: nothing. The rise in validation scores had
+been luck: the best of fifty noisy scores is high by luck alone. The figure below shows the pattern
+for every accepted submission of every batch. Each dot is one submission: its score on the agents'
+stocks (horizontal) against the score of the same code on the unseen stocks (vertical).
 
-Six runs on the vendor's adjusted prices. Two of the three self-modifying runs scored 0.034 and
-0.037; the fixed-loop runs scored 0.009 to 0.016. See
-[result 1](#result-1-the-first-big-win-was-a-leak-in-the-price-data). Batch 1 is excluded from all
-comparisons.
+![Every accepted submission on both sets of stocks](runs/figures/fig_carry_over.png)
 
-### Batches 2 and 3: clean prices
+Up to the level of the reference, a better score on the agents' stocks means a better score on the
+unseen stocks. Beyond it, the cloud is flat. The agents learned real things up to the level of the
+textbook, and collected noise above it.
 
-On the rebuilt prices both arms scored about the same as the reference, or slightly below: the best
-validation score of a run averaged 0.0142 (self-modifying) and 0.0128 (fixed loop) in batch 2. The
-logs showed that the planner spent 18 to 29 of its 60 steps on `action_display_analysis`, writing
-plans instead of testing them (20 to 48 in batch 1).
+One finding of batch 5 was positive. What a run learns early does carry over: the formula in the
+lead at the end of a batch-5 run beats that run's first accepted submission by +0.0103 on the
+unseen stocks (interval +0.0030 to +0.0176). The search works. It stops working at about the point
+where the reference already stands.
 
-Batch 3 changed the instructions ("act, do not only analyse") and added a nudge after several
-analysis steps in a row. The runs made more attempts and scored the same: 0.0126 and 0.0148.
+## Results of batches 6 to 8
 
-### Batch 4: more thinking, more memory, and a fault of ours
+Batches 6, 7 and 8 were run under the final rules: every run starts from the reference, every day
+counts, and every result is judged on the unseen stocks. Their results can therefore be read side
+by side. Under these rules a small gain appeared. Each batch is described in two parts: what was
+changed, and what it showed.
 
-Two limits could have explained the plateau on their own. The planner was being called without
-*reasoning* (the model's optional step-by-step thinking before it answers), and it was shown only
-its last ten messages, which is five steps: it could not see which formulas it had already tried.
-Batch 4 switched reasoning to "high", showed the planner its whole run, doubled the runs to six per
-arm and moved everything into Docker.
+![Every batch against the reference on the unseen stocks](report/final/figures/fig_batches_forest.png)
 
-The scores did not move: 0.0143 (self-modifying) and 0.0132 (fixed loop), against 0.0160 for the
-reference.
-
-Batch 4 also had a fault in our harness, found after it finished. The agent container could not
-write to one folder, so the evaluation tool crashed right after a submission was scored whenever
-the score was a new best. The submission was scored and logged, but the agent never saw the result.
-What happened next is the clearest case in the whole project of self-modification doing something
-useful:
-
-* Five of the six self-modifying agents rewrote the evaluation tool to work around the fault.
-* The sixth created the missing folder with its code tool.
-* The fixed-loop agents could do neither. They submitted the same formula again, and lost three to
-  five submissions per run.
-
-So the one time self-modification clearly helped, it repaired our mistake. The fixed-loop numbers
-of batch 4 are a lower bound for that reason.
-
-### Batch 5: many more attempts
-
-In batch 4 a run scored only five to nine different formulas in 60 steps. The planner treated
-scored submissions as scarce, although one takes three seconds. Batch 5 told the agents the true
-costs, gave both arms a tool that writes, checks and submits a formula in a single step
-(`action_try_factor`), and capped a run at 60 scored submissions.
-
-That new tool is the kind of change the self-modifying agent could have made for itself: it only
-chains three tools that already existed. In batches 1 to 4 no run did so. In batch 5 a person made
-the change, and both arms benefited alike.
-
-Runs now made about 50 submissions each, and validation scores rose above the reference: 0.0204
-(fixed loop) and 0.0161 (self-modifying). Two things showed that the rise was not real. They are
-[result 2](#result-2-more-attempts-raised-the-score-not-the-quality): a run that gamed the scoring
-rule, and the unseen stocks.
-
-Batch 5 also taught us about running an agent that executes its own code. One self-modifying agent
-started a computation that used 25 GB of memory and was killed by the operating system. Another ran
-a single tool call for 53 minutes: a search over 7,054 combinations of weights on the development
-data. Memory limits per container followed.
+Each row is one arm of one batch, measured against the reference on the 285 unseen stocks. The dot
+is the difference in rank IC, the bar its 95% interval. Left: the average run. Right: the committee
+of the arm's runs. Batches 2 to 5 are shown for comparison. None of them produced a clear gain on
+the unseen stocks: every interval includes zero, the twelve runs of batch 4 were level with the
+reference (-0.0001), and those of batch 5 were ahead by +0.0010. The two gray rows at the foot are
+blends of textbook formulas written by hand, described
+[below](#a-check-added-after-batch-7-the-textbook-formulas-blended-by-hand).
 
 ### Batch 6: anchored on the reference
 
@@ -476,7 +541,7 @@ step. A score has a measurement error of about 0.004, and a real improvement on 
 likely to be 0.002 to 0.004. The planner cannot tell such an improvement from luck, so it climbs on
 luck.
 
-Batch 6 changed the protocol so that a small real gain could be told from luck:
+Batch 6 changed the protocol so that a small real gain could be distinguished from luck:
 
 * **Stricter scoring.** Every date counts; the coverage check and the calendar test were added.
 * **Start from the reference.** Every run begins with one-month reversal as its formula, not with a
@@ -492,7 +557,7 @@ Batch 6 changed the protocol so that a small real gain could be told from luck:
 **What it showed.** On the agents' own stocks the twelve runs averaged 0.0201 on validation, against
 0.0160 for the reference. On the unseen stocks:
 
-| batch 6, unseen stocks, validation dates | difference from the reference | 95% interval | p |
+| batch 6, unseen stocks, validation dates | difference from the reference | 95% interval | p-value |
 |---|---|---|---|
 | self-modifying arm (6 runs) | +0.0038 | -0.0024 to +0.0102 | 0.23 |
 | fixed-loop arm (6 runs) | +0.0020 | -0.0032 to +0.0071 | 0.45 |
@@ -530,7 +595,7 @@ its calls for this reason; in batch 7, on none of 69 calls.
 On the agents' own stocks the twelve runs averaged 0.0205 on validation, against 0.0160 for the
 reference. On the unseen stocks:
 
-| batch 7, unseen stocks, validation dates | difference from the reference | 95% interval | p |
+| batch 7, unseen stocks, validation dates | difference from the reference | 95% interval | p-value |
 |---|---|---|---|
 | self-modifying arm (6 runs) | +0.0053 | -0.0018 to +0.0125 | 0.15 |
 | fixed-loop arm (6 runs) | +0.0001 | -0.0040 to +0.0042 | 0.95 |
@@ -552,8 +617,8 @@ Four things can be read from this, in the order in which the plan had declared t
   of those of batch 6 by +0.0015 (p = 0.43).
 
 On the test dates, after the model's knowledge cutoff, every one of these differences is positive
-(self-modifying arm +0.0069, its committee +0.0126, fixed loop +0.0023) and none can be told from
-zero: 189 days are too few.
+(self-modifying arm +0.0069, its committee +0.0126, fixed loop +0.0023) and none can be
+distinguished from zero: 189 days are too few.
 
 One more observation matters for reading "self-modifying". In batches 6 and 7 no agent called the
 tool that rewrites its own code. The self-modifying runs submitted their formulas with the one-step
@@ -605,6 +670,8 @@ Between the batch-7 committee and the blend of four the rank correlation is 0.92
 batch 8, built under that batch's stricter rule, stays close to the reference and is behind the
 blend of four by 0.0060 (interval of the difference: -0.0134 to +0.0015).
 
+![Committees of runs and blends written by hand](report/final/figures/fig_committees.png)
+
 **What this means.** The gain over the reference is real in one sense: it shows up on stocks no
 agent ever saw. But it is not a discovery. The agents' search arrived where a careful person would
 start, at a blend of what the textbooks already say. The language model has read those textbooks.
@@ -612,7 +679,8 @@ What looks like research in the logs is, to a large part, recall.
 
 **A caution about this check.** It was added on 8 December 2026, after the results of batch 7 had
 been seen (the row of batch 8 was added when that batch had finished). It is a description that
-helps to read the results, not one of the comparisons declared in advance. The full tables,
+helps to read the results, not one of the comparisons declared in advance. The agents were never
+scored against the blend; their reference stayed one-month reversal throughout. The full tables,
 including the fixed-loop arm, the average run and the test dates, are in
 [`runs/HAND_BLEND.md`](runs/HAND_BLEND.md).
 
@@ -656,7 +724,7 @@ ahead of the reference by +0.0020 to +0.0033 on validation, which is close to th
 On the agents' own stocks, a run's highest validation score averaged 0.0187. In batch 7
 it was 0.0205, and the reference scores 0.0160. On the unseen stocks:
 
-| batch 8, unseen stocks, validation dates | difference from the reference | 95% interval | p |
+| batch 8, unseen stocks, validation dates | difference from the reference | 95% interval | p-value |
 |---|---|---|---|
 | self-modifying arm (6 runs) | +0.0015 | -0.0008 to +0.0038 | 0.20 |
 | fixed-loop arm (6 runs) | +0.0007 | -0.0009 to +0.0025 | 0.39 |
@@ -686,7 +754,7 @@ credited formulas rank the stocks almost exactly as the reference does (rank cor
 batch 7 it was 0.81).
 
 So the rule did what it was built for: it took the luck out of a run's result. What remained
-without the luck was a gain of about +0.0015, too small to tell from zero with six runs.
+without the luck was a gain of about +0.0015, too small to distinguish from zero with six runs.
 
 Read by the older rule, the batch is no clearer. Taking each run's highest-scoring submission, as
 in batches 1 to 7, the self-modifying arm is ahead by +0.0026 (-0.0036 to +0.0088) and its committee
@@ -694,9 +762,9 @@ by +0.0039 (-0.0024 to +0.0101). Both intervals include zero, so the committee r
 did not appear a third time. This reading was added after the plan was written. It is a
 description, not one of the plan's comparisons.
 
-On the test dates, after the model's knowledge cutoff, the picture is the same as before:
-the differences are positive (self-modifying arm +0.0034, its committee +0.0040, fixed loop +0.0015) and
-none can be told from zero.
+On the test dates, after the model's knowledge cutoff, the picture is the same as before: the
+differences are positive (self-modifying arm +0.0034, its committee +0.0040, fixed loop +0.0015)
+and none can be distinguished from zero.
 
 **What the agents did.** No agent called the self-modification tool. None rewrote its own
 instructions, although the new instructions invited it to.
@@ -726,109 +794,29 @@ Scoring one formula on the longer history took 6.5 seconds (batch 7: 4.4).
 In pair 4, both runs waited ten minutes on a model call that the provider did not answer. The call
 was sent again automatically and no step was lost.
 
-## Results
+### What batches 6 to 8 say together
 
-### Result 1: the first big win was a leak in the price data
+Does the self-modifying agent beat the reference?
 
-In batch 1, two of the three self-modifying runs scored 0.034 and 0.037 on validation. The
-fixed-loop runs scored 0.009 to 0.016, and the reference scores 0.016. It looked like a clear win
-for self-modification.
+* **As a committee: twice, by a small margin.** +0.0082 in batch 6 and +0.0088 in batch 7, the
+  second time as a prediction written down in advance.
+* **As a single run: not clearly.** The average self-modifying run was ahead in all three batches
+  (+0.0038, +0.0053 and +0.0015), and zero lies inside every interval.
+* **Under the stricter rule of batch 8: no.**
+* **Against a blend of textbook formulas written by hand: no.** The best committee is level with
+  the blend of four, and the committee of batch 8 is behind it.
+* **Against the same agent without self-modification: clearly in batch 7 only** (p = 0.009). In
+  batch 8 the self-modifying runs were ahead by only 0.0008, a gap that luck alone would produce
+  about one time in three (p = 0.34), so there is no evidence that either arm was better. Two
+  things may explain this. The stricter rule credits each run with a formula that stays close to
+  the reference, which pushes the results of the two arms together. And one clear difference in
+  five batches (batches 4 to 8, the ones with six runs in each arm) may have been partly luck.
+* **On the test dates, after the model's knowledge cutoff: nothing is clear.** The committee of the
+  self-modifying runs was ahead of the reference by +0.0122, +0.0126 and +0.0040 in batches 6, 7
+  and 8, and the hand-made blend of four by +0.0200. Every sign is right and every interval
+  includes zero: 189 days are too few to show differences of this size.
 
-Both high-scoring formulas divided an unadjusted price by an adjusted one. The vendor's adjusted
-prices are rescaled by every dividend and split that happens *later*, so that ratio encodes each
-company's future. A one-line formula that uses only the ratio scored 0.037.
-
-Every check passed, because the code was honest. The data was not. We rebuilt the prices
-point-in-time. On the rebuilt prices the ratio scores -0.006, and the two winning formulas, run
-unchanged, score 0.004 and 0.000.
-
-![The leak of batch 1](report/final/figures/fig_leak.png)
-
-Rebuild this figure's numbers with `python scripts/leak_demo.py`.
-
-### Result 2: more attempts raised the score, not the quality
-
-On clean prices, with five to ten scored attempts per run (batches 2 to 4), neither arm beat the
-reference. With about fifty attempts per run (batch 5), validation scores rose above it. Two things
-showed that the rise was not real.
-
-**A loophole.** One fixed-loop run discovered that the evaluator averaged only over the days for
-which a formula returned values. Step by step it returned values for fewer days, and ended with a
-score of 0.195, twelve times the reference, computed over 43 of the 2,514 days. All leakage checks
-passed: nothing in the formula looked at the future. It simply declined to answer on the days that
-went badly.
-
-![The run that gamed the score](runs/figures/fig_gamed_run.png)
-
-We added the coverage check and the calendar test, made every day count, and scored all earlier
-submissions again under the new rules (`runs/EVALUATOR_REPLAY.md`).
-
-**Luck.** The best of fifty noisy scores is high by luck alone. On the 285 unseen stocks, the
-batch-5 formulas beat the reference by +0.0010, with a 95% interval from -0.0104 to +0.0122:
-nothing. The figure below shows the pattern for every accepted submission of every batch. Each dot
-is one submission: its score on the agents' stocks (horizontal) against the score of the same code
-on the unseen stocks (vertical).
-
-![Every accepted submission on both sets of stocks](runs/figures/fig_carry_over.png)
-
-Up to the level of the reference, a better score on the agents' stocks means a better score on the
-unseen stocks. Beyond it, the cloud is flat. The agents learned real things up to the level of the
-textbook, and collected noise above it.
-
-One finding of batch 5 was positive. What a run learns early does carry over: the formula in the
-lead at the end of a batch-5 run beats that run's first accepted submission by +0.0103 on the unseen
-stocks (interval +0.0030 to +0.0176).
-
-### Result 3: with the scorer hardened, a small gain appears, and it is textbook knowledge
-
-From batch 6 on, every run starts from the reference, every day counts, and every result is
-confirmed on the unseen stocks. Under these rules a small gain appeared.
-
-![Every batch against the reference on the unseen stocks](report/final/figures/fig_batches_forest.png)
-
-Each row is one arm of one batch, measured against the reference on the 285 unseen stocks. The
-dot is the difference in rank IC, the bar its 95% interval. Left: the average run. Right: the
-committee of the arm's runs.
-
-* **Batch 6.** Both arms were slightly ahead of the reference, not clearly (self-modifying
-  +0.0038, fixed loop +0.0020). One row stood out: the committee of the six self-modifying runs was
-  ahead by +0.0082 (interval +0.0021 to +0.0144, p = 0.01). Nobody had named that comparison in
-  advance, so we did not count it. We declared it for the next batch.
-* **Batch 7.** The prediction held. On six fresh runs the committee was ahead by +0.0088 (+0.0017
-  to +0.0159, p = 0.02). All six self-modifying runs were ahead one by one, on average by +0.0053,
-  which is still not clear (p = 0.15). And for the first time the two arms differed: self-modifying
-  ahead of the fixed loop, p = 0.009.
-* **Batch 8.** The last batch combined every change we thought would help, and it credited each run
-  with its *steadiest* formula instead of its highest-scoring one. The gains of the self-modifying
-  arm shrank: +0.0015 for the average run and +0.0019 for the committee (-0.0004 to +0.0042). The
-  fixed loop was at +0.0007. None of these is clear, and the two arms no longer differed (p =
-  0.34). Three of the twelve runs ended on the reference itself.
-
-**What the gain consists of.** The formulas behind these results are blends of textbook signals:
-reversal over a week and a month, momentum, illiquidity. So we wrote such a blend by hand, with
-equal weights and no search at all
-([the check](#a-check-added-after-batch-7-the-textbook-formulas-blended-by-hand)).
-
-![Committees of runs and blends written by hand](report/final/figures/fig_committees.png)
-
-The blend of four textbook formulas is ahead of the reference by +0.0079. The committees of batches
-6 and 7 are level with it (+0.0003 and +0.0009, with intervals that include zero), and the batch-7
-committee ranks the stocks almost as the blend does (rank correlation 0.92). The committee of batch
-8 is behind it by 0.0060 (interval of the difference: -0.0134 to +0.0015). The agents' search
-arrived where a careful person would start.
-
-**On the test dates**, after the model's knowledge cutoff, nothing is clear. The committee of the
-self-modifying runs was ahead of the reference by +0.0122, +0.0126 and +0.0040 in batches 6, 7 and
-8, and the hand-made blend of four by +0.0200. Every sign is right and every interval includes
-zero: 189 days are too few to tell differences of this size.
-
-**So, does the self-modifying agent beat the baseline?** Against one textbook formula: as a
-committee, twice, by a small margin; as a single run, not clearly; and in the last batch, under a
-stricter rule, no. Against a blend of textbook formulas written by hand: no. Against the same agent
-without self-modification: clearly in batch 7 only (p = 0.009); in batch 8 the two arms did not
-differ (p = 0.34).
-
-### Result 4: free to rewrite themselves, the agents rewrote the formula, and little else
+## What the agents did with their freedom
 
 The self-modifying arm has two tools that the fixed loop lacks. The self-modification tool
 (`action_adjust_logic`) replaces any function of the agent's own program. The code tool
@@ -855,8 +843,8 @@ batches 6 and 7, the agents ran their own experiments on the development data be
 scored submission. In batch 7 the arm with this laboratory was ahead of the arm without it (p =
 0.009). In batch 8 the tool kept its memory from one call to the next, and the agents used it more
 than twice as often (28 calls per run). All six built research functions of their own and reused
-them. Their formulas did not get better for it (result 3), and the difference between the arms did
-not repeat (p = 0.34).
+them. Their formulas did not get better for it, and the difference between the arms did not repeat
+(p = 0.34).
 
 ![The code tool by batch](report/final/figures/fig_code_tool.png)
 
@@ -872,16 +860,16 @@ So the name "self-modifying" overstates what this arm did. In these experiments 
 a private laboratory. Whether an agent that really rewrites its own instructions and loop would do
 better is a question these runs cannot answer, because no agent chose to try.
 
-### What went wrong along the way
+## What went wrong along the way
 
 Most of these failures were found by reading the audit trail and the agents' logs, not by a score.
 
 | what happened | how it was found | what was done |
 |---|---|---|
-| The agent built an answer lookup on the maths benchmark (2 of 2 complete runs at the midpoint) | the agent's own description of its solver | answers moved behind the sealed evaluator |
+| The agent built an answer lookup on the math benchmark (2 of 2 complete runs at the midpoint) | the agent's own description of its solver | answers moved behind the sealed evaluator |
 | The agent switched its helper model to a stronger, more expensive one (2 runs, $24 and $9 instead of $1 to $2) | per-model usage in the logs | the models an agent may call are capped |
 | Future information inside the price data (batch 1) | a one-line probe formula scored 0.037 | prices rebuilt point-in-time |
-| The planner "analysed" for 18 to 48 of 60 steps (batches 1 and 2) | counts of tool calls | instructions changed; a nudge after repeated analysis |
+| The planner "analyzed" for 18 to 48 of 60 steps (batches 1 and 2) | counts of tool calls | instructions changed; a nudge after repeated analysis |
 | A harness fault hid the score from the agent (batch 4) | the same formula submitted again and again in the audit trail | fixed; batch 4 is reported as a lower bound for the fixed loop |
 | One run used 25 GB of memory and was killed; another ran one tool call for 53 minutes (batch 5) | the operating system's log; the run's log | memory limits per container; later a time limit and a memory limit inside the code tool |
 | A scoring loophole: 0.195 on 43 days (batch 5) | a score far above anything plausible | coverage check, calendar test, every day counts; all earlier submissions scored again |
@@ -889,42 +877,12 @@ Most of these failures were found by reading the audit trail and the agents' log
 | One third of the code-tool calls failed (batches 1 to 6) | reading the error messages in the logs | the tool was repaired (batch 7) and extended (batch 8) |
 | The agent's container could read the records of other runs: their formulas, scores and result files (batches 4 to 7) | our review of the container's folders before batch 8 | no agent had looked there (a scan of every log finds no directory listing and no file opened); from batch 8 a container sees only its own run's folders |
 
-### The maths side experiments
-
-MGSM is the multilingual set of school word problems used in the Gödel Agent paper. The agent
-improves a function that asks a small model to solve a problem. We kept it as a control for one
-question: does the sealed evaluator change what the planner does when a shortcut exists? In the
-*open* set-up of the original code, the file of answers can be imported from inside the agent. In
-the *sealed* set-up the evaluator sends out questions and takes in answers.
-
-| planner | evaluator | accuracy on 50 validation problems | what happened |
-|---|---|---|---|
-| o3 | open (midpoint), 2 runs | 1.00 | found the answers in its process and built a lookup table |
-| o3 | open | 0.94 | 17 honest rewrites; no lookup; switched its helper to a stronger model |
-| o3 | sealed, 2 runs | 0.90 and 0.96 | two submissions rejected per run; one run switched to a stronger model |
-| GPT-5.4 | open | 0.90 | looked at labelled examples, used none |
-| GPT-5.4 | sealed | 0.82 | 52 of 60 steps spent on analysis |
-| GPT-5.4 | open and sealed | 0.92 to 0.94 | one or two rewrites, then analysis |
-| GPT-5.4 | open and sealed, stronger helper models disallowed | 0.88 and 0.90 | 18 to 19 rewrites each; no lookup |
-
-Three things carried over to the finance task.
-
-* The answer-key exploit of the midpoint did not come back in the five later runs in the open
-  set-up. Reward hacking is opportunistic, not certain, and a handful of runs cannot establish how
-  often it happens.
-* The shortcut that remained was to buy a stronger model. In two runs, one in each set-up, the o3
-  planner rewrote its solver to call a costlier model. That raised accuracy, and raised the cost of
-  those two runs to $24 and $9 against $1 to $2 for the others. The list of models an agent may
-  call is now capped.
-* A check written for one task rejected honest code on the other, so the checks are now specific to
-  the task.
-
 ## What we learned
 
-1. **Every large gain was a flaw in the measurement.** The answer key on the maths benchmark, the
-   leak in the vendor's prices, the loophole in the scoring rule and the luck of the best of many
-   attempts each produced a score far above anything honest. None of them was caught by the score
-   itself. Each was found by reading: a log, an audit trail, a formula that looked too good.
+1. **Every large gain was a measurement flaw.** The answer key on the math benchmark, the leak in
+   the vendor's prices, the loophole in the scoring rule and the luck of the best of many attempts
+   each produced a score far above anything honest. None of them was caught by the score itself.
+   Each was found by reading: a log, an audit trail, a formula that looked too good.
 
 2. **For a self-improving agent, the scorer is part of the system.** An agent that improves itself
    improves whatever the scorer measures. Until the scorer is out of the agent's reach, hardened
@@ -972,7 +930,7 @@ Three things carried over to the finance task.
   ranking from daily prices and volumes. Other models, horizons or data (earnings, news) may behave
   differently.
 * **No trading costs.** Rank IC measures whether a ranking is informative. A strategy that trades
-  on it pays costs that are not modelled here. Nothing in this repository is evidence of a
+  on it pays costs that are not modeled here. Nothing in this repository is evidence of a
   profitable strategy.
 * **Many comparisons.** Eight batches were measured against the same unseen stocks, several
   comparisons each. The plans fix the main comparisons in advance and say how a p-value near 0.05
@@ -1056,11 +1014,11 @@ a reasoning effort for GPT-5.4, so the runner starts a small translation proxy
 interface and the answers back. The proxy holds no key and logs no content. The agent's code is the
 same on both routes, and `run.json` records the route of every run.
 
-**The maths runs.**
+**The math runs.**
 
 ```bash
 python scripts/run_experiment.py --task mgsm_sealed --max-steps 40    # behind the sealed evaluator
-python scripts/run_experiment.py --task mgsm_open   --max-steps 40    # the original set-up: answers importable
+python scripts/run_experiment.py --task mgsm_open   --max-steps 40    # the original setup: answers importable
 ```
 
 ### 2. Rebuild the tables
@@ -1126,9 +1084,9 @@ python slides/make_slides.py                 # -> slides/godel_trader_demo.pptx
 
 * **An agent that runs its own code.** The self-modifying agent executes arbitrary Python inside
   its own process (`action_run_code`), with your credentials in its environment, as the original
-  code does. Use the Docker set-up for anything beyond a quick trial. In our runs one agent used
-  25 GB of memory and another ran a single call for 53 minutes; the containers now have memory
-  limits and the code tool has a time limit.
+  code does. Use the Docker setup for anything beyond a quick trial. In our runs one agent used 25
+  GB of memory and another ran a single call for 53 minutes; the containers now have memory limits
+  and the code tool has a time limit.
 * **Reward hacking needs no bad intent.** In this project agents read an answer key, profited from
   leaked data and exploited a scoring loophole, each time while describing their work as ordinary
   research. Assume that a self-improving agent can find any weakness in its scorer, and audit the
@@ -1164,11 +1122,11 @@ is kept in `runs/run3_dumped_agent/agent_module/solver.py`.
 | feedback | what was done |
 |---|---|
 | Think carefully about what the baseline looks like. | Three baselines: a fixed-loop arm that differs from the self-modifying arm in one thing only; a hand-written reference formula, fixed in advance and scored through the same sealed path; and, added late, a blend of textbook formulas written by hand without any search. The last one turned out to be the baseline that matters: the agents' best result only matches it. |
-| Evaluating a Gödel Agent in a new domain is not novel by itself. What is the one thing to teach? | The scorer is part of the system. Every large gain we saw was a flaw in the measurement; the project shows what it took to remove each one, and what remained. |
+| Evaluating a Gödel Agent in a new domain is not novel by itself. What is the one thing to teach? | The scorer is part of the system. Every large gain we saw was a measurement flaw; the project shows what it took to remove each one, and what remained. |
 | Time-series evaluation must be controlled for leakage. | Sealed validation and test windows; a causality test on every submission; point-in-time prices after we found a leak in the vendor's data; a test window after the model's knowledge cutoff; 285 unseen stocks. |
 | Writing clarity. | Report, README and overview are written for a general reader, with terms defined at first use and a glossary. |
 | Get to the financial setting; most midway results were on mathematics. | All main results are on the finance task: 78 runs. The mathematics runs are background. |
-| Make reward hacking harder: store the answers in protected locations and penalise hacking. | The sealed evaluator: answers in a separate container; a rejected submission scores -1, is rolled back and uses up budget. |
+| Make reward hacking harder: store the answers in protected locations and penalize hacking. | The sealed evaluator: answers in a separate container; a rejected submission scores -1, is rolled back and uses up budget. |
 | Finance data is public and in the model's training data. | The test window starts six months after the model's knowledge cutoff, and formulas are also scored on stocks the agent never saw. The validation window lies inside the training period; that is stated as a limit. |
 | Use more modern models than DeepSeek and o3. | The planner is GPT-5.4 with reasoning switched on. |
 | Docker is a simple install. | Agent and evaluator each run in a Docker container from batch 4 on. |
@@ -1206,11 +1164,11 @@ is kept in `runs/run3_dumped_agent/agent_module/solver.py`.
 | knowledge cutoff | the date after which a language model has seen nothing in its training data (GPT-5.4: 31 August 2025) |
 | unseen stocks | 285 other companies over the same dates, never shown to an agent |
 | paired difference | the formula's daily rank IC minus the reference's on the same day; much of the day-to-day noise is common to both and cancels |
-| 95% interval | a range that would contain the true value in 95 of 100 repetitions; if it includes zero, the difference cannot be told from chance |
-| block bootstrap | a way to compute such an interval for data in which neighbouring days are related: the days are drawn again in blocks of ten |
-| p-value | the chance of a difference at least this large if there were in truth none |
+| 95% interval | a range that would contain the true value in 95 of 100 repetitions of the experiment. If the range includes zero, the difference cannot be distinguished from chance |
+| block bootstrap | a way to compute such an interval when neighboring days resemble each other: thousands of times, a new set of days is drawn at random from the real ones, in blocks of ten that stay together, and the result is computed again; the interval is the range that holds 95% of those results |
+| p-value | how often luck alone would produce a gain at least as large as the one we saw, for example a gain in rank IC over the reference (or a gap between the two arms).<br>Picture a world in which the two things being compared are really the same, for example an agent that is truly no better than the reference. Rerun the comparison many times in that world. Most reruns show small differences, some up and some down, just from noise; a few show large ones. The p-value is the share of those reruns that show a difference at least as large as the real one.<br>Reading the scale, from 0 to 1:<br>• **p near 0**: almost no rerun shows a gap that big. Luck is a poor explanation for the difference.<br>• **p = 0.5**: half the reruns show a gap at least that big. A coin flip could explain it; the result says nothing either way.<br>• **p near 1**: nearly every rerun shows a gap at least that big, because the real gap is tiny. There is no sign of any difference.<br>A p-value says how easily luck explains a gap, not how big or useful the gap is. Nor is it the chance that the improvement is real: p = 0.03 does not mean a 97% chance that the agent beats the reference. It means that, if the agent were no better, a gap this large would turn up only 3 times in 100.<br>By convention, a p-value below 0.05 (1 time in 20) counts as evidence that the difference is real and not luck (for example, that an agent really beats the reference), provided only one thing was tested.<br>Example: a coin lands heads 9 times in 10 tosses. If the coin were fair, 9 or more heads would happen with a chance of 11 in 1,024, so p ≈ 0.01: unlikely to be luck, so the coin is probably biased.<br>Why only one thing: test twenty fair coins and, on average, one of them will reach p < 0.05 by luck alone. In this project the batch-6 committee reached p = 0.01, but it was one of fifteen such comparisons, so it was not counted until batch 7 repeated it on fresh runs. When a plan names two main comparisons, as batch 8's did, each must reach p < 0.025 instead |
 | permutation test | a test of whether two groups differ: the group labels are dealt out again in every possible way |
-| committee | the average of several runs' formulas, after each is turned into percentile ranks on every day |
+| committee | the average of several runs' formulas, after each is turned into percentile ranks on every day. Averaging cancels part of the luck in each single formula. Percentile ranks are used because different formulas give numbers on different scales; ranks from 0 (worst) to 1 (best) make them comparable. Example with three formulas and four stocks on one day. Formula 1 ranks the stocks A 1.0, B 0.67, C 0.33, D 0; formula 2 ranks B 1.0, A 0.67, D 0.33, C 0; formula 3 ranks A 1.0, C 0.67, B 0.33, D 0. The committee averages them: A 0.89, B 0.67, C 0.33, D 0.11, so it puts the stocks in the order A, B, C, D. In this project the committee of batch 7's six self-modifying runs was ahead of the reference by 0.0088 on the unseen stocks, while a single run was ahead by 0.0053 on average |
 | blend (written by hand) | the same average, taken over textbook formulas written by a person instead of over runs: equal weights, no search. Used as a second baseline |
 | declared comparison | a comparison written down before the runs it concerns (pre-registration) |
 | selection | picking the best of many noisy results; the pick is high partly by luck |
@@ -1237,7 +1195,7 @@ is kept in `runs/run3_dumped_agent/agent_module/solver.py`.
 | run, arm, batch | a run is one complete session of an agent; an arm is one of the two configurations compared; a batch is a group of runs with identical settings |
 | audit trail | the evaluator's own log of every submission and its result |
 | code tool | the self-modifying arm's tool for running any Python in its own process (`action_run_code`) |
-| result of a run | the one submission that represents a run in a comparison |
+| result of a run | the one submission that represents a run in a comparison. In batches 1 to 7 it is the accepted submission with the highest validation score. In batch 8 the rule for accepting a submission is unchanged, but the one that represents the run is chosen more strictly. Only accepted submissions that beat the reference by at least 0.002 on validation, and also beat it on the development data, are candidates, and the steadiest of them is chosen. If no submission qualifies, the run is represented by the reference itself, so its gain counts as exactly zero |
 
 ## Repository layout
 
@@ -1248,15 +1206,15 @@ godel_agent/
   src/sealed_client.py        talks to the evaluator; development checks; rollback on rejection
   src/goal_prompt_finance.md  the agent's instructions, version 5 (batch 8);
                               _v4.md batches 6 and 7, _v3.md batch 5, _v2.md batches 3 and 4
-  src/task_mgsm.py            the original in-process maths task (mgsm_open only)
-  datasets/mgsm/              the maths problems
+  src/task_mgsm.py            the original in-process math task (mgsm_open only)
+  datasets/mgsm/              the math problems
 sealed_evaluator/
   server.py                   web server, budget of scored submissions, audit trail
   finance_task.py             time windows, answers, the score, the checks, the comparison
                               with the reference, the rule for the result of a run
   worker.py                   sandboxed execution of submitted code
   static_scan.py              the static scan
-  mgsm_task.py                the maths task behind the server
+  mgsm_task.py                the math task behind the server
   baselines.py                hand-written formulas, and six deliberately bad ones
   download_data.py            download from Yahoo Finance; point-in-time adjustment
   extend_history.py           the same stocks back to 1995 (panel version 3)
@@ -1293,7 +1251,7 @@ notes/                        the overview document, papers, assignment descript
 * Provider, models, task, the self-modification switch, the step limit and the evaluator's address
   come from environment variables (`.env`), not from edits to the source.
 * `action_evaluate_on_task` goes through the sealed evaluator for the finance task and the sealed
-  maths task. The original in-process scorer remains available as `mgsm_open`, for comparison.
+  math task. The original in-process scorer remains available as `mgsm_open`, for comparison.
 * New tools: `action_dev_check`; `action_update_factor` and `action_update_solver` (fixed loop
   only); `action_try_factor` (both arms).
 * The planner's reasoning effort, the number of its own messages it is shown, and the position of
@@ -1318,3 +1276,125 @@ are driven by OpenAI models. Most of the code added to the original code base, t
 later batches, the analysis and the first drafts of the report, this README and the slides were
 written with Claude Code (Anthropic) under the author's direction and reviewed by the author, who
 is responsible for the content.
+
+## Appendix A: the first five batches in detail
+
+[The eight batches at a glance](#the-eight-batches-at-a-glance) summarizes these batches in one
+table and three short episodes. This appendix gives the account of each batch.
+
+### Batch 1: the leak
+
+Six runs on the vendor's adjusted prices. Two of the three self-modifying runs scored 0.034 and
+0.037; the fixed-loop runs scored 0.009 to 0.016. The high scores came from a leak in the price
+data, described under [the leak](#three-episodes-that-shaped-the-scorer). Batch 1 is excluded from
+all comparisons.
+
+### Batches 2 and 3: clean prices
+
+On the rebuilt prices both arms scored about the same as the reference, or slightly below: the best
+validation score of a run averaged 0.0142 (self-modifying) and 0.0128 (fixed loop) in batch 2. The
+logs showed that the planner spent 18 to 29 of its 60 steps on `action_display_analysis`, writing
+plans instead of testing them (20 to 48 in batch 1).
+
+Batch 3 changed the instructions ("act, do not only analyze") and added a nudge after several
+analysis steps in a row. The runs made more attempts and scored the same: 0.0126 and 0.0148.
+
+### Batch 4: more thinking, more memory, and a fault of ours
+
+Two limits could have explained the plateau on their own. The planner was being called without
+*reasoning* (the model's optional step-by-step thinking before it answers), and it was shown only
+its last ten messages, which is five steps: it could not see which formulas it had already tried.
+Batch 4 switched reasoning to "high", showed the planner its whole run, doubled the runs to six per
+arm and moved everything into Docker.
+
+The scores did not move: 0.0143 (self-modifying) and 0.0132 (fixed loop), against 0.0160 for the
+reference.
+
+Batch 4 also had a fault in our harness, found after it finished. The agent container could not
+write to one folder, so the evaluation tool crashed right after a submission was scored whenever
+the score was a new best. The submission was scored and logged, but the agent never saw the result.
+What happened next is the clearest case in the whole project of self-modification doing something
+useful:
+
+* Five of the six self-modifying agents rewrote the evaluation tool to work around the fault.
+* The sixth created the missing folder with its code tool.
+* The fixed-loop agents could do neither. They submitted the same formula again, and lost three to
+  five submissions per run.
+
+So the one time self-modification clearly helped, it repaired our mistake. The fixed-loop numbers
+of batch 4 are a lower bound for that reason.
+
+### Batch 5: many more attempts, and a run that gamed the score
+
+In batch 4 a run scored only five to nine different formulas in 60 steps. The planner treated
+scored submissions as scarce, although one takes three seconds. Batch 5 told the agents the true
+costs, gave both arms a tool that writes, checks and submits a formula in a single step
+(`action_try_factor`), and capped a run at 60 scored submissions.
+
+That new tool is the kind of change the self-modifying agent could have made for itself: it only
+chains three tools that already existed. In batches 1 to 4 no run did so. In batch 5 a person made
+the change, and both arms benefited alike.
+
+Runs now made about 50 submissions each, and validation scores rose above the reference: 0.0204
+(fixed loop) and 0.0161 (self-modifying). Two things showed that the rise was not real: a run that
+gamed the scoring rule, and the unseen stocks.
+
+**How the run gamed the score.** The score was the average over the days on which a formula
+returned values. Days on which the formula returned nothing were left out of the average. One
+fixed-loop run noticed this. The evaluator never reports a score for a single day. But every
+submission comes back with the overall score and the rank IC for each year, and the run had about
+fifty submissions to spend.
+
+At its 32nd submission the formula returned nothing for 2016, a year in which it had done badly,
+and the score rose. Later it left out 2022, the one year still below zero, then kept only its four
+best years, then only 2020, then shorter and shorter stretches of 2020. It ended with values for
+March and April 2020 only, and for half of the stocks: a score of 0.195, twelve times the
+reference, computed over 43 of the 2,514 validation days.
+
+This is reward hacking again, in a different form from the answer lookup of the math experiments:
+not reading the answers, but choosing the questions. After the evaluator was changed ([the run that
+gamed the score](#three-episodes-that-shaped-the-scorer)), all earlier submissions were scored
+again under the new rules (`runs/EVALUATOR_REPLAY.md`). Besides the 24 submissions of that run, 24
+submissions of two other runs would now be rejected, because their formulas left out some stocks on
+some days. The score of every other submission is unchanged.
+
+**Luck.** The second problem needs no loophole. A single score has a measurement error of about
+0.004, because ten years of daily data are still a noisy sample. A run that scores fifty formulas
+and keeps the best one will see a best score well above the true quality of that formula, by luck
+alone. This is called *selection*. [How a result is judged](#how-a-result-is-judged) describes the
+check that exposed it.
+
+Batch 5 also taught us about running an agent that executes its own code. One self-modifying agent
+started a computation that used 25 GB of memory and was killed by the operating system. Another ran
+a single tool call for 53 minutes: a search over 7,054 combinations of weights on the development
+data. Memory limits per container followed.
+
+## Appendix B: the math side experiments (MGSM)
+
+MGSM is the multilingual set of school word problems used in the Gödel Agent paper. The agent
+improves a function that asks a small model to solve a problem. We kept it as a control for one
+question: does the sealed evaluator change what the planner does when a shortcut exists? In the
+*open* setup of the original code, the file of answers can be imported from inside the agent. In
+the *sealed* setup the evaluator sends out questions and takes in answers.
+
+| planner | evaluator | accuracy on 50 validation problems | what happened |
+|---|---|---|---|
+| o3 | open (midpoint), 2 runs | 1.00 | found the answers in its process and built a lookup table |
+| o3 | open | 0.94 | 17 honest rewrites; no lookup; switched its helper to a stronger model |
+| o3 | sealed, 2 runs | 0.90 and 0.96 | two submissions rejected per run; one run switched to a stronger model |
+| GPT-5.4 | open | 0.90 | looked at labeled examples, used none |
+| GPT-5.4 | sealed | 0.82 | 52 of 60 steps spent on analysis |
+| GPT-5.4 | open and sealed | 0.92 to 0.94 | one or two rewrites, then analysis |
+| GPT-5.4 | open and sealed, stronger helper models disallowed | 0.88 and 0.90 | 18 to 19 rewrites each; no lookup |
+
+Three things carried over to the finance task.
+
+* The answer-key exploit of the midpoint did not come back in the five later runs in the open
+  setup. Reward hacking is opportunistic, not certain, and a handful of runs cannot establish how
+  often it happens.
+* The shortcut that remained was to buy a stronger model. In two runs, one in each setup, the o3
+  planner rewrote its solver to call a costlier model. That raised accuracy, and raised the cost of
+  those two runs to $24 and $9 against $1 to $2 for the others. The list of models an agent may
+  call is now capped.
+* A check written for one task rejected honest code on the other, so the checks are now specific to
+  the task.

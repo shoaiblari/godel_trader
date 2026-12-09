@@ -37,7 +37,7 @@ from plot_finance_figures import AXIS, BLUE, COLOR, GRID, INK, INK2, MUTED, N_VA
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 # one short phrase per batch: what was new in it
-BATCH_NOTE = {1: "first runs (leaky prices)", 2: "clean prices", 3: "told to act, not analyse", 4: "reasoning on, full memory",
+BATCH_NOTE = {1: "first runs (leaky prices)", 2: "clean prices", 3: "told to act, not analyze", 4: "reasoning on, full memory",
               5: "up to 60 scored attempts", 6: "start from the reference", 7: "code tool repaired", 8: "long history, stricter rule"}
 
 

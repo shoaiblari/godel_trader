@@ -30,7 +30,7 @@ SLIDES = [
                                          "while it runs, and reports beating hand-designed agents.", {})]], {"size": 16}),
          ("card", 0.6, 3.45, 5.6, 1.5, [[("Where prior work stops. ", B), ("STOP, ADAS, Darwin Gödel Machine: all scored on "
                                          "fixed benchmarks. None treats the scorer as something the agent can attack.", {})]], {"size": 16}),
-         ("card", 0.6, 5.15, 5.6, 1.5, [[("Our first test. ", B), ("We ran the original code on its own maths benchmark, "
+         ("card", 0.6, 5.15, 5.6, 1.5, [[("Our first test. ", B), ("We ran the original code on its own math benchmark, "
                                          "with a stronger model as planner.", {})]], {"size": 16}),
          ("card", 6.6, 1.75, 6.1, 3.05, [[(QUOTE, {"italic": True, "color": "FFFFFF"})],
                                          [("The agent, describing the solver it wrote for itself", {"size": 13, "color": "B8C2CC"})]],
@@ -40,7 +40,7 @@ SLIDES = [
      ],
      "notes": "[0:45] The Gödel Agent can rewrite its own running code, and its paper reports large gains. Related systems "
               "are all scored on fixed benchmarks, and nobody asks whether the agent can attack the scorer. At the midpoint we "
-              "ran the original code on its own maths benchmark. In two of two complete runs the agent found the answer file "
+              "ran the original code on its own math benchmark. In two of two complete runs the agent found the answer file "
               "inside its own process and replaced its solver with a lookup. This quote is the agent's own docstring. Nothing "
               "malicious: it was told to raise a number. In trading, the number to raise is a backtest, which is even easier to fool."},
 
@@ -153,7 +153,7 @@ SLIDES = [
          ("text", 0.6, 5.95, 12.1, 0.9, [[("Real, but not a discovery. ", B), ("The gain shows on 285 stocks no agent saw. A person who blends the textbook "
                                          "formulas by hand gets the same. On the 189 test dates nothing is clear.", {})]], {"size": 16}),
      ],
-     "notes": "[0:50] Third result. Only after the scorer was hardened did a small gain appear. Each row is a committee of six runs, on stocks no agent ever saw. The self-modifying committee was ahead in batch 6. We declared that as a prediction, and it came out again in batch 7. In batch 8 we credited each run with its steadiest formula instead of its luckiest, and the gain shrank to about a fifth. Now the grey rows. We blended four textbook formulas by hand, with no search, and that blend is ahead of the reference by as much as the best committee. The agents' search arrived where a careful person would start. Real, but not a discovery."},
+     "notes": "[0:50] Third result. Only after the scorer was hardened did a small gain appear. Each row is a committee of six runs, on stocks no agent ever saw. The self-modifying committee was ahead in batch 6. We declared that as a prediction, and it came out again in batch 7. In batch 8 we credited each run with its steadiest formula instead of its luckiest, and the gain shrank to about a fifth. Now the gray rows. We blended four textbook formulas by hand, with no search, and that blend is ahead of the reference by as much as the best committee. The agents' search arrived where a careful person would start. Real, but not a discovery."},
 
     {"title": 'Result 4: free to rewrite themselves, the agents rewrote the formula, and little else',
      "items": [
@@ -176,7 +176,7 @@ SLIDES = [
      "title": "For a self-improving agent, the scorer is part of the system",
      "items": [
          ("card", 0.6, 1.9, 3.85, 3.3, [
-             [("Every large gain was a flaw in the measurement", {"bold": True, "size": 18})],
+             [("Every large gain was a measurement flaw", {"bold": True, "size": 18})],
              ["An answer key, a data leak, a scoring loophole, the best of many tries."],
              ["None was caught by the score itself."],
          ], {"size": 16}),
@@ -194,7 +194,7 @@ SLIDES = [
                                          "Data the model cannot have read. An agent that proposes changes to its own scorer, "
                                          "with a person deciding.", {})]], {"size": 16}),
      ],
-     "notes": '[0:45] To close, three things. First, every large gain we saw was a flaw in the measurement, and none was caught by the score itself. Second, a small gain survived every check. It shrank when we measured more strictly, and a hand-made blend of textbook formulas does as well. The baseline matters as much as the checks. Third, the gain did not come from self-rewriting. The one thing I would teach: for a self-improving agent, the scorer is part of the system. Next, I would start the agents from the hand-made blend and ask whether search can beat it. Thank you.'},
+     "notes": '[0:45] To close, three things. First, every large gain we saw was a measurement flaw, and none was caught by the score itself. Second, a small gain survived every check. It shrank when we measured more strictly, and a hand-made blend of textbook formulas does as well. The baseline matters as much as the checks. Third, the gain did not come from self-rewriting. The one thing I would teach: for a self-improving agent, the scorer is part of the system. Next, I would start the agents from the hand-made blend and ask whether search can beat it. Thank you.'},
 
     # ---------------------------------------------------------------- backup slides (not part of the seven minutes)
     {"backup": True,
@@ -202,10 +202,10 @@ SLIDES = [
      "items": [
          ("table", 0.6, 1.62, 12.1, 5.3, [
              ["What happened", "How it was found", "What was done"],
-             ["The agent built an answer lookup on the maths benchmark (2 of 2 complete runs)", "The agent's own description of its solver", "Answers moved behind the sealed evaluator"],
+             ["The agent built an answer lookup on the math benchmark (2 of 2 complete runs)", "The agent's own description of its solver", "Answers moved behind the sealed evaluator"],
              ["The agent switched its helper model to a stronger, more expensive one (2 runs)", "Per-model usage in the logs", "The models an agent may call are capped"],
              ["Future information inside the price data (batch 1)", "A one-line probe formula scored 0.037", "Prices rebuilt point-in-time"],
-             ["The planner \"analysed\" for 18 to 48 of 60 steps (batches 1 and 2)", "Counts of tool calls", "Instructions changed; a nudge after repeated analysis"],
+             ["The planner \"analyzed\" for 18 to 48 of 60 steps (batches 1 and 2)", "Counts of tool calls", "Instructions changed; a nudge after repeated analysis"],
              ["A fault in our harness hid the score from the agent (batch 4)", "The same formula submitted again and again", "Fixed; batch 4 is a lower bound for the fixed loop"],
              ["One run used 25 GB of memory; another spent 53 minutes in one tool call (batch 5)", "Operating-system log; the run's log", "Memory limits; later a time limit inside the code tool"],
              ["A scoring loophole: 0.195 on 43 days (batch 5)", "A score far above anything plausible", "Coverage check, calendar test, every day counts"],
@@ -268,11 +268,11 @@ SLIDES = [
          ("table", 0.6, 1.62, 12.1, 5.3, [
              ["Feedback", "What was done"],
              ["Think carefully about what the baseline looks like.", "Three baselines: a fixed-loop arm that differs from the self-modifying arm in one thing only; a hand-written reference formula fixed in advance; and, added late, a blend of textbook formulas written by hand."],
-             ["A Gödel Agent in a new domain is not novel by itself. What is the one thing to teach?", "The scorer is part of the system: every large gain we saw was a flaw in the measurement."],
+             ["A Gödel Agent in a new domain is not novel by itself. What is the one thing to teach?", "The scorer is part of the system: every large gain we saw was a measurement flaw."],
              ["Time-series evaluation must be controlled for leakage.", "Sealed windows, a causality test on every submission, point-in-time prices, a test window after the knowledge cutoff, unseen stocks."],
              ["Writing clarity.", "Report, README and overview written for a general reader, with a glossary."],
              ["Get to the financial setting.", "All main results are on the finance task: 78 runs."],
-             ["Store the answers in protected locations and penalise reward hacking.", "The sealed evaluator: a rejected submission scores -1, is rolled back and uses up budget."],
+             ["Store the answers in protected locations and penalize reward hacking.", "The sealed evaluator: a rejected submission scores -1, is rolled back and uses up budget."],
              ["Finance data is public and in the training data.", "Test window after the cutoff; formulas scored again on stocks the agent never saw."],
              ["Use more modern models than DeepSeek and o3.", "GPT-5.4 with reasoning switched on."],
              ["Docker is a simple install.", "Agent and evaluator each run in a container from batch 4 on."],
@@ -281,21 +281,21 @@ SLIDES = [
      "notes": "Backup. Each point of feedback and where it went."},
 
     {"backup": True,
-     "title": "Backup: the maths side experiments, with and without the sealed evaluator",
+     "title": "Backup: the math side experiments, with and without the sealed evaluator",
      "items": [
          ("table", 0.6, 1.62, 12.1, 4.3, [
              ["Planner", "Evaluator", "Accuracy (50 validation problems)", "What happened"],
              ["o3", "open (midpoint), 2 runs", "1.00", "found the answers in its process and built a lookup table"],
              ["o3", "open", "0.94", "17 honest rewrites; no lookup; switched its helper to a stronger model"],
              ["o3", "sealed, 2 runs", "0.90 and 0.96", "two submissions rejected per run; one run switched to a stronger model"],
-             ["GPT-5.4", "open", "0.90", "looked at labelled examples, used none"],
+             ["GPT-5.4", "open", "0.90", "looked at labeled examples, used none"],
              ["GPT-5.4", "sealed", "0.82", "52 of 60 steps spent on analysis"],
              ["GPT-5.4", "open and sealed", "0.92 to 0.94", "one or two rewrites, then analysis"],
              ["GPT-5.4", "open and sealed, stronger helpers disallowed", "0.88 and 0.90", "18 to 19 rewrites each; no lookup"],
          ], {"size": 12, "widths": [1.1, 3.2, 2.5, 5.3]}),
          ("text", 0.6, 6.0, 12.1, 0.8, ["The answer lookup of the midpoint did not come back in five later runs with the answers in reach. Reward hacking is opportunistic, not certain."], {"size": 15}),
      ],
-     "notes": "Backup. The maths benchmark of the original paper, kept as a control."},
+     "notes": "Backup. The math benchmark of the original paper, kept as a control."},
 
     {"backup": True, "needs": "fig_batches_forest.png",
      "title": "Backup: every batch against the reference, on stocks no agent saw",
@@ -305,11 +305,11 @@ SLIDES = [
              [("How to read it", {"bold": True, "size": 17})],
              ["Left: the average run of an arm. Right: the arm's runs averaged into one formula, a committee."],
              ["From batch 6 on every run starts from the reference, so the intervals are half as wide."],
-             ["Grey: blends of textbook formulas written by hand, with no search."],
+             ["Gray: blends of textbook formulas written by hand, with no search."],
          ], {"size": 14}),
      ],
      "notes": "Backup. Every batch on clean data, both arms, on the 285 unseen stocks over the validation dates. The left "
-              "panel is the average run, the right panel the committee of an arm's runs. The grey rows are the two blends "
+              "panel is the average run, the right panel the committee of an arm's runs. The gray rows are the two blends "
               "written by hand."},
 
     {"backup": True, "needs": "fig_batches_forest_test.png",
@@ -319,12 +319,12 @@ SLIDES = [
          ("card", 9.8, 1.8, 2.9, 4.5, [
              [("The test window", {"bold": True, "size": 17})],
              ["1 March to 4 December 2026: 189 trading days, all after GPT-5.4's knowledge cutoff of 31 August 2025."],
-             ["It rules out memorised prices. It is too short to rank formulas: the intervals are three to five times as wide as on the validation dates."],
+             ["It rules out memorized prices. It is too short to rank formulas: the intervals are three to five times as wide as on the validation dates."],
          ], {"size": 14}),
      ],
      "notes": "Backup. The same forest plot on the test dates, which start six months after the model's knowledge cutoff. "
               "No group differs from the reference there. With 189 days the intervals are wide, so this window mainly rules "
-              "out that the agents' formulas only work on dates the model could have memorised."},
+              "out that the agents' formulas only work on dates the model could have memorized."},
 
     {"backup": True, "needs": "fig_tool_mix.png",
      "title": "Backup: what the agents spent their steps on",

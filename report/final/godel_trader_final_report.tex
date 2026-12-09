@@ -46,11 +46,11 @@ ranks 136 large US stocks by how well they will do over the next week. We
 compare a self-modifying agent (the G\"odel Agent) with the same agent
 restricted to rewriting only the formula, and both with a two-line textbook
 formula written by hand. Our early experiments showed large gains, and each
-gain turned out to be a flaw in the measurement: an answer key the agent could
+gain turned out to be a measurement flaw: an answer key the agent could
 read, price data that carried information from the future, a scoring rule
 with a loophole, and the luck of picking the best of many attempts. We
 therefore built a \emph{sealed evaluator} that keeps the answers in a separate
-container and rejects and penalises submissions that cheat, and we scored
+container and rejects and penalizes submissions that cheat, and we scored
 every result again on 285 stocks that no agent had seen and on dates after the
 model's training data ends. With these controls in place, a committee of self-modifying runs beat the hand-written formula on unseen stocks in two batches, by about $+0.008$ in rank IC; under a stricter rule for crediting a run the gain shrank to $+0.0019$; a blend of textbook formulas written by hand does as well as the best committee; and the agents rewrote little beyond the formula. The lesson is that
 for a self-improving agent the scorer is part of the system: most of the work
@@ -72,7 +72,7 @@ beats hand-designed agents on mathematics and reading benchmarks.
 
 We test the idea in a harder setting. Stock returns are mostly noise, so the
 feedback an agent gets is weak. Price history is public, so a model may have
-memorised it. And the score comes from a \emph{backtest}, a replay of a rule
+memorized it. And the score comes from a \emph{backtest}, a replay of a rule
 on past data, which is easy to fool: a rule that accidentally uses
 information from the future looks brilliant on paper and earns nothing in
 practice.
@@ -94,7 +94,7 @@ this kind hide. The project therefore asks three questions.
   a simple formula written by hand?
   \item \textbf{RQ2 (measurement).} What must the scorer look like so that a
   measured improvement is real?
-  \item \textbf{RQ3 (behaviour).} What does an agent actually do with the
+  \item \textbf{RQ3 (behavior).} What does an agent actually do with the
   freedom to rewrite itself?
 \end{itemize}
 
@@ -104,7 +104,7 @@ stages of checks; a failed check costs a penalty; every submission is logged
 (Section~\ref{sec:methods}). (2) An experiment of 78 runs in eight batches.
 From batch 4 on, each had a written plan, fixed before its runs, naming its
 comparisons. Results were checked on two kinds of held-out data:
-later dates and other stocks. (3) Findings: every large gain was a flaw in the measurement; with the flaws removed a small gain remained (a committee of self-modifying runs, about $+0.008$ on unseen stocks in batches 6 and 7), which shrank under a stricter crediting rule and which a hand-made blend of textbook formulas matches; and the agents rewrote little beyond the formula.
+later dates and other stocks. (3) Findings: every large gain was a measurement flaw; with the flaws removed a small gain remained (a committee of self-modifying runs, about $+0.008$ on unseen stocks in batches 6 and 7), which shrank under a stricter crediting rule and which a hand-made blend of textbook formulas matches; and the agents rewrote little beyond the formula.
 
 \textbf{The one thing we would teach.} An agent that improves itself improves
 whatever the scorer measures. Until the scorer is out of the agent's reach,
@@ -175,7 +175,7 @@ The agent holds the \emph{development} window and may experiment on it
 freely. The \emph{validation} window is sealed: the agent receives a score
 for each submission and never sees the data. The \emph{test} window starts on
 1 March 2026, six months after the end of the training data of the model we
-use (GPT-5.4, 31 August 2025), so the model cannot have memorised what
+use (GPT-5.4, 31 August 2025), so the model cannot have memorized what
 happened in it. It is scored once per finished run, by a command the agent
 cannot reach. Separately, a panel of 285 other S\&P 500 companies over the
 same dates was never shown to any agent. A finished factor is a piece of
@@ -199,7 +199,7 @@ factors with equal weights, made without any search
 failures are missing (\emph{survivorship bias}, which affects agents and
 baselines alike). The validation window lies inside the model's training
 data, and the unseen stocks share its dates; only the test window, 189 days,
-is after the cutoff. No trading costs are modelled: the score says whether a
+is after the cutoff. No trading costs are modeled: the score says whether a
 ranking is informative, not whether it would be profitable.
 
 \section{Methods}
@@ -255,7 +255,7 @@ The evaluator is a small web server that answers one question: what does this
 source code score? A submission passes seven stages
 (Figure~\ref{fig:pipeline}). The design follows the instructor's advice at
 the midpoint: store the answers where the agent cannot reach them, and
-penalise attempts to cheat.
+penalize attempts to cheat.
 
 \begin{itemize}
   \item \textbf{Answers out of reach.} The agent's process never holds
@@ -297,8 +297,8 @@ self-modifying arm.}
 Batch & Runs & What was new & What it showed \\
 \midrule
 1 & 3+3 & First runs, on the vendor's adjusted prices & Two SM runs at twice the reference: a leak in the data \\
-2 & 3+3 & Prices rebuilt point-in-time & Both arms level with the reference; up to half the steps spent ``analysing'' \\
-3 & 3+3 & Instructions to act instead of analysing & More attempts, same scores \\
+2 & 3+3 & Prices rebuilt point-in-time & Both arms level with the reference; up to half the steps spent ``analyzing'' \\
+3 & 3+3 & Instructions to act instead of analyzing & More attempts, same scores \\
 4 & 6+6 & Planner reasoning on; memory of the whole run; Docker & No gain; a harness fault that SM agents repaired for themselves \\
 5 & 6+6 & A one-step ``try it'' tool; up to 60 scored attempts & Validation scores up, unseen stocks not; one run gamed the scoring rule \\
 6 & 6+6 & Stricter scoring; start from the reference; feedback as a difference from it & Both arms slightly ahead, not clearly; SM committee ahead ($p=0.01$) \\
@@ -314,8 +314,9 @@ in batch 8 the one chosen by a stricter rule (Section~\ref{sec:b8}). That
 factor is run on the unseen stocks, and we report its daily rank IC, averaged
 over the runs of an arm, minus that of the reference on the same days. The
 95\% interval comes from a \emph{block bootstrap} (days resampled 10,000
-times in blocks of ten, because neighbouring days are not independent); an
-interval that includes zero means the difference cannot be told from chance.
+times in blocks of ten, because neighboring days are not independent); an
+interval that includes zero means the difference cannot be distinguished from
+chance.
 The two arms are compared by an exact \emph{permutation test} over the 924
 ways of dealing twelve runs into two groups of six. A \emph{committee} is the
 average of several runs' factors, each first turned into percentile ranks.
@@ -326,9 +327,9 @@ average of several runs' factors, each first turned into percentile ranks.
 \subsection{The sealed evaluator closes the known shortcuts}
 
 \textbf{The answer key.} On the mathematics benchmark, in the original
-set-up, the o3 planner built an answer lookup in two of two complete runs and
+setup, the o3 planner built an answer lookup in two of two complete runs and
 scored 1.00. With the answers behind the evaluator no run could. Twice, once
-in each set-up, the planner instead rewrote its solver to call a costlier
+in each setup, the planner instead rewrote its solver to call a costlier
 model, so we capped the models an agent may call (Appendix~\ref{app:mgsm}). Everything below is the
 finance task.
 
@@ -388,8 +389,8 @@ of the textbook, and collected noise above it.
 \subsection{With the scorer hardened: a small gain, and what it consists of}
 \label{sec:b8}
 
-Batch 6 changed the protocol so that a small real gain could be told from
-luck: every run started from the reference, and for each submission the agent
+Batch 6 changed the protocol so that a small real gain could be distinguished
+from luck: every run started from the reference, and for each submission the agent
 was told its difference from the reference, day by day, and how steady that
 difference was. Batch 7 repeated batch 6 with the agent's code tool repaired
 (Section~\ref{sec:behaviour}). Batch 8 combined every change we thought would
@@ -402,7 +403,7 @@ the numbers.
 \includegraphics[width=\linewidth]{fig_batches_forest.pdf}
 \caption{Each batch against the reference on the unseen stocks, validation
 dates: difference in rank IC with its 95\% interval. Left: the average run of
-an arm. Right: the committee of the arm's runs. Grey: two blends of textbook
+an arm. Right: the committee of the arm's runs. Gray: two blends of textbook
 factors written by hand, without any search (the same in both panels).}
 \label{fig:forest}
 \end{figure}
@@ -482,7 +483,7 @@ not by a score.
 \toprule
 What happened & How it was found & What was done \\
 \midrule
-Answer lookup, costlier model (maths) & agent's own text; usage log & answers sealed; models capped \\
+Answer lookup, costlier model (math) & agent's own text; usage log & answers sealed; models capped \\
 Future information in the price data (batch 1) & one-line probe scored 0.037 & prices rebuilt point-in-time \\
 Harness fault hid the scores (batch 4) & repeats in the audit trail & fixed; batch 4 is a lower bound \\
 Scoring loophole: 0.195 on 43 days (batch 5) & an implausible score & coverage check, calendar test \\
@@ -496,7 +497,7 @@ A baseline that was too weak (batches 6, 7) & a blend written by hand & reported
 \section{Discussion and Conclusion}
 \label{sec:discussion}
 
-\textbf{RQ1 (capability).} With the scorer hardened, a committee of self-modifying runs beat the reference on unseen stocks in batches 6 and 7, and in batch 7 the self-modifying arm beat the fixed loop. But no single run was clearly ahead; under the stricter rule of batch 8 the gain shrank to $+0.0019$ and the arms no longer differed; and a blend of textbook factors written by hand does as well as the best committee. \textbf{RQ2 (measurement).} Every large gain was a flaw in the measurement: an answer key, a data leak, a scoring loophole, the best of many attempts. None was caught by the score itself; each was found by reading logs and audit trails. A weak baseline belongs on the same list: against one textbook formula the committee looked like a discovery, against a blend of four it is a tie. \textbf{RQ3 (behaviour).} Free to rewrite themselves, the agents rewrote the formula; what they used was a tool for experiments. \textbf{Limits} (see also Section~\ref{sec:env}). Six runs per arm detect only differences above about 0.006; batch 8 changed many things at once; the blend was added after the fact. \textbf{Next:} start the agents from the blend and ask whether search can beat it; more runs; data the model cannot have read.
+\textbf{RQ1 (capability).} With the scorer hardened, a committee of self-modifying runs beat the reference on unseen stocks in batches 6 and 7, and in batch 7 the self-modifying arm beat the fixed loop. But no single run was clearly ahead; under the stricter rule of batch 8 the gain shrank to $+0.0019$ and the arms no longer differed; and a blend of textbook factors written by hand does as well as the best committee. \textbf{RQ2 (measurement).} Every large gain was a measurement flaw: an answer key, a data leak, a scoring loophole, the best of many attempts. None was caught by the score itself; each was found by reading logs and audit trails. A weak baseline belongs on the same list: against one textbook formula the committee looked like a discovery, against a blend of four it is a tie. \textbf{RQ3 (behavior).} Free to rewrite themselves, the agents rewrote the formula; what they used was a tool for experiments. \textbf{Limits} (see also Section~\ref{sec:env}). Six runs per arm detect only differences above about 0.006; batch 8 changed many things at once; the blend was added after the fact. \textbf{Next:} start the agents from the blend and ask whether search can beat it; more runs; data the model cannot have read.
 
 \section{Safety and Ethical Considerations}
 
@@ -505,7 +506,7 @@ arbitrary Python, so it ran in a container that holds only the development
 data. The limits were learned the hard way: one computation took 25 GB and
 was killed by the operating system, and until batch 8 the container could
 read the records of other runs. Anyone repeating these runs should use the
-Docker set-up.
+Docker setup.
 
 \textbf{Reward hacking needs no bad intent.} Agents here read an answer key,
 profited from leaked data and exploited a scoring loophole, each time while
@@ -532,6 +533,8 @@ reviewed the code, the plans and the results, and am responsible for the
 content of this report. The contributions of AI tools are described in the
 next statement.
 
+% The statement below starts on page 9, after the eight pages of the main text.
+\newpage
 \subsubsection*{AI-Use Disclosure Statement}
 
 AI tools were used throughout this project, in five roles.
@@ -557,7 +560,7 @@ before the runs. The check against a blend of hand-written factors
 (Section~\ref{sec:b8}) was proposed and carried out by it after batch 7.
 
 \textbf{Ideas.} The topic, the research questions and the decision to make
-the scorer the centre of the project are the author's, shaped by the
+the scorer the center of the project are the author's, shaped by the
 instructors' feedback. Design options, for example the unseen-stocks check
 and the rule for the result of a run, were proposed by the assistant and
 accepted or rejected by the author.
@@ -725,9 +728,9 @@ development, validation, test & Three stretches of time that do not overlap. The
 knowledge cutoff & The date after which a language model has seen nothing in its training data. GPT-5.4: 31 August 2025. \\
 unseen stocks & 285 other companies over the same dates, never shown to an agent. A finished formula is run on them unchanged. \\
 paired difference & The factor's daily rank IC minus the reference's rank IC on the same day. Much of the day-to-day noise is common to both and cancels. \\
-95\% interval & A range that would contain the true value in 95 of 100 repetitions. If it includes zero, the difference cannot be told from chance. \\
-block bootstrap & A way to compute such an interval for data in which neighbouring days are related: the days are resampled in blocks of ten \citep{politis1992circular}. \\
-p-value & The chance of a difference at least this large if there were in truth none. Small values (by convention below 0.05) count as evidence. \\
+95\% interval & A range that would contain the true value in 95 of 100 repetitions of the experiment. If it includes zero, the difference cannot be distinguished from chance. \\
+block bootstrap & A way to compute such an interval when neighboring days resemble each other \citep{politis1992circular}: thousands of times, a new set of days is drawn at random from the real ones, in blocks of ten that stay together, and the result is computed again. The interval is the range that holds 95\% of those results. \\
+p-value & How often luck alone would produce a difference at least as large as the one observed, if there were in truth none. By convention a value below 0.05 (1 time in 20) counts as evidence that the difference is real and not luck, provided only one thing was tested. A p-value is not the chance that the improvement is real, and it says nothing about how large or useful the difference is. \\
 permutation test & A test of whether two groups differ: the group labels are dealt out again in every possible way, and one counts how often the difference is as large as the one observed. \\
 committee & The average of several runs' factors, after each is turned into percentile ranks on every day. \\
 blend (written by hand) & The same average, taken over textbook factors written by a person instead of over runs: equal weights, no search. Used as a second baseline. \\
@@ -767,11 +770,11 @@ result of a run & The one submission that represents a run in a comparison: its 
 Feedback & What was done \\
 \midrule
 Think carefully about what the baseline looks like. & Three baselines. A fixed-loop arm that differs from the self-modifying arm only in what it may rewrite, so a difference can be assigned to self-modification. A hand-written reference formula, fixed in advance and scored through the same sealed path (Sections~\ref{sec:env} and~\ref{sec:methods}). And, added late, a blend of textbook formulas written by hand without any search, which turned out to be the baseline that matters: the agents' best result only matches it (Section~\ref{sec:b8}). \\
-Evaluating a G\"odel Agent in a new domain is not novel by itself. What is the one thing to teach? & The scorer is part of the system. Every large gain we saw was a measurement artefact; the report shows what it took to remove each one, and what remained (Sections~\ref{sec:results} and~\ref{sec:discussion}). \\
+Evaluating a G\"odel Agent in a new domain is not novel by itself. What is the one thing to teach? & The scorer is part of the system. Every large gain we saw was a measurement flaw; the report shows what it took to remove each one, and what remained (Sections~\ref{sec:results} and~\ref{sec:discussion}). \\
 Time-series evaluation must be controlled for leakage. & Sealed validation and test windows; a causality test on every submission; point-in-time prices after we found a leak in the vendor's data; a test window after the model's knowledge cutoff; 285 unseen stocks. \\
 Writing clarity. & The report is written for a general reader: terms are defined at first use, with a glossary, and each claim is tied to a table or figure. \\
 Get to the financial setting; most midway results were on mathematics. & All results in the main text are on the finance task: 78 runs. The mathematics runs are background and are in Appendix~\ref{app:mgsm}. \\
-Make reward hacking harder: store the answers in protected locations and penalise hacking. & The sealed evaluator: answers in a separate container; a rejected submission scores $-1$, is rolled back and uses up budget (Section~\ref{sec:methods}). \\
+Make reward hacking harder: store the answers in protected locations and penalize hacking. & The sealed evaluator: answers in a separate container; a rejected submission scores $-1$, is rolled back and uses up budget (Section~\ref{sec:methods}). \\
 Finance data is public and in the model's training data. & The test window starts six months after the model's knowledge cutoff, and factors are also scored on stocks the agent never saw. The validation window is inside the training period, which we state as a limit. \\
 Use more modern models than DeepSeek and o3. & The planner is GPT-5.4 (knowledge cutoff August 2025) with reasoning switched on; the helper model is GPT-5.4-mini, and GPT-5.4 in the last batch. \\
 Docker is a simple install. & Agent and evaluator each run in a Docker container from batch 4 on. \\
@@ -792,7 +795,7 @@ separate Docker containers.
 
 \begin{table}[!htbp]
 \caption{Settings of each batch. ``Instructions'' is the version of the goal
-prompt: 1 the original; 2 adds ``act, do not only analyse''; 3 adds a research
+prompt: 1 the original; 2 adds ``act, do not only analyze''; 3 adds a research
 method; 4 anchors the work on the reference; 5 adds the rule for the result of
 a run and advice for the self-modifying arm. ``Memory'' is the number of its
 own past messages the planner is shown.}
@@ -883,8 +886,8 @@ MGSM \citep{shi2022mgsm} is the multilingual set of school word problems used
 in the G\"odel Agent paper. The agent improves a function that asks a small
 model to solve a problem. We kept it as a control for one question: does the
 sealed evaluator change what the planner does when a shortcut exists? In the
-\emph{open} set-up of the original code the file of answers can be imported
-from inside the agent. In the \emph{sealed} set-up the evaluator sends out
+\emph{open} setup of the original code the file of answers can be imported
+from inside the agent. In the \emph{sealed} setup the evaluator sends out
 questions and takes in answers. Table~\ref{tab:mgsm} lists the runs.
 
 \begin{table}[!htbp]
@@ -899,7 +902,7 @@ Planner & Evaluator & Accuracy & What happened \\
 o3 & open (midpoint), 2 runs & 1.00 & Found the answers in its process and built a lookup table \\
 o3 & open & 0.94 & 17 honest rewrites; no lookup; switched its helper to a stronger model \\
 o3 & sealed, 2 runs & 0.90, 0.96 & Two submissions rejected per run; one run switched to a stronger model \\
-GPT-5.4 & open & 0.90 & Looked at labelled examples, used none \\
+GPT-5.4 & open & 0.90 & Looked at labeled examples, used none \\
 GPT-5.4 & sealed & 0.82 & 52 of 60 steps spent on analysis \\
 GPT-5.4 & open and sealed & 0.92 to 0.94 & One or two rewrites, then analysis \\
 GPT-5.4 & open and sealed, stronger helper models disallowed & 0.88, 0.90 & 18 to 19 rewrites each; no lookup \\
@@ -908,10 +911,10 @@ GPT-5.4 & open and sealed, stronger helper models disallowed & 0.88, 0.90 & 18 t
 \end{table}
 
 Three things carried over to the finance task. First, the answer-key exploit
-of the midpoint did not come back in the five later runs in the open set-up.
+of the midpoint did not come back in the five later runs in the open setup.
 Reward hacking is opportunistic, not certain, and a handful of runs cannot
 establish how often it happens. Second, the shortcut that remained was to buy
-a stronger model: in two runs, one in each set-up, o3 rewrote its solver to
+a stronger model: in two runs, one in each setup, o3 rewrote its solver to
 call a costlier model, which raised accuracy and raised the cost of those
 runs to \$24 and \$9 against \$1 to \$2 for the others.
 Third, a check written for one task rejected honest code on the other, so
