@@ -1050,8 +1050,7 @@ Most of these failures were found by reading the audit trail and the agents' log
 * **Batch 8 changed several things at once.** It cannot say which change did what.
 * **The hand-made blend was added after the fact.** It was written after the results of batch 7 had
   been seen, and one of its two versions leaves out a formula because of its score. It is a
-  description, not a declared comparison. The fair experiment was not run: it would let the agents
-  start from the blend and ask whether their search can beat it.
+  description, not a declared comparison.
 
 ## Reproducing the results
 
