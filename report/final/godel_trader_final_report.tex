@@ -351,7 +351,7 @@ point-in-time the ratio scores $-0.006$ and the two winning factors, run
 unchanged, 0.004 and 0.000 (Figure~\ref{fig:leak} in
 Appendix~\ref{app:figures}). Batch 1 is excluded from all comparisons.
 
-\subsection{More attempts raised the score, not the quality}
+\subsection{More attempts raised the score the agent saw, not the score on unseen stocks}
 \label{sec:gaming}
 
 On clean data (batches 2 to 4) neither arm beat the reference: a run's best
@@ -484,7 +484,7 @@ not by a score.
 What happened & How it was found & What was done \\
 \midrule
 Answer lookup, costlier model (math) & agent's own text; usage log & answers sealed; models capped \\
-Future information in the price data (batch 1) & one-line probe scored 0.037 & prices rebuilt point-in-time \\
+Future information in the price data (batch 1) & one-line rule scored 0.037 & prices rebuilt point-in-time \\
 Harness fault hid the scores (batch 4) & repeats in the audit trail & fixed; batch 4 is a lower bound \\
 Scoring loophole: 0.195 on 43 days (batch 5) & an implausible score & coverage check, calendar test \\
 Best-of-many selection (batches 5, 6) & unseen stocks & reference start; steadier rule \\
@@ -546,7 +546,7 @@ outputs are the data of this report.
 
 \textbf{Code.} Most of the code added to the G\"odel Agent code base (the
 sealed evaluator, the experiment harness, the data pipeline, the analysis and
-plotting scripts) was written with Claude Code, an AI coding assistant from
+plotting scripts) was written with the help of Claude Code, an AI coding assistant from
 Anthropic, working from the author's requirements, and was reviewed by the
 author.
 
@@ -566,7 +566,7 @@ and the rule for the result of a run, were proposed by the assistant and
 accepted or rejected by the author.
 
 \textbf{Writing.} This report, the repository's README and the demo slides
-were drafted by Claude Code from the project's records and were reviewed and
+were drafted with the help of Claude Code from the project's records and were reviewed and
 edited by the author. The diagrams and charts are produced by scripts written
 the same way.
 

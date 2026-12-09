@@ -191,12 +191,12 @@ def diag_rank_ic(out):
               ("Microsoft", -0.059, 0.002)]
     by_formula = sorted(stocks, key=lambda s: -s[1])
     by_return = sorted(stocks, key=lambda s: -s[2])
-    fig, ax = canvas(7.0, 2.8)
-    xl, xr, top, step = 2.05, 4.95, 1.92, 0.34
-    ax.text(xl, 2.4, "The formula's order", ha="right", fontsize=8.5, fontweight="bold", va="center")
-    ax.text(xl, 2.22, "past month's return, best first", ha="right", fontsize=6.8, color=INK2, va="center")
-    ax.text(xr, 2.4, "What happened", ha="left", fontsize=8.5, fontweight="bold", va="center")
-    ax.text(xr, 2.22, "return over the next week, best first", ha="left", fontsize=6.8, color=INK2, va="center")
+    fig, ax = canvas(7.0, 3.3)
+    xl, xr, top, step = 2.05, 4.95, 2.37, 0.34
+    ax.text(xl, 2.85, "The formula's order", ha="right", fontsize=8.5, fontweight="bold", va="center")
+    ax.text(xl, 2.67, "past month's return, best first", ha="right", fontsize=6.8, color=INK2, va="center")
+    ax.text(xr, 2.85, "What happened", ha="left", fontsize=8.5, fontweight="bold", va="center")
+    ax.text(xr, 2.67, "return over the next week, best first", ha="left", fontsize=6.8, color=INK2, va="center")
     pos_r = {s[0]: top - i * step for i, s in enumerate(by_return)}
     for i, (name, f, r) in enumerate(by_formula):
         yl, yr = top - i * step, pos_r[name]
@@ -206,11 +206,21 @@ def diag_rank_ic(out):
         ax.text(xl, yl, f"{i + 1}.  {name}  {f:+.1%}", ha="right", va="center", fontsize=7.8)
     for i, (name, f, r) in enumerate(by_return):
         ax.text(xr, top - i * step, f"{i + 1}.  {name}  {r:+.1%}", ha="left", va="center", fontsize=7.8)
-    ax.text(3.5, 2.63, "One day (30 June 2015), five of the 136 stocks, the formula every early run started from", ha="center",
-            va="center", fontsize=6.8, color=INK2)
-    ax.text(3.5, 0.2, "The two orders mostly disagree: rank correlation -0.30 for these five stocks.\n"
-            "The score of a formula (its rank IC) is this correlation over all 136 stocks, averaged over every day.",
-            ha="center", va="center", fontsize=7.4, linespacing=1.3)
+    ax.text(3.5, 3.13, "One day (30 June 2015), five of the 136 stocks, the formula every early run started from", ha="center",
+            va="center", fontsize=8.4, fontweight="bold", color=INK)
+    # the second half of the sentence is highlighted; the two halves are placed so that the sentence is centered
+    kw = dict(va="center", fontsize=8.8, fontweight="bold")
+    t1 = ax.text(0, 0.66, "The two orders mostly disagree: ", ha="left", **kw)
+    t2 = ax.text(0, 0.66, "rank correlation -0.30 for these five stocks.", ha="left",
+                 bbox=dict(boxstyle="square,pad=0.2", facecolor="#FFF176", edgecolor="none"), **kw)
+    rend = fig.canvas.get_renderer()
+    w1, w2 = (t.get_window_extent(rend).width / fig.dpi for t in (t1, t2))
+    gap = 0.06
+    x0 = 3.5 - (w1 + gap + w2) / 2
+    t1.set_x(x0)
+    t2.set_x(x0 + w1 + gap)
+    ax.text(3.5, 0.24, "The score of a formula (its rank IC) is this correlation\nover all 136 stocks, averaged over every day.",
+            ha="center", va="center", fontsize=8.8, fontweight="bold", linespacing=1.3)
     save(fig, out, "diag_rank_ic")
 
 

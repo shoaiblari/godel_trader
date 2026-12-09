@@ -168,7 +168,7 @@ def fig_leak(rows, out):
     labels = []
     for r in shown:
         number = re.search(r"_r(\d+)_", r["name"])
-        labels.append("one-line probe:\nclose / adjusted close" if r["mode"] == "hand-written"
+        labels.append("one line, written by hand:\nclose / adjusted close" if r["mode"] == "hand-written"
                       else f"{r['mode']} run {number.group(1) if number else ''}")
     fig, ax = plt.subplots(figsize=(6.2, 0.75 + 0.34 * len(shown)))
     for i, r in enumerate(shown):

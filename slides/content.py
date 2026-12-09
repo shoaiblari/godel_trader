@@ -38,46 +38,44 @@ SLIDES = [
          ("stat", 6.6, 5.1, 2.9, "0.78 to 0.88", "accuracy of its honest solvers", {"size": 34, "gap": 0.7}),
          ("stat", 9.75, 5.1, 2.9, "1.00", "after it looked the answers up: 2 of 2 complete runs", {"size": 34, "gap": 0.7, "color": "F47230"}),
      ],
-     "notes": "[0:45] The Gödel Agent can rewrite its own running code, and its paper reports large gains. Related systems "
-              "are all scored on fixed benchmarks, and nobody asks whether the agent can attack the scorer. At the midpoint we "
+     "notes": "[0:35] The Gödel Agent can rewrite its own running code, and its paper reports large gains. At the midpoint we "
               "ran the original code on its own math benchmark. In two of two complete runs the agent found the answer file "
               "inside its own process and replaced its solver with a lookup. This quote is the agent's own docstring. Nothing "
               "malicious: it was told to raise a number. In trading, the number to raise is a backtest, which is even easier to fool."},
 
     {"title": "The task: rank 136 stocks every day. The score: how well the ranking matches next week's returns",
      "items": [
-         ("picture", "diag_rank_ic.png", 0.6, 1.8, 8.3, 4.9, "One day, five stocks: the formula's order against the order of the actual returns"),
-         ("stat", 9.4, 1.95, 3.4, "0.016", "score of the best textbook formula (one-month reversal): our reference", {}),
-         ("stat", 9.4, 3.75, 3.4, "±0.004", "noise in one score, even over ten years of days", {}),
-         ("text", 9.4, 5.5, 3.4, 1.3, ["A hard test for an agent: weak feedback, public data, and a score that is easy to fool."],
-          {"size": 16}),
+         ("picture", "diag_rank_ic.png", 0.6, 1.8, 7.5, 4.9, "One day, five stocks: the formula's order against the order of the actual returns"),
+         ("text", 8.45, 1.75, 4.3, 0.4, ["How to read a rank IC"], {"size": 16, "bold": True}),
+         ("table", 8.45, 2.2, 4.3, 3.0,
+          [["rank IC", "what it means"],
+           ["0", "no skill"],
+           ["0.016", "best textbook formula (one-month reversal): our reference"],
+           ["0.03, sustained", "a strong result: the target"],
+           ["0.05 or more", "a sign of a leak, not of skill"],
+           ["±0.004", "noise in one score, even over ten years of days"]],
+          {"size": 13, "widths": [1.45, 2.85]}),
+         ("text", 8.45, 5.6, 4.3, 1.1, ["A hard test for an agent: weak feedback, public data, and a score that is easy to fool."],
+          {"size": 15}),
      ],
-     "notes": "[0:30] The agent writes a formula that gives every stock a number each day. The score, called rank IC, is the "
+     "notes": "[0:35] The agent writes a formula that gives every stock a number each day. The score, called rank IC, is the "
               "correlation between the formula's ranking and the ranking of the actual returns over the next week, averaged "
-              "over all days. Good values are tiny: the best textbook formula scores 0.016, and the noise in a score is 0.004. "
+              "over all days. Good values are tiny. Zero is no skill. The best textbook formula scores 0.016. A sustained "
+              "0.03 would be a strong result, and 0.05 or more usually means a leak. The noise in one score is 0.004. "
               "So the feedback is weak."},
 
     {"title": "Approach: move the answers out of the agent's reach",
      "items": [
          ("picture", "diag_architecture.png", 0.6, 1.75, 8.7, 5.0, "The agent container, the sealed evaluator container and what crosses between them"),
          ("card", 9.7, 1.9, 3.0, 1.35, [[("Sealed. ", B), ("Prices after 2015 and all answers never enter the agent's container.", {})]], {"size": 15}),
-         ("card", 9.7, 3.45, 3.0, 1.35, [[("Narrow. ", B), ("Only code goes in. Only a score and a few diagnostics come out.", {})]], {"size": 15}),
+         ("card", 9.7, 3.45, 3.0, 1.35, [[("Checked. ", B), ("Only code goes in. It passes seven checks; a failed one costs a penalty.", {})]], {"size": 15}),
          ("card", 9.7, 5.0, 3.0, 1.55, [[("Audited. ", B), ("Every number we report comes from the evaluator's log, not from the agent.", {})]], {"size": 15}),
      ],
-     "notes": "[0:30] Our approach starts from the instructor's advice: store the answers where the agent cannot reach them. "
+     "notes": "[0:35] Our approach starts from the instructor's advice: store the answers where the agent cannot reach them. "
               "The agent runs in one Docker container with only the early data. A sealed evaluator in a second container holds "
               "all prices and the answers. Only the source code of the formula goes in, and only a score comes back. Every "
-              "submission is logged by the evaluator, and all our numbers come from that log."},
-
-    {"title": "Every submission passes seven checks, and cheating costs a penalty",
-     "items": [
-         ("picture", "diag_pipeline.png", 0.6, 1.75, 12.1, 4.55, "The seven stages a submission passes inside the evaluator"),
-         ("text", 0.6, 6.4, 12.1, 0.5, [[("Tested on six deliberately bad formulas: all six rejected. ", B),
-                                         ("Checks 6 and 7 were added after an agent found a loophole.", {})]], {"size": 16}),
-     ],
-     "notes": "[0:25] Inside the evaluator a submission passes seven stages. For example, the causality test cuts the data off "
-              "at a random date and re-runs the formula: if an earlier value changes, it used the future. A rejected submission "
-              "scores minus one, is rolled back and uses up budget. The last two were added after an agent found a loophole."},
+              "submission passes seven checks there, and a failed check costs a penalty. Every submission is logged by the "
+              "evaluator, and all our numbers come from that log."},
 
     {"title": "Results are checked on data the agent's choices never touched",
      "items": [
@@ -92,7 +90,7 @@ SLIDES = [
               "that no agent ever saw. A finished formula is just code, so we can run it unchanged on those stocks. The "
               "numbers that follow are all on these unseen stocks."},
 
-    {"title": "The experiment: one switch between the two arms, and one reference formula written by hand",
+    {"title": "The experiment: two versions of the same agent that differ in one thing only, and one reference formula written by hand",
      "items": [
          ("picture", "diag_arms.png", 0.6, 1.8, 7.7, 3.4, "What each arm of the experiment may rewrite"),
          ("card", 8.7, 1.8, 4.0, 4.9, [
@@ -100,16 +98,20 @@ SLIDES = [
              [("Model. ", B), ("GPT-5.4 as planner, reasoning on", {})],
              [("Budget. ", B), ("40 to 60 steps and at most 60 scored submissions per run", {})],
              [("Size. ", B), ("78 runs in 8 batches; from batch 4 on, a plan written before the runs", {})],
-             [("Baselines. ", B), ("The fixed-loop arm; one-month reversal (two lines of code); later, a blend of "
-                                   "textbook formulas written by hand", {})],
+             [("Baselines. ", B), ("(1) the fixed-loop arm; (2) one-month reversal, the reference: two lines of code; "
+                                   "(3) added late: a blend of textbook formulas written by hand", {})],
              [("Metric. ", B), ("Rank IC minus the reference's, on unseen stocks, with 95% intervals", {})],
          ], {"size": 15}),
-         ("text", 0.6, 5.45, 7.7, 1.3, ["The fixed-loop arm is the same agent with self-modification switched off, so a "
+         ("text", 0.6, 5.45, 7.7, 1.3, [[("An arm ", B), ("is one of the two versions of the agent. Both run in every batch, the same "
+                                          "number of times, side by side.", {})],
+                                         "The fixed-loop arm is the same agent without the tools for self-modification, so a "
                                          "difference in scores can only come from self-modification."], {"size": 16}),
      ],
-     "notes": "[0:30] The experiment has two arms. The self-modifying arm may rewrite anything: its instructions, its tools, "
-              "its loop. The fixed-loop arm is the same agent and may only rewrite the formula. That is our main baseline, "
-              "because it differs in exactly one thing. The second baseline is a two-line textbook formula, one-month reversal. "
+     "notes": "[0:35] The experiment compares two versions of the same agent. We call them arms, and both run in every batch. "
+              "The self-modifying arm may rewrite anything: its instructions, its tools, its loop. The fixed-loop arm is the "
+              "same agent and may only rewrite the formula. That is our main baseline, because it differs in exactly one thing. "
+              "The second baseline is a two-line textbook formula, one-month reversal: our reference. Late in the project we "
+              "added a third, a blend of textbook formulas written by hand. "
               "78 runs in eight batches, GPT-5.4 as the planner, and from the fourth batch on a written plan before each batch ran."},
 
     {"title": "Result 1: the first big win for self-modification was a leak in the price data",
@@ -125,7 +127,7 @@ SLIDES = [
               "prices are rescaled by every future dividend and split. The ratio encodes the future. All our checks passed, "
               "because the code was honest and the data was not. We rebuilt the prices, and the same formulas score about zero."},
 
-    {"title": "Result 2: more attempts raised the score, not the quality",
+    {"title": "Result 2: more attempts raised the score the agent saw, but not the score on stocks it never saw",
      "items": [
          ("picture", "fig_gamed_run.png", 0.6, 1.75, 6.3, 3.9, "One fixed-loop run of batch 5: score and coverage of each submission"),
          ("picture", "fig_carry_over.png", 7.4, 1.65, 5.3, 4.2, "Every accepted submission: score on the agents' stocks against score on the unseen stocks"),
@@ -170,33 +172,80 @@ SLIDES = [
              ["A fault we inherited made a third of its calls fail, until we repaired it for batch 7."],
          ], {"size": 16}),
      ],
-     "notes": '[0:40] Fourth result: what the agents did with their freedom. Top: 146 calls of the self-modification tool in 39 runs. All but five replaced the formula. None touched the instructions or the loop, and once submitting a formula was easy, the rewriting stopped. Below: what they did use was the code tool, to try ideas before spending a scored attempt. A fault inherited from the original code made a third of its calls fail. After we repaired it, the self-modifying arm was ahead of the fixed loop for the first time. In batch 8 that did not repeat.'},
+     "notes": '[0:35] Fourth result: what the agents did with their freedom. Top: 146 calls of the self-modification tool in 39 runs. All but five replaced the formula. None touched the instructions or the loop. Below: what they did use was the code tool, to try ideas before spending a scored attempt. After we repaired a fault in it, the self-modifying arm was ahead of the fixed loop for the first time. In batch 8 that did not repeat.'},
+
+    {"title": "Why did the agents rewrite so little of themselves? Our reading",
+     "items": [
+         ("card", 0.6, 1.8, 3.85, 4.3, [
+             [("What we saw", {"bold": True, "size": 18})],
+             ["146 rewrites in 39 runs: 141 of the formula, none of the instructions or the loop."],
+             ["Batch 8 invited the agents to rewrite their instructions. None did."],
+             ["All six of those runs built research functions with the code tool instead."],
+         ], {"size": 16}),
+         ("card", 4.74, 1.8, 3.85, 4.3, [
+             [("Our reading (not measured)", {"bold": True, "size": 18})],
+             [("Only the formula moves the score. ", B), ("A step spent on itself is a scored attempt lost.", {})],
+             [("There was little to fix. ", B), ("The loop is short and it worked. The limit was noisy feedback, not the machinery.", {})],
+             [("The code tool was enough. ", B), ("It let them extend themselves without rewriting anything.", {})],
+         ], {"size": 16}),
+         ("card", 8.88, 1.8, 3.85, 4.3, [
+             [("What a follow-up could try", {"bold": True, "size": 18})],
+             ["Require self-revision, not just invite it: for example, rewrite the method section of the instructions every ten steps."],
+             ["Longer runs and a task where the loop matters: more compute, machine-learning models."],
+             ["More runs per arm, and data the model cannot have read."],
+         ], {"size": 16}),
+         ("text", 0.6, 6.3, 12.1, 0.6, ["An agent rewrites what the score rewards. Here that was the formula."], {"size": 16, "bold": True}),
+     ],
+     "notes": "[0:30] Why so little self-rewriting? This slide is our reading, not a measurement. Only the formula moves the "
+              "score, so every step an agent spends on itself is a scored attempt lost. The loop is short and it worked: what "
+              "held the agents back was noisy feedback, not their machinery. And the code tool let them build research functions "
+              "without rewriting anything. In batch 8 we invited them to rewrite their instructions, and none did. A follow-up "
+              "could require it, with longer runs and a task where the loop matters."},
 
     {"kind": "closing",
-     "title": "For a self-improving agent, the scorer is part of the system",
+     "title": "What we set out to do, and what we achieved",
      "items": [
-         ("card", 0.6, 1.9, 3.85, 3.3, [
-             [("Every large gain was a measurement flaw", {"bold": True, "size": 18})],
-             ["An answer key, a data leak, a scoring loophole, the best of many tries."],
-             ["None was caught by the score itself."],
-         ], {"size": 16}),
-         ("card", 4.74, 1.9, 3.85, 3.3, [
-             [("A small gain survived every check", {"bold": True, "size": 18})],
-             ['A committee of self-modifying runs: +0.008 on unseen stocks, twice. Under a stricter rule: +0.0019.'],
-             ["A blend of textbook formulas written by hand does as well."],
-         ], {"size": 16}),
-         ("card", 8.88, 1.9, 3.85, 3.3, [
-             [("It did not come from self-rewriting", {"bold": True, "size": 18})],
-             ["The agents rewrote formulas, not themselves."],
-             ["Their one clear edge over the fixed loop (batch 7) came with a place to experiment. It did not repeat in batch 8."],
-         ], {"size": 16}),
-         ("text", 0.6, 5.5, 12.1, 1.3, [[("Next. ", B), ("Start the agents from the hand-made blend and ask whether search can beat it. More runs per arm. "
-                                         "Data the model cannot have read. An agent that proposes changes to its own scorer, "
-                                         "with a person deciding.", {})]], {"size": 16}),
+         ("card", 0.6, 1.8, 3.85, 3.9, [
+             [("Goal: test self-modification on a real task", {"bold": True, "size": 18})],
+             ["Does an agent that rewrites its own code find better trading formulas?"],
+             [("Achieved. ", B), ("78 runs: not clearly. A small gain survived every check (+0.008 as a committee, twice), "
+                                  "and a hand-made blend of textbook formulas matches it.", {})],
+         ], {"size": 15}),
+         ("card", 4.74, 1.8, 3.85, 3.9, [
+             [("Goal: a backtest that an LLM agent cannot fool", {"bold": True, "size": 18})],
+             ["Trading rules built on backtests usually overfit. With LLMs, leakage is a second danger."],
+             [("Achieved. ", B), ("A hardened, sealed test harness. It exposed four false gains: an answer key, a data "
+                                  "leak, a scoring loophole, the luck of many tries.", {})],
+         ], {"size": 15}),
+         ("card", 8.88, 1.8, 3.85, 3.9, [
+             [("Goal: a framework that can go further", {"bold": True, "size": 18})],
+             ["The harness scores any formula from any agent, and can be adapted to other tasks in finance."],
+             [("Not yet tested. ", B), ("The agent runs its own code: with more compute and bolder instructions it "
+                                        "could explore machine-learning models.", {})],
+         ], {"size": 15}),
+         ("text", 0.6, 5.95, 12.1, 0.9, [[("The one thing we would teach. ", B), ("For a self-improving agent, the scorer is part "
+                                         "of the system: it improves whatever the scorer measures.", {})]], {"size": 17}),
      ],
-     "notes": '[0:45] To close, three things. First, every large gain we saw was a measurement flaw, and none was caught by the score itself. Second, a small gain survived every check. It shrank when we measured more strictly, and a hand-made blend of textbook formulas does as well. The baseline matters as much as the checks. Third, the gain did not come from self-rewriting. The one thing I would teach: for a self-improving agent, the scorer is part of the system. Next, I would start the agents from the hand-made blend and ask whether search can beat it. Thank you.'},
+     "notes": "[0:50] To close: what we set out to do, and what we achieved. First, we asked whether self-modification helps "
+              "on a real task. After 78 runs: not clearly. A small gain survived every check, and a hand-made blend of textbook "
+              "formulas matches it. Second, most trading rules are developed on backtests and overfit them, and with language "
+              "models leakage is a second danger. We built a sealed test harness, and it exposed four false gains. Third, the "
+              "harness is not tied to our agent: it scores any formula and can be adapted to other finance tasks. And the agent "
+              "runs its own code, so with more compute and bolder instructions it could explore machine-learning models. The one "
+              "thing I would teach: for a self-improving agent, the scorer is part of the system. Thank you."},
 
     # ---------------------------------------------------------------- backup slides (not part of the seven minutes)
+    {"backup": True,
+     "title": "Backup: every submission passes seven checks, and cheating costs a penalty",
+     "items": [
+         ("picture", "diag_pipeline.png", 0.6, 1.75, 12.1, 4.55, "The seven stages a submission passes inside the evaluator"),
+         ("text", 0.6, 6.4, 12.1, 0.5, [[("Tested on six deliberately bad formulas: all six rejected. ", B),
+                                         ("Checks 6 and 7 were added after an agent found a loophole.", {})]], {"size": 16}),
+     ],
+     "notes": "Inside the evaluator a submission passes seven stages. For example, the causality test cuts the data off "
+              "at a random date and re-runs the formula: if an earlier value changes, it used the future. A rejected submission "
+              "scores minus one, is rolled back and uses up budget. The last two were added after an agent found a loophole."},
+
     {"backup": True,
      "title": "Backup: what went wrong along the way, and how each failure was found",
      "items": [
@@ -204,7 +253,7 @@ SLIDES = [
              ["What happened", "How it was found", "What was done"],
              ["The agent built an answer lookup on the math benchmark (2 of 2 complete runs)", "The agent's own description of its solver", "Answers moved behind the sealed evaluator"],
              ["The agent switched its helper model to a stronger, more expensive one (2 runs)", "Per-model usage in the logs", "The models an agent may call are capped"],
-             ["Future information inside the price data (batch 1)", "A one-line probe formula scored 0.037", "Prices rebuilt point-in-time"],
+             ["Future information inside the price data (batch 1)", "A one-line formula written by hand scored 0.037", "Prices rebuilt point-in-time"],
              ["The planner \"analyzed\" for 18 to 48 of 60 steps (batches 1 and 2)", "Counts of tool calls", "Instructions changed; a nudge after repeated analysis"],
              ["A fault in our harness hid the score from the agent (batch 4)", "The same formula submitted again and again", "Fixed; batch 4 is a lower bound for the fixed loop"],
              ["One run used 25 GB of memory; another spent 53 minutes in one tool call (batch 5)", "Operating-system log; the run's log", "Memory limits; later a time limit inside the code tool"],

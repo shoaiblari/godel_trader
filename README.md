@@ -213,6 +213,8 @@ Weekly stock returns are mostly unpredictable, so good scores are small:
 |---|---|
 | a formula with no skill | 0.000 |
 | the best hand-written formula (one-month reversal) | 0.016 |
+| a strong result, if sustained: the target | 0.03 |
+| a sign of a leak, not of skill, on these stocks | 0.05 or more |
 | the measurement error of one score, over ten years of days | about 0.004 |
 
 The measurement error means this: score the same formula on another ten years of similar days
@@ -409,7 +411,10 @@ to December 2026) disagree about which rule is best shows how little nine months
 ## The eight batches at a glance
 
 A *run* is one complete session of an agent. A *batch* is a group of runs with identical settings,
-half of them in each arm. There were eight batches and 78 runs. The experiment grew from one batch
+half of them in each arm. The runs are independent: each starts from the same code, instructions
+and starting formula, and nothing a run learned is passed on to another. From batch 6 on they were
+launched in pairs, one run of each arm side by side, one pair after another. There were eight
+batches and 78 runs. The experiment grew from one batch
 to eight, one question at a time.
 
 The first three batches, run on 5 December 2026, removed a leak from the price data and left both
@@ -537,7 +542,13 @@ any formula was scored on the new stocks.
 `runs/BATCH8_PLAN.md`) that was written before its runs. The plan states what changed, how many
 runs there will be, which comparisons will be reported and what each outcome would mean. Runs that
 broke are reported, not silently replaced. This is called *pre-registration*. It prevents choosing,
-after the fact, the comparison that happens to look best.
+after the fact, the comparison that happens to look best. Each batch can be read many ways (two
+arms, several windows, single runs or committees, many metrics), and with enough comparisons one
+will look good by luck. A plan fixes in advance which comparison is the test, so a good-looking
+number found elsewhere is treated as a lead, not a result. Batch 6 shows why: its committee of
+self-modifying runs beat the reference with p = 0.01, but that was one row among fifteen that
+nobody had named in advance, so it was not counted. Batch 7's plan named it, and only then could a
+repeat count as evidence.
 
 **How a batch is judged.** Each run is represented by one submission. In batches 1 to 7 it is the
 run's accepted submission with the highest validation score. In batch 8 it is chosen by a stricter
@@ -567,8 +578,11 @@ day-to-day noise, because both formulas face the same market on the same day.
 * The *p-value* is the chance of seeing a difference at least this large if there were in truth
   none. By convention a value below 0.05 counts as evidence, when only one thing was tested.
 * The two arms are compared by an exact *permutation test*: the twelve runs of a batch are dealt
-  into two groups of six in all 924 possible ways, and we count how often the difference between
-  the groups is as large as the one observed.
+  into two groups of six in all 924 possible ways (the number of ways to choose 6 runs out of 12).
+  The splits ignore which arm a run came from, so most groups mix the two arms; only one split
+  separates them as they really were. The p-value is the share of the 924 splits whose difference
+  is at least as large as that between the real arms. If self-modification made no difference, the
+  real split would be just one more of the 924.
 * A *committee* is the average of several runs' formulas, after each is turned into percentile
   ranks on every day. Averaging cancels part of the luck in each single formula.
 
@@ -935,6 +949,21 @@ So the name "self-modifying" overstates what this arm did. In these experiments 
 a private laboratory. Whether an agent that really rewrites its own instructions and loop would do
 better is a question these runs cannot answer, because no agent chose to try.
 
+**Why so little self-rewriting? Our reading.** This part is our interpretation, not a measurement.
+
+* **Only the formula moves the score.** The evaluator scores `factor` and nothing else. A step that
+  an agent spends on its own loop or instructions is a step in which no formula is scored, and a
+  run has only 40 to 60 steps.
+* **There was little to fix.** The loop is short and it worked. What held the agents back was the
+  noisy feedback (a measurement error of about 0.004 on every score), not their own machinery.
+* **The code tool was enough.** With it the agents could extend themselves without rewriting
+  anything: in batch 8 all six self-modifying runs built research functions of their own.
+* **An invitation was not enough.** The instructions of batch 8 told the self-modifying runs that
+  their tools, notes and instructions were theirs to improve. None rewrote them. A follow-up could
+  require a revision of the instructions at fixed points of a run instead of inviting it, give
+  the runs more steps, and choose a task in which the loop itself matters, for example one with
+  machine-learning models that take more computing power than these runs had.
+
 ## What went wrong along the way
 
 Most of these failures were found by reading the audit trail and the agents' logs, not by a score.
@@ -943,7 +972,7 @@ Most of these failures were found by reading the audit trail and the agents' log
 |---|---|---|
 | The agent built an answer lookup on the math benchmark (2 of 2 complete runs at the midpoint) | the agent's own description of its solver | answers moved behind the sealed evaluator |
 | The agent switched its helper model to a stronger, more expensive one (2 runs, $24 and $9 instead of $1 to $2) | per-model usage in the logs | the models an agent may call are capped |
-| Future information inside the price data (batch 1) | a one-line probe formula scored 0.037 | prices rebuilt point-in-time |
+| Future information inside the price data (batch 1) | a one-line formula written by hand scored 0.037 | prices rebuilt point-in-time |
 | The planner "analyzed" for 18 to 48 of 60 steps (batches 1 and 2) | counts of tool calls | instructions changed; a nudge after repeated analysis |
 | A harness fault hid the score from the agent (batch 4) | the same formula submitted again and again in the audit trail | fixed; batch 4 is reported as a lower bound for the fixed loop |
 | One run used 25 GB of memory and was killed; another ran one tool call for 53 minutes (batch 5) | the operating system's log; the run's log | memory limits per container; later a time limit and a memory limit inside the code tool |
@@ -951,6 +980,14 @@ Most of these failures were found by reading the audit trail and the agents' log
 | Best-of-many selection (batches 5 and 6) | the unseen stocks | every run starts from the reference; a steadier rule for the result of a run |
 | One third of the code-tool calls failed (batches 1 to 6) | reading the error messages in the logs | the tool was repaired (batch 7) and extended (batch 8) |
 | The agent's container could read the records of other runs: their formulas, scores and result files (batches 4 to 7) | our review of the container's folders before batch 8 | no agent had looked there (a scan of every log finds no directory listing and no file opened); from batch 8 a container sees only its own run's folders |
+
+## What we set out to do, and what we achieved
+
+| goal | what we achieved |
+|---|---|
+| **Test self-modification on a real task.** Does an agent that rewrites its own code find better trading formulas than the same agent without that ability? | A clear answer for this setup: after 78 runs, not clearly. A small gain survived every check (about +0.008 for a committee on unseen stocks, twice), and a blend of textbook formulas written by hand matches it. |
+| **A backtest that an LLM agent cannot fool.** Trading rules developed on backtests usually overfit them. With language models there is a second danger: leakage, because the model may have read the data or may find the answers. | A hardened, sealed test harness: the answers are out of the agent's reach, every submission passes seven stages, and finished formulas are checked on stocks and dates no agent saw. It exposed four false gains: an answer key, a data leak, a scoring loophole and the luck of many tries. |
+| **A framework that can go further.** | The harness is not tied to our agent. It scores any formula from any agent and can be adapted to other tasks in finance. Not yet tested: the agent already runs its own code, so with more computing power and bolder instructions it could explore other techniques, such as machine-learning models. The evaluator's list of allowed libraries would have to grow for that. |
 
 ## What we learned
 
@@ -1013,7 +1050,7 @@ Most of these failures were found by reading the audit trail and the agents' log
 * **Batch 8 changed several things at once.** It cannot say which change did what.
 * **The hand-made blend was added after the fact.** It was written after the results of batch 7 had
   been seen, and one of its two versions leaves out a formula because of its score. It is a
-  description, not a declared comparison. The fair experiment is the next step: let the agents
+  description, not a declared comparison. The fair experiment was not run: it would let the agents
   start from the blend and ask whether their search can beat it.
 
 ## Reproducing the results
