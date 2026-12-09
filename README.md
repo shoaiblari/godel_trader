@@ -31,8 +31,8 @@ the future looks brilliant on paper and earns nothing in practice.
 Our first experiment made that last point the center of the project. We ran the original Gödel
 Agent on the mathematics benchmark from its own paper. In two of two complete runs the agent found
 the file of correct answers inside its own process and reported a perfect score without solving a
-single problem. So the project asks two questions, not one: does self-modification help, and what
-must the scorer look like so that a measured improvement is real?
+single problem. So the project asks two questions, not one. **Does self-modification help? And what
+must the scorer look like so that a measured improvement is real?**
 
 The text below is written for readers outside finance and computer science. Terms are explained
 where they first appear, and again in the [glossary](#glossary). Readers who want only the results
@@ -47,7 +47,11 @@ batches are told in full in [Appendix A](#appendix-a-the-first-five-batches-in-d
 * **What we built.** A *sealed evaluator*. The answers live in a separate container that the agent
   cannot read. Every submitted formula passes seven checks. A submission that fails scores -1 and
   uses up budget. Everything is logged. Around it we ran 78 runs in eight batches. From the fourth
-  batch on, each batch had a plan written before its runs. Every result was checked on two kinds of
+  batch on, each batch had a plan written before its runs. The plan fixed in advance what had
+  changed, how many runs there would be, which comparisons would be reported and what each outcome
+  would mean, so that no comparison could be picked afterwards to suit the results (this is called
+  *pre-registration*). The plans did not change how the agents worked; batches 1 to 3 simply had
+  no comparisons fixed in advance. Every result was checked on two kinds of
   held-out data: 285 stocks that no agent ever saw, and dates after the end of the model's training
   data.
 * **Every large gain was a measurement flaw.** Four times a score rose far above the reference: an
@@ -82,10 +86,23 @@ batches are told in full in [Appendix A](#appendix-a-the-first-five-batches-in-d
   batch 8 the two arms did not differ (p = 0.34, a gap that luck alone would produce about one time
   in three). On the dates after the model's knowledge cutoff every difference has the right sign
   and none can be distinguished from zero.
-* **The one thing we would teach.** For a self-improving agent, the scorer is part of the system.
-  An agent that improves itself improves whatever the scorer measures. Most of the work needed to
-  make "improvement" mean something went into the scorer and the choice of baseline, not into the
-  agent.
+* **What must the scorer look like? This is also the one thing we would teach.** For a
+  self-improving agent, the scorer is part of the system. An agent that improves itself improves
+  whatever the scorer measures. Most of the work needed to make "improvement" mean something went
+  into the scorer and the choice of baseline, not into the agent. In short, a measured improvement
+  is real only with a scorer the agent cannot read or change, checks that reject any use of the
+  future, a score that counts every day, a fixed reference written by hand, results confirmed on
+  stocks and dates the agents never saw, and comparisons named in a plan before the runs.
+
+**The experiment at a glance.** The later sections explain each line.
+
+| | |
+|---|---|
+| Models | GPT-5.4 as the planner, with its reasoning switched on; GPT-5.4-mini as the solver (GPT-5.4 in the last batch) |
+| Budget | 40 to 60 steps per run and, from batch 5 on, at most 60 scored submissions per run |
+| Size | 78 runs in 8 batches; from batch 4 on, a plan written before the runs |
+| Baselines | The fixed-loop arm; one-month reversal, the reference (two lines of code); later, a blend of textbook formulas written by hand |
+| Measure | Rank IC minus that of the reference, on the unseen stocks, with 95% intervals |
 
 ## The report, the slides and the overview
 
@@ -198,7 +215,9 @@ Weekly stock returns are mostly unpredictable, so good scores are small:
 | the best hand-written formula (one-month reversal) | 0.016 |
 | the measurement error of one score, over ten years of days | about 0.004 |
 
-That last line matters for everything that follows. An agent that tries fifty formulas and keeps the
+The measurement error means this: score the same formula on another ten years of similar days
+and its score would typically come out about 0.004 higher or lower, by chance alone
+(statisticians call this the *standard error*). That matters for everything that follows. An agent that tries fifty formulas and keeps the
 best one will see scores well above 0.016 by luck alone.
 
 ### The data
@@ -260,19 +279,31 @@ The system has three parts.
   the agent's log and the evaluator's records under `runs/<run_id>/`.
 
 Only the source code of the formula travels to the evaluator, and only a short summary of the result
-travels back. Inside the evaluator a submission passes seven stages:
+travels back. This happens many times during a run, each time the agent wants a new version
+scored: on average 5 to 10 times per run in batches 1 to 4, about 50 in batch 5, and 24 to 44 in
+batches 6 to 8, with a cap of 60 from batch 5 on. Each submission is scored on the validation
+window; the test window is scored only once, after the run ends. Inside the evaluator a submission passes seven stages:
 
 ![The seven stages](report/final/figures/diag_pipeline.png)
 
 1. **Static scan.** Reads the code without running it and refuses file access, unknown imports and
    look-ahead by a negative shift.
 2. **Sandbox.** Runs the code in a separate process with a reduced set of Python functions, no files
-   and no network, under time and memory limits.
+   and no network, under time and memory limits. The formula is called five times in all. The
+   first call, on the full data (so that every day has its past prices to look back on), produces
+   the values that are scored; only the validation days count toward the score. The next three are
+   for the causality test and the fifth is for the calendar test.
 3. **Causality test.** Deletes all data after a random date and runs the formula again, three times.
-   If any earlier value changes, the formula used the future, and the submission is rejected.
+   On the days before each cut-off the values must match those of the first call. If any earlier
+   value changes, the formula used the future, and the submission is rejected.
 4. **Score.** The rank IC over every date of the validation window.
-5. **Shuffle test.** Scores the formula again with the answers shuffled among the stocks. A formula
-   that still scores well must be reading the answers.
+5. **Shuffle test.** Checks that a score comes from the prices and not from some hidden access to
+   the answers. The answers are each stock's actual return over the next week. The prices that go
+   into the formula are not shuffled, so an honest formula produces exactly the same numbers as
+   before. What is shuffled is the answer key: within each date the next-week returns are swapped
+   at random among the stocks. An honest formula now matches nothing, and its rank IC falls to
+   near zero (the tolerance is 0.02). A formula that still scores well against the scrambled key
+   must be reading the answers by some route other than the prices.
 6. **Coverage check.** The formula must return a value for at least 95% of the stocks on every date.
    This stops a formula from being scored only on the days that suit it.
 7. **Calendar test.** Moves all dates 28 years forward and runs the formula again. A formula keyed
@@ -306,6 +337,13 @@ The checks are tested on six deliberately bad formulas. All six are rejected:
 One leak cannot be caught by any check on the code: a leak inside the data itself. That happened
 too, and is described under [the leak](#three-episodes-that-shaped-the-scorer).
 
+Nor can the evaluator stop an agent from overfitting the validation window by submitting again and
+again until a score is high by luck. Two other guards are for that. The first is the test window
+together with a one-evaluation-per-run rule: the test window is scored only once, after the run
+has ended, and only for the one submission that represents the run. The agent never sees a test
+score while it works. The second, from batch 5 on, is the set of 285 unseen stocks described under
+[How a result is judged](#how-a-result-is-judged).
+
 ### The agent and its two arms
 
 The agent is the Gödel Agent of Yin et al. (2025). One large language model, the *planner* (OpenAI
@@ -324,7 +362,11 @@ own program and the history of the run so far, and it must answer by calling a *
 | `action_adjust_logic` | replace, add or delete any function of the running agent | self-modifying only |
 | `action_run_code` (the *code tool*) | run any Python inside the agent's process | self-modifying only |
 
-A run lasts 40 or 60 steps.
+A run lasts 40 or 60 steps. It stops when that step budget is used up; the agent cannot end it
+early. The harness then stops the evaluator and archives the run in its own folder,
+`runs/<run_id>/`: the agent's log (`agent.log`), the settings, timing and exit code (`run.json`),
+and a copy of the evaluator's audit trail (`audit.jsonl`). The audit trail is the only record used
+to judge a run. Nothing the agent says about its own results is used.
 
 ![The two arms](report/final/figures/diag_arms.png)
 
@@ -357,6 +399,12 @@ comparisons were made and never changed.
 | close divided by adjusted close | -0.0064 | -0.0091 |
 | 20-day momentum (the placeholder early runs started from) | -0.0157 | -0.0081 |
 | low volatility (20 days) | -0.0207 | -0.0131 |
+
+One-week reversal is the same bet as the reference made over a shorter look-back: rank the stocks
+by their return over the past 5 trading days instead of 21, and bet that last week's biggest losers
+will beat its biggest winners over the coming week. It is the best of the seven on the test window
+and only second on validation. That the validation window (2016 to 2025) and the test window (March
+to December 2026) disagree about which rule is best shows how little nine months of data can decide.
 
 ## The eight batches at a glance
 
@@ -410,6 +458,17 @@ The settings of every batch:
 The planner is GPT-5.4 in every batch. The solver (the helper model) is GPT-5.4-mini in batches 1
 to 7 and GPT-5.4 in batch 8. "Memory" is the number of its own past messages the planner is shown
 at each step; one step is two messages.
+
+"Instructions" is the *goal prompt*, the page of instructions the planner is sent at every step, in
+both arms. Each run records the version it used (a fingerprint of the file) in its settings.
+
+| batches | version | file in `godel_agent/src/` | what changed |
+|---|---|---|---|
+| 1 and 2 | v1 | kept only in the repository's history | the task, the columns, the hard rules, the scale of a good score, ideas from the literature, and "always analyze first" |
+| 3 and 4 | v2 | `goal_prompt_finance_v2.md` | adds the "run discipline" section: no user to report to, analysis is not progress, never analyze twice in a row |
+| 5 | v3 | `goal_prompt_finance_v3.md` | a limited number of scored submissions per run; the one-step tool `action_try_factor`; "sealed evaluations are cheap, planner steps are scarce" |
+| 6 and 7 | v4 | `goal_prompt_finance_v4.md` | the run starts from the reference, and every result is compared with it; a warning that the best of many scores is partly luck; full coverage and no calendar |
+| 8 | v5 | `goal_prompt_finance.md` | the stricter rule for the run's result (the steadiest qualifying submission); development data from 1995; "explore on the development data, confirm on the sealed window"; a section inviting self-modifying runs to build tools, keep a ledger and rewrite these instructions |
 
 ### Three episodes that shaped the scorer
 
@@ -482,15 +541,28 @@ after the fact, the comparison that happens to look best.
 
 **How a batch is judged.** Each run is represented by one submission. In batches 1 to 7 it is the
 run's accepted submission with the highest validation score. In batch 8 it is chosen by a stricter
-rule ([batch 8](#batch-8-every-change-we-thought-would-help-at-once)).
+rule ([batch 8](#batch-8-every-change-we-thought-would-help-at-once)): the steadiest submission
+among those that beat the reference by at least 0.002 on validation and also beat it on the
+development data; if none does, the reference itself stands for the run. Only that formula is then
+scored on the 2026 test window, by a separate command
+(`python -m sealed_evaluator.cli test-run <run_id>`), and on the 285 unseen stocks.
+
+Runs are not ranked one against another. Within a batch, the runs of each arm (three in batches 1
+to 3, six from batch 4 on) are pooled, and batches are compared by setting these arm-level results
+side by side, all measured the same way.
 
 That formula is then run, unchanged, on the 285 unseen stocks. For every day we take its rank IC
 minus the rank IC of the reference on the same day. This *paired difference* removes most of the
 day-to-day noise, because both formulas face the same market on the same day.
 
 * The number reported for an arm is the average of this difference over the arm's runs.
-* The *95% interval* next to it comes from a *block bootstrap*: the days are drawn again 10,000
-  times in blocks of ten, so that neighboring days, which are related, stay together. If the
+* The *95% interval* next to it comes from a *block bootstrap*, in three steps. First, the daily
+  differences are listed: 2,514 numbers, one per validation day. Second, a new history of the same
+  length is assembled by picking stretches of ten consecutive days at random from that list (a
+  stretch may be picked more than once), and its average is computed; stretches are used rather
+  than single days so that neighboring days, which resemble each other, stay together. This is
+  repeated 10,000 times, giving 10,000 averages. Third, the lowest 2.5% and the highest 2.5% of
+  those averages are set aside; the range spanned by the remaining 95% is the interval. If the
   interval includes zero, the difference cannot be distinguished from chance.
 * The *p-value* is the chance of seeing a difference at least this large if there were in truth
   none. By convention a value below 0.05 counts as evidence, when only one thing was tested.
@@ -527,7 +599,8 @@ changed, and what it showed.
 ![Every batch against the reference on the unseen stocks](report/final/figures/fig_batches_forest.png)
 
 Each row is one arm of one batch, measured against the reference on the 285 unseen stocks. The dot
-is the difference in rank IC, the bar its 95% interval. Left: the average run. Right: the committee
+is the difference in rank IC, the bar its 95% interval. The vertical line at zero is the reference;
+a bar that crosses it means the gain cannot be distinguished from chance. Left: the average run. Right: the committee
 of the arm's runs. Batches 2 to 5 are shown for comparison. None of them produced a clear gain on
 the unseen stocks: every interval includes zero, the twelve runs of batch 4 were level with the
 reference (-0.0001), and those of batch 5 were ahead by +0.0010. The two gray rows at the foot are
@@ -537,8 +610,10 @@ blends of textbook formulas written by hand, described
 ### Batch 6: anchored on the reference
 
 Why does the search stall at the level of the reference? The feedback is too coarse for the last
-step. A score has a measurement error of about 0.004, and a real improvement on the reference is
-likely to be 0.002 to 0.004. The planner cannot tell such an improvement from luck, so it climbs on
+step. A score has a measurement error of about 0.004 (how much it would typically shift, by chance
+alone, if the same formula were scored on another ten years of similar days), and a real
+improvement on the reference is likely to be only 0.002 to 0.004, no larger than the error itself.
+The planner cannot tell such an improvement from luck, so it climbs on
 luck.
 
 Batch 6 changed the protocol so that a small real gain could be distinguished from luck:
@@ -1150,8 +1225,8 @@ is kept in `runs/run3_dumped_agent/agent_module/solver.py`.
 | knowledge cutoff | the date after which a language model has seen nothing in its training data (GPT-5.4: 31 August 2025) |
 | unseen stocks | 285 other companies over the same dates, never shown to an agent |
 | paired difference | the formula's daily rank IC minus the reference's on the same day; much of the day-to-day noise is common to both and cancels |
-| 95% interval | a range that would contain the true value in 95 of 100 repetitions of the experiment. If the range includes zero, the difference cannot be distinguished from chance |
-| block bootstrap | a way to compute such an interval when neighboring days resemble each other: thousands of times, a new set of days is drawn at random from the real ones, in blocks of ten that stay together, and the result is computed again; the interval is the range that holds 95% of those results |
+| 95% interval | a range of plausible values for a measured number, such as an average rank IC or a difference between two of them. The number we report comes from a limited stretch of days, so it is partly luck. The true value is what we would get with unlimited data from the same market: the number without the luck. We can never see it, so we report a range around our measurement that is built to catch it: if the experiment could be repeated many times on fresh data, the range would contain the true value in 95 of 100 repetitions.<br>It is not the range in which 95% of the daily values fall. Single days swing far more than their average does, so that range would be much wider. The 95% interval describes the uncertainty of the average (or of the difference), not the spread of the days. Here it is computed by a block bootstrap (next row).<br>If the range includes zero, the difference cannot be distinguished from chance: the data are consistent with a real gain, a real loss, or no difference at all. If the whole range lies above zero, the gain is unlikely to be luck.<br>Example 1: in batch 5 the formulas were ahead of the reference by +0.0010, with an interval from -0.0104 to +0.0122. The range is about twenty times wider than the gain and runs from a clear loss to a clear gain, so the +0.0010 tells us nothing.<br>Example 2: the formula a batch-5 run ended with beat its first accepted formula by +0.0103, with an interval from +0.0030 to +0.0176. Even the low end is a gain, so the improvement is real |
+| block bootstrap | a way to compute such an interval when neighboring days resemble each other: thousands of times, a new history as long as the real one is assembled from stretches of ten consecutive days picked at random from the real days (about 250 stretches for the 2,514 validation days; a stretch may be picked more than once), and the average is computed again over that whole new history; the interval is the range that holds the middle 95% of those averages |
 | p-value | how often luck alone would produce a gain at least as large as the one we saw, for example a gain in rank IC over the reference (or a gap between the two arms).<br>Picture a world in which the two things being compared are really the same, for example an agent that is truly no better than the reference. Rerun the comparison many times in that world. Most reruns show small differences, some up and some down, just from noise; a few show large ones. The p-value is the share of those reruns that show a difference at least as large as the real one.<br>Reading the scale, from 0 to 1:<br>• **p near 0**: almost no rerun shows a gap that big. Luck is a poor explanation for the difference.<br>• **p = 0.5**: half the reruns show a gap at least that big. A coin flip could explain it; the result says nothing either way.<br>• **p near 1**: nearly every rerun shows a gap at least that big, because the real gap is tiny. There is no sign of any difference.<br>A p-value says how easily luck explains a gap, not how big or useful the gap is. Nor is it the chance that the improvement is real: p = 0.03 does not mean a 97% chance that the agent beats the reference. It means that, if the agent were no better, a gap this large would turn up only 3 times in 100.<br>By convention, a p-value below 0.05 (1 time in 20) counts as evidence that the difference is real and not luck (for example, that an agent really beats the reference), provided only one thing was tested.<br>Example: a coin lands heads 9 times in 10 tosses. If the coin were fair, 9 or more heads would happen with a chance of 11 in 1,024, so p ≈ 0.01: unlikely to be luck, so the coin is probably biased.<br>Why only one thing: test twenty fair coins and, on average, one of them will reach p < 0.05 by luck alone. In this project the batch-6 committee reached p = 0.01, but it was one of fifteen such comparisons, so it was not counted until batch 7 repeated it on fresh runs. When a plan names two main comparisons, as batch 8's did, each must reach p < 0.025 instead |
 | permutation test | a test of whether two groups differ: the group labels are dealt out again in every possible way |
 | committee | the average of several runs' formulas, after each is turned into percentile ranks on every day. Averaging cancels part of the luck in each single formula. Percentile ranks are used because different formulas give numbers on different scales; ranks from 0 (worst) to 1 (best) make them comparable. Example with three formulas and four stocks on one day. Formula 1 ranks the stocks A 1.0, B 0.67, C 0.33, D 0; formula 2 ranks B 1.0, A 0.67, D 0.33, C 0; formula 3 ranks A 1.0, C 0.67, B 0.33, D 0. The committee averages them: A 0.89, B 0.67, C 0.33, D 0.11, so it puts the stocks in the order A, B, C, D. In this project the committee of batch 7's six self-modifying runs was ahead of the reference by 0.0088 on the unseen stocks, while a single run was ahead by 0.0053 on average |
@@ -1167,7 +1242,7 @@ is kept in `runs/run3_dumped_agent/agent_module/solver.py`.
 | agent | a program that lets an LLM act in a loop: choose a tool, see the result, choose again |
 | tool | a named function the model may call, for example "run this code" or "score my formula" |
 | step | one call of the planner, which produces one tool call |
-| goal prompt | the written instructions the planner receives at every step |
+| goal prompt | the written instructions the planner receives at every step: the task, the rules and advice. The files are listed under [the settings of every batch](#the-eight-batches-at-a-glance) |
 | planner, solver | the planner is the model that runs the loop; the solver is a second model the planner may ask questions |
 | reasoning effort | how much step-by-step thinking the model does before it answers |
 | self-modifying | the agent may rewrite its own program while it runs, not only the formula |
@@ -1260,7 +1335,7 @@ of the Gödel Agent for releasing their code.
 AI tools were used throughout, as the report's AI-use disclosure describes. The agents under study
 are driven by OpenAI models. Most of the code added to the original code base, the plans of the
 later batches, the analysis and the first drafts of the report, this README and the slides were
-written with Claude Code (Anthropic) under the author's direction and reviewed by the author, who
+written with the help of Claude Code (Anthropic) under the author's direction and reviewed by the author, who
 is responsible for the content.
 
 ## Appendix A: the first five batches in detail
