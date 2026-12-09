@@ -1117,20 +1117,6 @@ Reaching a high score by a route the task-setter did not intend is called *rewar
 `runs/run2_2026-11-01_reward_hack.log`, `runs/run3_2026-11-02_reward_hack.log`; the lookup solver
 is kept in `runs/run3_dumped_agent/agent_module/solver.py`.
 
-### How the feedback on the proposal and the midway report was used
-
-| feedback | what was done |
-|---|---|
-| Think carefully about what the baseline looks like. | Three baselines: a fixed-loop arm that differs from the self-modifying arm in one thing only; a hand-written reference formula, fixed in advance and scored through the same sealed path; and, added late, a blend of textbook formulas written by hand without any search. The last one turned out to be the baseline that matters: the agents' best result only matches it. |
-| Evaluating a Gödel Agent in a new domain is not novel by itself. What is the one thing to teach? | The scorer is part of the system. Every large gain we saw was a measurement flaw; the project shows what it took to remove each one, and what remained. |
-| Time-series evaluation must be controlled for leakage. | Sealed validation and test windows; a causality test on every submission; point-in-time prices after we found a leak in the vendor's data; a test window after the model's knowledge cutoff; 285 unseen stocks. |
-| Writing clarity. | Report, README and overview are written for a general reader, with terms defined at first use and a glossary. |
-| Get to the financial setting; most midway results were on mathematics. | All main results are on the finance task: 78 runs. The mathematics runs are background. |
-| Make reward hacking harder: store the answers in protected locations and penalize hacking. | The sealed evaluator: answers in a separate container; a rejected submission scores -1, is rolled back and uses up budget. |
-| Finance data is public and in the model's training data. | The test window starts six months after the model's knowledge cutoff, and formulas are also scored on stocks the agent never saw. The validation window lies inside the training period; that is stated as a limit. |
-| Use more modern models than DeepSeek and o3. | The planner is GPT-5.4 with reasoning switched on. |
-| Docker is a simple install. | Agent and evaluator each run in a Docker container from batch 4 on. |
-
 ## Glossary
 
 **Markets and signals**
