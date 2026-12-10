@@ -83,11 +83,11 @@ SLIDES = [
          ("card", 9.6, 1.95, 3.1, 2.0, [[("Held out in time. ", B), ("The test window starts six months after the model's "
                                          "training data ends: it cannot be remembered.", {})]], {"size": 15}),
          ("card", 9.6, 4.15, 3.1, 2.3, [[("Held out in stocks. ", B), ("285 other companies. A finished formula is code, so it "
-                                         "runs on them unchanged. No agent ever saw them.", {})]], {"size": 15}),
+                                         "runs on them unchanged. No agent ever saw them, or a score on them.", {})]], {"size": 15}),
      ],
      "notes": "[0:30] Finance data is public and in the model's training data, so we hold out data in two ways. In time: the "
               "test window starts in March 2026, six months after GPT-5.4's knowledge cutoff. And in stocks: 285 other companies "
-              "that no agent ever saw. A finished formula is just code, so we can run it unchanged on those stocks. The "
+              "that no agent ever saw or got a score on. A finished formula is just code, so we can run it unchanged on those stocks. The "
               "numbers that follow are all on these unseen stocks."},
 
     {"title": "The experiment: two versions of the same agent that differ in one thing only, and one reference formula written by hand",

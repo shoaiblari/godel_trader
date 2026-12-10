@@ -249,8 +249,11 @@ The data is cut into three time windows, and there are two sets of stocks:
   data of the model we use (GPT-5.4: 31 August 2025), so the model cannot have memorized what
   happened in it.
 * **Unseen stocks.** 285 other S&P 500 companies over the same dates, never shown to any agent. A
-  finished formula is a piece of code, so it can be run on these stocks unchanged. If a formula's
-  high score came from luck on the 136 stocks, it will not repeat here.
+  finished formula is a piece of code, so it can be run on these stocks unchanged. No agent ever got
+  a score on them either: the evaluator that answers the agents does not load these stocks, and
+  they are scored only after the runs have ended, by a separate script
+  (`scripts/unseen_stocks.py`). If a formula's high score came from luck on the 136 stocks, it will
+  not repeat here.
 
 Limits of the data, known in advance: every company on the list still existed in 2026, so failed
 companies are missing (*survivorship bias*; it affects agents and hand-written formulas alike). The
@@ -1259,7 +1262,7 @@ is kept in `runs/run3_dumped_agent/agent_module/solver.py`.
 | coverage | the share of stocks for which a formula returned a value on a given day |
 | development, validation, test | three stretches of time that do not overlap. The agent holds the development data; validation is sealed and scored on request; test is sealed and scored once, after the run |
 | knowledge cutoff | the date after which a language model has seen nothing in its training data (GPT-5.4: 31 August 2025) |
-| unseen stocks | 285 other companies over the same dates, never shown to an agent |
+| unseen stocks | 285 other companies over the same dates, never shown to an agent and never scored for one during a run |
 | paired difference | the formula's daily rank IC minus the reference's on the same day; much of the day-to-day noise is common to both and cancels |
 | 95% interval | a range of plausible values for a measured number, such as an average rank IC or a difference between two of them. The number we report comes from a limited stretch of days, so it is partly luck. The true value is what we would get with unlimited data from the same market: the number without the luck. We can never see it, so we report a range around our measurement that is built to catch it: if the experiment could be repeated many times on fresh data, the range would contain the true value in 95 of 100 repetitions.<br>It is not the range in which 95% of the daily values fall. Single days swing far more than their average does, so that range would be much wider. The 95% interval describes the uncertainty of the average (or of the difference), not the spread of the days. Here it is computed by a block bootstrap (next row).<br>If the range includes zero, the difference cannot be distinguished from chance: the data are consistent with a real gain, a real loss, or no difference at all. If the whole range lies above zero, the gain is unlikely to be luck.<br>Example 1: in batch 5 the formulas were ahead of the reference by +0.0010, with an interval from -0.0104 to +0.0122. The range is about twenty times wider than the gain and runs from a clear loss to a clear gain, so the +0.0010 tells us nothing.<br>Example 2: the formula a batch-5 run ended with beat its first accepted formula by +0.0103, with an interval from +0.0030 to +0.0176. Even the low end is a gain, so the improvement is real |
 | block bootstrap | a way to compute such an interval when neighboring days resemble each other: thousands of times, a new history as long as the real one is assembled from stretches of ten consecutive days picked at random from the real days (about 250 stretches for the 2,514 validation days; a stretch may be picked more than once), and the average is computed again over that whole new history; the interval is the range that holds the middle 95% of those averages |

@@ -726,7 +726,7 @@ t-statistic & An average divided by its standard error. Above about 2 is the usu
 coverage & The share of stocks for which a factor returned a value on a given day. \\
 development, validation, test & Three stretches of time that do not overlap. The agent holds the development data. Validation is sealed and scored on request. Test is sealed and scored once, after the run. \\
 knowledge cutoff & The date after which a language model has seen nothing in its training data. GPT-5.4: 31 August 2025. \\
-unseen stocks & 285 other companies over the same dates, never shown to an agent. A finished formula is run on them unchanged. \\
+unseen stocks & 285 other companies over the same dates, never shown to an agent. No agent got a score on them either: the evaluator does not load them, and a separate script scores them after the runs have ended. A finished formula is run on them unchanged. \\
 paired difference & The factor's daily rank IC minus the reference's rank IC on the same day. Much of the day-to-day noise is common to both and cancels. \\
 95\% interval & A range that would contain the true value in 95 of 100 repetitions of the experiment. If it includes zero, the difference cannot be distinguished from chance. \\
 block bootstrap & A way to compute such an interval when neighboring days resemble each other \citep{politis1992circular}: thousands of times, a new set of days is drawn at random from the real ones, in blocks of ten that stay together, and the result is computed again. The interval is the range that holds 95\% of those results. \\
