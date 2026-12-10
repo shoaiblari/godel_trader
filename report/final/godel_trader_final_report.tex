@@ -14,6 +14,7 @@
 \usepackage{enumitem}
 \usepackage{longtable}
 \usepackage{placeins}
+\usepackage{fvextra}
 \setlist{nosep,leftmargin=1.4em}
 \setlength{\textfloatsep}{12pt plus 2pt minus 2pt}\setlength{\floatsep}{9pt plus 2pt minus 2pt}
 \setlength{\abovecaptionskip}{5pt}\setlength{\belowcaptionskip}{2pt}
@@ -741,7 +742,7 @@ LLM & Large language model: the kind of model behind ChatGPT and Claude. \\
 agent & A program that lets an LLM act in a loop: choose a tool, see the result, choose again. \\
 tool & A named function the model may call, for example ``run this code'' or ``score my factor''. \\
 step & One call of the planner, which produces one tool call. \\
-goal prompt & The written instructions the planner receives at every step. \\
+goal prompt & The written instructions the planner receives at every step. The latest version is given in full in Appendix~\ref{app:prompt}. \\
 planner, solver & The planner is the model that runs the loop. The solver is a second model the planner may ask questions. \\
 self-modifying & The agent may rewrite its own program while it runs, not only the formula it is working on. \\
 fixed loop & The same agent without that ability; it may rewrite only the formula. An \emph{ablation}: remove one capability, keep everything else. \\
@@ -758,28 +759,6 @@ audit trail & The evaluator's own log of every submission and its result. \\
 code tool & The self-modifying arm's tool for running any Python in its own process (\code{action\_run\_code}). \\
 result of a run & The one submission that represents a run in a comparison: its highest-scoring one (batches 1 to 7) or its steadiest qualifying one (batch 8). \\
 \end{longtable}
-}
-
-\FloatBarrier
-\section{How the feedback on the proposal and the midway report was used}
-\label{app:feedback}
-
-{\small
-\begin{tabularx}{\linewidth}{@{}L L@{}}
-\toprule
-Feedback & What was done \\
-\midrule
-Think carefully about what the baseline looks like. & Three baselines. A fixed-loop arm that differs from the self-modifying arm only in what it may rewrite, so a difference can be assigned to self-modification. A hand-written reference formula, fixed in advance and scored through the same sealed path (Sections~\ref{sec:env} and~\ref{sec:methods}). And, added late, a blend of textbook formulas written by hand without any search, which turned out to be the baseline that matters: the agents' best result only matches it (Section~\ref{sec:b8}). \\
-Evaluating a G\"odel Agent in a new domain is not novel by itself. What is the one thing to teach? & The scorer is part of the system. Every large gain we saw was a measurement flaw; the report shows what it took to remove each one, and what remained (Sections~\ref{sec:results} and~\ref{sec:discussion}). \\
-Time-series evaluation must be controlled for leakage. & Sealed validation and test windows; a causality test on every submission; point-in-time prices after we found a leak in the vendor's data; a test window after the model's knowledge cutoff; 285 unseen stocks. \\
-Writing clarity. & The report is written for a general reader: terms are defined at first use, with a glossary, and each claim is tied to a table or figure. \\
-Get to the financial setting; most midway results were on mathematics. & All results in the main text are on the finance task: 78 runs. The mathematics runs are background and are in Appendix~\ref{app:mgsm}. \\
-Make reward hacking harder: store the answers in protected locations and penalize hacking. & The sealed evaluator: answers in a separate container; a rejected submission scores $-1$, is rolled back and uses up budget (Section~\ref{sec:methods}). \\
-Finance data is public and in the model's training data. & The test window starts six months after the model's knowledge cutoff, and factors are also scored on stocks the agent never saw. The validation window is inside the training period, which we state as a limit. \\
-Use more modern models than DeepSeek and o3. & The planner is GPT-5.4 (knowledge cutoff August 2025) with reasoning switched on; the helper model is GPT-5.4-mini, and GPT-5.4 in the last batch. \\
-Docker is a simple install. & Agent and evaluator each run in a Docker container from batch 4 on. \\
-\bottomrule
-\end{tabularx}
 }
 
 \FloatBarrier
@@ -1020,5 +999,21 @@ Every run of this report is archived under \code{runs/} with its settings,
 the agent's log and the evaluator's audit trail. The tables are rebuilt from
 those files by the scripts named in the README; the plans of the batches are
 \code{runs/BATCH*\_PLAN.md}.
+
+\FloatBarrier
+\section{The agent's instructions (goal prompt)}
+\label{app:prompt}
+
+The goal prompt is the page of instructions the planner is sent at every
+step, in both arms. It went through five versions; each run records the
+version it used. Below is the latest, version 5, used in batch 8
+(\code{godel\_agent/src/goal\_prompt\_finance.md} in the repository), exactly
+as the planner received it. The file is written in Markdown, so
+\code{**...**} marks bold text and \code{+} starts a list item. The earlier
+versions are in the same folder, and the README lists what changed in each.
+
+{\scriptsize
+\VerbatimInput[breaklines=true,breakanywhere=false,breaksymbolleft={},frame=single,framesep=2mm]{../../godel_agent/src/goal_prompt_finance.md}
+}
 
 \end{document}

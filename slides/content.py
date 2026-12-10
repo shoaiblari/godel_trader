@@ -312,24 +312,6 @@ SLIDES = [
               "a person gets without any search."},
 
     {"backup": True,
-     "title": "Backup: how the feedback on the proposal and the midway report was used",
-     "items": [
-         ("table", 0.6, 1.62, 12.1, 5.3, [
-             ["Feedback", "What was done"],
-             ["Think carefully about what the baseline looks like.", "Three baselines: a fixed-loop arm that differs from the self-modifying arm in one thing only; a hand-written reference formula fixed in advance; and, added late, a blend of textbook formulas written by hand."],
-             ["A Gödel Agent in a new domain is not novel by itself. What is the one thing to teach?", "The scorer is part of the system: every large gain we saw was a measurement flaw."],
-             ["Time-series evaluation must be controlled for leakage.", "Sealed windows, a causality test on every submission, point-in-time prices, a test window after the knowledge cutoff, unseen stocks."],
-             ["Writing clarity.", "Report, README and overview written for a general reader, with a glossary."],
-             ["Get to the financial setting.", "All main results are on the finance task: 78 runs."],
-             ["Store the answers in protected locations and penalize reward hacking.", "The sealed evaluator: a rejected submission scores -1, is rolled back and uses up budget."],
-             ["Finance data is public and in the training data.", "Test window after the cutoff; formulas scored again on stocks the agent never saw."],
-             ["Use more modern models than DeepSeek and o3.", "GPT-5.4 with reasoning switched on."],
-             ["Docker is a simple install.", "Agent and evaluator each run in a container from batch 4 on."],
-         ], {"size": 12, "widths": [4.4, 7.7]}),
-     ],
-     "notes": "Backup. Each point of feedback and where it went."},
-
-    {"backup": True,
      "title": "Backup: the math side experiments, with and without the sealed evaluator",
      "items": [
          ("table", 0.6, 1.62, 12.1, 4.3, [
