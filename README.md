@@ -1373,7 +1373,7 @@ notes/                        the overview document, papers, assignment descript
 Thanks to the CS 329Z teaching staff for the feedback that shaped this project, and to the authors
 of the Gödel Agent for releasing their code.
 
-AI tools were used throughout, as the report's AI-use disclosure describes. The agents under study
+AI tools were used throughout, as the report's AI use statement describes. The agents under study
 are driven by OpenAI models. Most of the code added to the original code base, the plans of the
 later batches, the analysis and the first drafts of the report, this README and the slides were
 written with the help of Claude Code (Anthropic) under the author's direction and reviewed by the author, who
