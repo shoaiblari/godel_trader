@@ -1,0 +1,102 @@
+Godel Trader: links to the artifacts of the project
+CS 329Z final submission, Mohammad Shoaib Lari, December 2026
+
+Everything is in one public GitHub repository. Each entry below is a
+one-line description followed by its link.
+
+Repository
+  https://github.com/shoaiblari/godel_trader
+
+1. Documents
+------------
+Final report (PDF)
+  https://github.com/shoaiblari/godel_trader/blob/main/report/final/godel_trader_final_report.pdf
+Final report (LaTeX source)
+  https://github.com/shoaiblari/godel_trader/blob/main/report/final/godel_trader_final_report.tex
+Demo Day slides (PDF)
+  https://github.com/shoaiblari/godel_trader/blob/main/slides/godel_trader_demo.pdf
+Demo Day slides (PowerPoint, with speaker notes)
+  https://github.com/shoaiblari/godel_trader/blob/main/slides/godel_trader_demo.pptx
+Overview for a general reader: how it works, what it measures, what the agent tried (PDF)
+  https://github.com/shoaiblari/godel_trader/blob/main/notes/godel_trader_overview.pdf
+README: installation, API keys, quick start, how to reproduce every result
+  https://github.com/shoaiblari/godel_trader/blob/main/README.md
+
+2. Code
+-------
+The sealed evaluator: server, checks, sandboxed worker, hand-written baseline formulas
+  https://github.com/shoaiblari/godel_trader/tree/main/sealed_evaluator
+The agent (adapted from the Godel Agent code base)
+  https://github.com/shoaiblari/godel_trader/tree/main/godel_agent/src
+The agent's instructions (goal prompt), latest version, used in batch 8
+  https://github.com/shoaiblari/godel_trader/blob/main/godel_agent/src/goal_prompt_finance.md
+The script that starts one run (agent and evaluator, with or without Docker)
+  https://github.com/shoaiblari/godel_trader/blob/main/scripts/run_experiment.py
+Analysis and plotting scripts
+  https://github.com/shoaiblari/godel_trader/tree/main/scripts
+Docker files for the two containers
+  https://github.com/shoaiblari/godel_trader/tree/main/docker
+Conda environment and the template for the API keys
+  https://github.com/shoaiblari/godel_trader/blob/main/environment.yml
+  https://github.com/shoaiblari/godel_trader/blob/main/.env.example
+
+3. Plans written before the runs
+--------------------------------
+Plan of batch 4
+  https://github.com/shoaiblari/godel_trader/blob/main/runs/BATCH4_PLAN.md
+Plan of batch 5
+  https://github.com/shoaiblari/godel_trader/blob/main/runs/BATCH5_PLAN.md
+Plan of batch 6
+  https://github.com/shoaiblari/godel_trader/blob/main/runs/BATCH6_PLAN.md
+Plan of batch 7
+  https://github.com/shoaiblari/godel_trader/blob/main/runs/BATCH7_PLAN.md
+Plan of batch 8
+  https://github.com/shoaiblari/godel_trader/blob/main/runs/BATCH8_PLAN.md
+Plan of the check on stocks no agent saw
+  https://github.com/shoaiblari/godel_trader/blob/main/runs/UNSEEN_STOCKS_PLAN.md
+
+4. Result tables (generated from the evaluator's records)
+---------------------------------------------------------
+Every batch on the stocks no agent saw: the main results
+  https://github.com/shoaiblari/godel_trader/blob/main/runs/UNSEEN_STOCKS.md
+Every finance run on the validation and test windows
+  https://github.com/shoaiblari/godel_trader/blob/main/runs/FINANCE_RESULTS.md
+Significance tests for the finance runs
+  https://github.com/shoaiblari/godel_trader/blob/main/runs/FINANCE_SIGNIFICANCE.md
+The blend of textbook formulas written by hand, and the agents' committees against it
+  https://github.com/shoaiblari/godel_trader/blob/main/runs/HAND_BLEND.md
+What the agents did with their steps and their tools
+  https://github.com/shoaiblari/godel_trader/blob/main/runs/AGENT_BEHAVIOUR.md
+Failures of the code tool, call by call
+  https://github.com/shoaiblari/godel_trader/blob/main/runs/CODE_TOOL_FAULTS.md
+All accepted submissions scored again under the final rules
+  https://github.com/shoaiblari/godel_trader/blob/main/runs/EVALUATOR_REPLAY.md
+Audit of what each agent's container could read
+  https://github.com/shoaiblari/godel_trader/blob/main/runs/ACCESS_AUDIT.md
+All runs through the sealed evaluator, one row per run
+  https://github.com/shoaiblari/godel_trader/blob/main/runs/RESULTS.md
+The first math runs, in which the agent found the answer key
+  https://github.com/shoaiblari/godel_trader/blob/main/runs/SUMMARY.md
+
+5. Records of the runs
+----------------------
+One folder per run, finance and math: agent.log (the agent), audit.jsonl (the evaluator), run.json (settings)
+  https://github.com/shoaiblari/godel_trader/tree/main/runs
+Example: one self-modifying run of batch 8
+  https://github.com/shoaiblari/godel_trader/tree/main/runs/finance_selfmod_v8r1_20261208-002438
+Logs of the two math runs that built an answer lookup (midpoint finding)
+  https://github.com/shoaiblari/godel_trader/blob/main/runs/run2_2026-11-01_reward_hack.log
+  https://github.com/shoaiblari/godel_trader/blob/main/runs/run3_2026-11-02_reward_hack.log
+
+6. Figures
+----------
+Figures of the report
+  https://github.com/shoaiblari/godel_trader/tree/main/report/final/figures
+Further figures generated from the runs
+  https://github.com/shoaiblari/godel_trader/tree/main/runs/figures
+
+Not included
+------------
+No model checkpoint, dataset release or experiment-tracking notebook exists for this
+project. The price data is downloaded from Yahoo Finance by the scripts in the
+repository (see the README, "Quick start"); the downloaded files are not redistributed.

@@ -112,10 +112,22 @@ batches are told in full in [Appendix A](#appendix-a-the-first-five-batches-in-d
 | Demo Day slides (7 minutes, with speaker notes) | [`slides/godel_trader_demo.pptx`](slides/godel_trader_demo.pptx), [`slides/godel_trader_demo.pdf`](slides/godel_trader_demo.pdf) |
 | Overview for a general reader: how it works, what it measures, what the agent tried | [`notes/godel_trader_overview.pdf`](notes/godel_trader_overview.pdf) |
 | Midway report | [`report/midway/midway_report.pdf`](report/midway/midway_report.pdf) |
+| Links to all artifacts of the project, as a text file (part of the final submission) | [`notes/artifacts.txt`](notes/artifacts.txt) |
 | The plan of each batch of runs, written before the runs | `runs/BATCH4_PLAN.md` to `runs/BATCH8_PLAN.md`, `runs/UNSEEN_STOCKS_PLAN.md` |
 | All result tables, generated from the evaluator's records | `runs/UNSEEN_STOCKS.md`, `runs/FINANCE_RESULTS.md`, `runs/RESULTS.md` and the others listed under [Reproducing the results](#reproducing-the-results) |
 
 This README repeats the content of all three documents, so it can be read on its own.
+
+**For the final submission.** The course guidelines ask that this README explain five things. Each
+is answered here:
+
+| what the guidelines ask for | where |
+|---|---|
+| how to install the dependencies | [Quick start](#quick-start), "Install" |
+| how to configure API keys | [Quick start](#quick-start), "Set the API key" |
+| how to run the system | [Quick start](#quick-start), "Run one agent" |
+| a quick-start example that a classmate can run | [Quick start](#quick-start): three commands without a key, then one run for under a dollar |
+| how to reproduce the evaluation reported in the paper | [Reproducing the results](#reproducing-the-results) |
 
 ## Quick start
 
@@ -138,6 +150,17 @@ conda env create -f environment.yml      # creates an environment named "g"
 conda activate g
 cp .env.example .env                     # then put your key in .env (the file is ignored by git)
 ```
+
+**Set the API key.** Open `.env` and fill in one of the two lines:
+
+```bash
+OPENROUTER_API_KEY=...     # an OpenRouter key (the default), or
+OPENAI_API_KEY=...         # an OpenAI key
+```
+
+No other credential is needed. The run script reads the key from `.env`. In the Docker setup only
+the agent's container receives it, not the sealed evaluator, and the agent's log shows it as
+`<redacted-api-key>`. The next step needs no key at all.
 
 **Get the data and check the evaluator** (no API key needed, two to three minutes)
 
