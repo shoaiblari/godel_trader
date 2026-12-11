@@ -111,7 +111,6 @@ batches are told in full in [Appendix A](#appendix-a-the-first-five-batches-in-d
 | Final report (8 pages, ICLR format, plus appendices with a glossary and all numbers) | [`report/final/godel_trader_final_report.pdf`](report/final/godel_trader_final_report.pdf) |
 | Demo Day slides (7 minutes, with speaker notes) | [`slides/godel_trader_demo.pptx`](slides/godel_trader_demo.pptx), [`slides/godel_trader_demo.pdf`](slides/godel_trader_demo.pdf) |
 | Overview for a general reader: how it works, what it measures, what the agent tried | [`notes/godel_trader_overview.pdf`](notes/godel_trader_overview.pdf) |
-| Midway report | [`report/midway/midway_report.pdf`](report/midway/midway_report.pdf) |
 | Links to all artifacts of the project, as a text file (part of the final submission) | [`notes/artifacts.txt`](notes/artifacts.txt) |
 | The plan of each batch of runs, written before the runs | `runs/BATCH4_PLAN.md` to `runs/BATCH8_PLAN.md`, `runs/UNSEEN_STOCKS_PLAN.md` |
 | All result tables, generated from the evaluator's records | `runs/UNSEEN_STOCKS.md`, `runs/FINANCE_RESULTS.md`, `runs/RESULTS.md` and the others listed under [Reproducing the results](#reproducing-the-results) |
